@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V.V Maharashtra Board - Class 10 Resources</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      color: #2d3748;
+    }
+
+    header {
+      background: linear-gradient(135deg, #544dd1 0%, #7c3aed 100%);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-circle {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c3b8ff 0%, #4f46e5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    header h1 { margin: 0; font-size: 1.5rem; font-weight: 600; }
+
+    main {
+      max-width: 950px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 50px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h2 {
+      margin: 0 0 28px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #000;
+      background: #b48bff;
+      padding: 6px 20px;
+      border-radius: 8px;
+      display: inline-block;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .btn-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px; /* space between buttons */
+      margin-bottom: 20px;
+    }
+
+    .btn-shared {
+      width: 220px;
+      padding: 15px 0;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      cursor: pointer;
+      transition: all .3s;
+    }
+
+    .btn-shared:hover {
+      background: linear-gradient(135deg, #6b63ff 0%, #5b34e5 100%);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+
+    #backBtn {
+      margin-top: 25px;
+      padding: 10px 25px;
+      font-size: 1rem;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+      transition: background .3s;
+    }
+
+    #backBtn:hover { background: #372ea0; }
+
+    @media (max-width: 500px) {
+      .btn-shared {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-circle">learnixs</div>
+  <h1 id="pageTitle">Class 10 Resources</h1>
+</header>
+
+<main>
+  <h2 id="sectionTitle">Select Resource Type</h2>
+  <div id="levelContent"></div>
+  <button id="backBtn">← Back</button>
+</main>
+
+<script>
+(async function() {
+  const token = localStorage.getItem("token");
+  if (!token || token === "undefined" || token === "null") {
+    const currentPage = window.location.pathname.split("/").pop().replace(".html","");
+    window.location.href = `login.html?redirect=${currentPage}`;
+    return;
+  }
+
+  const pageTitle = document.getElementById("pageTitle");
+  const sectionTitle = document.getElementById("sectionTitle");
+  const levelContent = document.getElementById("levelContent");
+  const backBtn = document.getElementById("backBtn");
+
+  let userClass = "";
+  let userBoard = "";
+  let currentView = "main";
+  let currentSubject = "";
+
+  const savedProfile = JSON.parse(localStorage.getItem("userProfile")) || {};
+
+  async function loadUserProfile() {
+    try {
+      const res = await fetch("https://api.learnixs.com/api/profile", {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      if (res.status === 401) {
+        localStorage.removeItem("token");
+        window.location.href = "login.html";
+        return;
+      }
+      if (res.ok) {
+        const data = await res.json();
+        userClass = data.class || savedProfile.class || "10";
+        userBoard = data.board || savedProfile.board || "Maharashtra Board";
+      } else {
+        userClass = savedProfile.class || "10";
+        userBoard = savedProfile.board || "Maharashtra Board";
+      }
+    } catch {
+      userClass = savedProfile.class || "10";
+      userBoard = savedProfile.board || "Maharashtra Board";
+    }
+    pageTitle.textContent = `${userBoard} - Class ${userClass} Resources`;
+  }
+
+  await loadUserProfile();
+
+   const pyqLinks = {
+  "Class 10 PYQ": {
+    Marathi: {"2021": "", "2022": "https://drive.google.com/file/d/1GAJxEM5VHNXIVsYr8FX_3lngmOEeFxn1/view?usp=drive_link", "2023": "", "2024": "https://drive.google.com/file/d/11gQp5QO1wAt_uT7Jiad9Hpjq6VkHVqB_/view?usp=drive_link", "2025": "https://drive.google.com/file/d/1mQR6rUmpnLQERDqUOvIyE6VCisevBblo/view?usp=drive_link"},
+    "Mathematics Part-1": {"2021": "", "2022": "https://drive.google.com/file/d/15cGFa11_l-OVfKwlAZkdxUZ1xNccUBlW/view?usp=drive_link", "2023": "https://drive.google.com/file/d/1xGmo77WDUHkLKEx_Jce7Lim2Ue7GNG1L/view?usp=drive_link", "2024": "https://drive.google.com/file/d/1hb9SSkefgxEVRxEZAULiG3OYSYjqaiGo/view?usp=drive_link", "2025": "https://drive.google.com/file/d/1l_7P34X0MDOYvDpEMb8WuIDBGLjrK0_v/view?usp=drive_link"},
+    "Mathematics Part-2": {"2021": "", "2022": "https://drive.google.com/file/d/1xyvQ2oXrgrtnEti1MVNZ6IoCOWZ84WWj/view?usp=drive_link", "2023": "", "2024": "https://drive.google.com/file/d/1BHQB54L6ssO4LfimF4zeXE1jBd0cu1KH/view?usp=drive_link", "2025": "https://drive.google.com/file/d/14I8zgUU94PyLSDtdcNwSHAg82pQAMVsQ/view?usp=drive_link"},
+    English: {"2021": "", "2022": "https://drive.google.com/file/d/1xBxph21Xw8VxdyyJNHyIDH_rWwX5LK76/view?usp=drive_link", "2023": "https://drive.google.com/file/d/1FyRg4QpaAPIVS52O33mOjD59crDLY_DV/view?usp=drive_link", "2024": "https://drive.google.com/file/d/1qR75GgdVsRpalxSBnHo3bqNAL5q7MPu9/view?usp=drive_link", "2025": "https://drive.google.com/file/d/1QqHVJeCh02SnDYlZ-tP9su_eEsfLwSJJ/view?usp=drive_link"},
+    Hindi: {"2021": "", "2022": "https://drive.google.com/file/d/1GICrwEvXsvaIpEydboa3UhIhY-x_SLRc/view?usp=drive_link", "2023": "https://drive.google.com/file/d/1m93W3GnkKVMtjmKPcnzVE6MSXX10KGwx/view?usp=drive_link", "2024": "https://drive.google.com/file/d/1bjCFQIddKrI2p3pouNf3nGfssVmeWiuR/view?usp=drive_link", "2025": "https://drive.google.com/file/d/13JD6LcLcd2wSTnfHQchba9tLl2S2S4sF/view?usp=drive_link"},
+    "Science and Technology Part-1": {"2021": "", "2022": "https://drive.google.com/file/d/1j3nZDDjHl5_I47GHKwU0BLUqOqa6cATi/view?usp=drive_link", "2023": "https://drive.google.com/file/d/18DWlYYK2q14lTDBaTgC1OLq21CskqPLs/view?usp=drive_link", "2024": "https://drive.google.com/file/d/1wk7fZnXeHmn--iy-kDF_kFceT35_Hyib/view?usp=drive_link", "2025": "https://drive.google.com/file/d/18DA1ubBMqmUb5rEoebh0LKfH232Gy6eu/view?usp=drive_link"},
+    "Science and Technology Part-2": {"2021": "", "2022": "https://drive.google.com/file/d/1DMn5Sv3io9zuYb8xq86exbpeZIsF49BV/view?usp=drive_link", "2023": "https://drive.google.com/file/d/1D9jS0fTSVGmm5JdyKjUDSKX1tFgFa1Ll/view?usp=drive_link", "2024": "https://drive.google.com/file/d/1YTcuXf8ji3YP34naDTfFNViYP6oQfDFA/view?usp=drive_link", "2025": "https://drive.google.com/file/d/15WkYuo5rM4-XbUtSVvBNfiMmY5K8cWaW/view?usp=drive_link"},
+    "History and Civics": {"2021": "", "2022": "https://drive.google.com/file/d/1uW7Ie9HCIRiO_a03jzzy-UT2v2ERdqhb/view?usp=drive_link", "2023": "", "2024": "https://drive.google.com/file/d/1-hHXy3awwSzSJzcrG2HiUtVNIkd6Ax7v/view?usp=drive_link", "2025": "https://drive.google.com/file/d/1I1mVOjU9qcryM_sWm009XW9eDN1W_T_6/view?usp=drive_link"},
+    Geography: {"2021": "", "2022": "https://drive.google.com/file/d/12TR1n57hIm3J3VQ0yHxB-v9NSVHHi3JA/view?usp=drive_link", "2023": "", "2024": "https://drive.google.com/file/d/1ArVBrfCYZH3sGS0J2Ee2QmnM-yOTPp72/view?usp=drive_link", "2025": "https://drive.google.com/file/d/1xOiXRdsYiVbOz9cYWkpsZSIRx9QRO5nH/view?usp=drive_link"}
+  }
+};
+
+
+  function showSubjects(level) {
+    const subjectButtons = Object.keys(pyqLinks[level]).map(subject => {
+      return `<button class="btn-shared" onclick="showPYQs('${subject}')">${subject}</button>`;
+    }).join('');
+    levelContent.innerHTML = `<div class="btn-container">${subjectButtons}</div>`;
+    backBtn.style.display = "inline-block";
+    sectionTitle.textContent = `Select ${level} Subject`;
+    currentView = level;
+  }
+
+  window.showPYQs = function(subject) {
+    currentSubject = subject;
+    const years = Object.keys(pyqLinks[currentView][subject]);
+    const pyqButtons = years.map(year => {
+      const link = pyqLinks[currentView][subject][year];
+      return link
+        ? `<button class="btn-shared" onclick="window.open('${link}')">${year}</button>`
+        : `<button class="btn-shared" disabled>${year} (Coming Soon)</button>`;
+    }).join('');
+    levelContent.innerHTML = `<div class="btn-container">${pyqButtons}</div>`;
+    sectionTitle.textContent = `${subject} Previous Year Questions`;
+  };
+
+  backBtn.addEventListener("click", () => {
+    if (currentView === "Class 10 PYQ" && currentSubject) {
+      showSubjects("Class 10 PYQ");
+      currentSubject = "";
+    } else {
+      window.location.href = "index.html";
+    }
+  });
+
+  // Initial Load
+  showSubjects("Class 10 PYQ");
+
+})();
+</script>
+
+</body>
+</html>

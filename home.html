@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎓 LearnFlow AI Assistant</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #544dd1 0%, #7c3aed 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding-top: 120px;
+    }
+    h1 { font-size: 32px; font-weight: 600; margin-bottom: 20px; }
+
+    .chatbar {
+      background: #1e1e1e;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      width: 90%;
+      max-width: 850px;
+      padding: 10px 20px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.5);
+    }
+    .chatbar input[type="text"] {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+      padding: 10px;
+    }
+    .chatbar button {
+      background: none;
+      border: none;
+      color: #aaa;
+      font-size: 20px;
+      margin: 0 6px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .chatbar button:hover { color: #fff; }
+    .chatbar input[type="file"] {
+      display: none;
+    }
+
+    .response-box {
+      margin-top: 30px;
+      width: 90%;
+      max-width: 850px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 20px;
+      line-height: 1.7;
+      font-size: 15px;
+      backdrop-filter: blur(12px);
+      animation: fadeIn 0.5s ease;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.3);
+    }
+    .response-box h3 { color: #ffde59; margin-top: 0; }
+
+    @keyframes fadeIn { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:translateY(0);} }
+
+    .loader { color: #ffde59; text-align: center; animation: blink 1s infinite; font-weight: bold; }
+    @keyframes blink { 50% {opacity: 0.5;} }
+
+    .note { font-size: 12px; color: #ffd700; text-align: center; margin-top: 8px; }
+    audio { margin-top: 10px; width: 100%; border-radius: 10px; }
+  
+    .chatbar {
+  background: #1e1e1e;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  width: 90%;
+  max-width: 850px;
+  padding: 10px 15px;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.5);
+  flex-wrap: nowrap; /* prevent wrapping */
+}
+
+.chatbar input[type="text"] {
+  flex: 1 1 auto;      /* allow growth and shrink */
+  min-width: 0;        /* important for mobile */
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  padding: 10px;
+}
+
+.chatbar button {
+  flex: 0 0 auto;      /* prevent buttons from shrinking */
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 20px;
+  margin: 0 4px;
+  cursor: pointer;
+  transition: color 0.2s;
+  min-width: 40px;     /* ensures visibility on small screens */
+}
+
+.chatbar button:hover { color: #fff; }
+
+@media (max-width: 480px) {
+  .chatbar input[type="text"] {
+    font-size: 14px;   /* smaller input text on mobile */
+  }
+  .chatbar button {
+    font-size: 18px;   /* slightly smaller icons */
+    margin: 0 2px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <h1>🎓 LearnFlow AI Assistant</h1>
+
+  <div class="chatbar">
+    <input type="file" id="fileInput" accept="image/*,.pdf,.doc,.docx" />
+    <button id="uploadBtn">➕</button>
+    <input type="text" id="chatInput" placeholder="Ask a study question or upload file..." />
+    <button id="micBtn">🎤</button>
+    <button id="sendBtn">🔍</button>
+  </div>
+
+  <p class="note">
+     Processing may take a few seconds. LearnFlow is for educational use only.
+  </p>
+
+  <div id="responseBox" class="response-box"></div>
+
+  <script>
+    const backendUrl = "https://api.learnixs.com/api"; // ✅ API base
+    const chatInput = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const micBtn = document.getElementById("micBtn");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const fileInput = document.getElementById("fileInput");
+    const responseBox = document.getElementById("responseBox");
+
+    // ---------------- Ask AI (shorter, token-limited) ----------------
+    async function askAI(query) {
+      if (!query.trim()) return;
+      responseBox.innerHTML = "<p class='loader'>Thinking...</p>";
+
+      try {
+        const res = await fetch(`${backendUrl}/ask`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query, max_tokens: 300 }) // 👈 limit
+        });
+
+        if (!res.ok) throw new Error(`Server error: ${res.status}`);
+
+        const data = await res.json();
+        let answer = data.answer || "No response";
+
+        // ✅ Make answers shorter and bullet-point style
+        answer = answer
+          .split(/\n|\. /)
+          .filter(line => line.trim().length > 0)
+          .slice(0, 6)
+          .map(line => "• " + line)
+          .join("<br>");
+
+        responseBox.innerHTML = `<h3>AI Answer:</h3><p>${answer}</p>`;
+
+        // 🎧 Check for audio request
+        if (query.toLowerCase().includes("make audio") || query.toLowerCase().includes("audio")) {
+          generateAudio(answer);
+        }
+      } catch (err) {
+        console.error(err);
+        responseBox.innerHTML = "⚠️ Error connecting to the server.";
+      }
+    }
+
+    // ---------------- Generate Audio ----------------
+    async function generateAudio(text) {
+      responseBox.innerHTML += `<p class='loader'>🎧 Creating audio...</p>`;
+      try {
+        const res = await fetch(`${backendUrl}/audio`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+
+        if (!res.ok) throw new Error(`Audio error: ${res.status}`);
+        const data = await res.json();
+
+        responseBox.innerHTML += `
+          <h3>🎵 Learn by Listening:</h3>
+          <audio controls src="${data.audioUrl}"></audio>
+        `;
+      } catch (err) {
+        console.error(err);
+        responseBox.innerHTML += "<br>⚠️ Audio generation failed.";
+      }
+    }
+
+    // ---------------- Upload File ----------------
+    uploadBtn.addEventListener("click", () => fileInput.click());
+
+    fileInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      responseBox.innerHTML = `<p class='loader'>Uploading ${file.name}...</p>`;
+      const formData = new FormData();
+      formData.append("file", file);
+
+      try {
+        const res = await fetch(`${backendUrl}/upload`, { method: "POST", body: formData });
+        if (!res.ok) throw new Error("Upload failed");
+
+        const data = await res.json();
+        responseBox.innerHTML = `
+          <h3>✅ File Uploaded:</h3>
+          <p>${file.name} uploaded successfully!</p>
+          <button onclick="askAI('Summarize this file: ${data.fileUrl}')">Summarize File</button>
+        `;
+      } catch (err) {
+        console.error(err);
+        responseBox.innerHTML = "⚠️ Error uploading file.";
+      }
+    });
+
+    // ---------------- Voice Input ----------------
+    micBtn.addEventListener("click", () => {
+      if (!("webkitSpeechRecognition" in window)) {
+        alert("Voice recognition not supported.");
+        return;
+      }
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.start();
+      recognition.onresult = (e) => {
+        const text = e.results[0][0].transcript;
+        chatInput.value = text;
+        askAI(text);
+      };
+    });
+
+    // ---------------- Event Listeners ----------------
+    sendBtn.addEventListener("click", () => askAI(chatInput.value));
+    chatInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") askAI(chatInput.value);
+    });
+  </script>
+</body>
+</html>

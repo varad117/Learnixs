@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learnixs – The Future Maker</title>
+  <meta name="description" content="Ask any academic question for Classes 4–10 on Learnixs and access textbooks, digests, notes, and premium learning resources instantly.">
+  <link rel="icon" href="v.png" type="image/png">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+<header>
+  <div class="logo-wrapper">
+    <div class="logo-circle">
+      <img src="v.png" alt="Learnixs Logo" class="logo-img" />
+    </div>
+    <span class="logo-text">Learnixs</span>
+  </div>
+
+  <!-- XP Badge -->
+  <a href="xp.html" class="xp-badge">
+    <div class="xp-icon">XP</div>
+    <div class="xp-value">0</div>
+  </a>
+
+  <!-- PC Navigation -->
+  <nav aria-label="Main navigation" class="pc-nav">
+    <ul class="nav-menu">
+      <li><a href="textbooks.html"><i class="fas fa-book"></i> Textbooks</a></li>
+      <li><a href="digest.html"><i class="fas fa-book-open"></i> Digest</a></li>
+      <li><a href="class10.html"><i class="fas fa-folder-open"></i> Class 10 Resources</a></li>
+      <li><a href="premium.html"><i class="fas fa-star"></i> Premium</a></li>
+      <li><a href="notes.html"><i class="fas fa-pencil-alt"></i> Notes</a></li>
+      <li><a href="setting.html"><i class="fas fa-cog"></i> Setting</a></li>
+    </ul>
+  </nav>
+
+  <!-- ✅ Mobile 3-line Button -->
+  <button class="three-line-btn" id="threeLineBtn">
+    <i class="fas fa-bars"></i>
+  </button>
+</header>
+
+<!-- ✅ Slide-out half-page menu -->
+<div class="slide-menu" id="slideMenu">
+  <button class="close-menu" id="closeMenuBtn"><i class="fas fa-angle-right"></i></button>
+  <ul class="menu-options">
+    <li><a href="textbooks.html"><i class="fas fa-book"></i> Textbooks</a></li>
+    <li><a href="digest.html"><i class="fas fa-book-open"></i> Digest</a></li>
+    <li><a href="class10.html"><i class="fas fa-folder-open"></i> Class 10</a></li>
+    <li><a href="premium.html"><i class="fas fa-star"></i> Premium</a></li>
+    <li><a href="notes.html"><i class="fas fa-pencil-alt"></i> Notes</a></li>
+    <li><a href="setting.html"><i class="fas fa-cog"></i> Setting</a></li>
+  </ul>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- HERO SECTION -->
+<section class="hero ai-section">
+  <div class="container hero-content">
+    <h1>Welcome to Learnixs – Ask Academic Questions Instantly</h1>
+    <h2 class="subheading">Access Textbooks, Digests, and Notes for Classes 4–10</h2>
+    <p>Ask any academic question (Classes 4–10) and get instant AI-powered answers, plus access free study resources and premium content.</p>
+
+    <div class="search-box">
+      <input type="text" id="questionInput" placeholder="Ask a question..." />
+      <button id="askBtn"><i class="fas fa-search"></i></button>
+    </div>
+
+    <div id="answerContent" class="answer-output"></div>
+  </div>
+</section>
+
+<!-- ✅ Menu Script -->
+<script>
+const btn = document.getElementById("threeLineBtn");
+const menu = document.getElementById("slideMenu");
+const closeBtn = document.getElementById("closeMenuBtn");
+const overlay = document.getElementById("overlay");
+const icon = btn.querySelector("i");
+
+btn.addEventListener("click", () => {
+  menu.classList.add("open");
+  overlay.classList.add("show");
+});
+
+closeBtn.addEventListener("click", () => {
+  menu.classList.remove("open");
+  overlay.classList.remove("show");
+});
+
+overlay.addEventListener("click", () => {
+  menu.classList.remove("open");
+  overlay.classList.remove("show");
+});
+</script>
+
+<!-- ✅ MOBILE STYLES ONLY -->
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #fff;
+}
+
+/* PC layout unchanged */
+.pc-nav { display: block; }
+.three-line-btn { display: none; }
+
+/* ✅ MOBILE ONLY */
+@media (max-width: 768px) {
+
+  .pc-nav { display: none; }
+
+  /* White, bigger three-line button placed properly */
+  .three-line-btn {
+    display: block;
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: white;
+    cursor: pointer;
+    z-index: 5000;
+  }
+
+  header {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    position: relative;
+    padding: 20px 0;
+  }
+
+  .logo-wrapper {
+    text-align: center;
+  }
+
+  /* Slide Menu */
+  .slide-menu {
+    position: fixed;
+    top: 0;
+    left: -65%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(180deg, #5b00ff, #a45eff);
+    color: white;
+    padding-top: 70px;
+    transition: left 0.3s ease;
+    z-index: 3000;
+  }
+  .slide-menu.open { left: 0; }
+
+  .close-menu {
+    position: absolute;
+    top: 50%;
+    right: -35px;
+    transform: translateY(-50%);
+    background: #5b00ff;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    border-radius: 0 8px 8px 0;
+    width: 35px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menu-options {
+    list-style: none;
+    padding: 0 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .menu-options li a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.1);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+    z-index: 2000;
+  }
+  .overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* ✅ Search Box Proper Centered Icon */
+  .search-box {
+    position: relative;
+    width: 85%;
+    margin: 25px auto 0;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 12px 48px 12px 15px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: 1.5px solid #ddd;
+    outline: none;
+    background: white;
+  }
+
+  .search-box button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffcf33;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .search-box button:hover {
+    background: #ffdb4d;
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .search-box button i {
+    color: #333;
+    font-size: 16px;
+  }
+}
+</style>
+
+<script type="module">
+import OpenAI from "https://cdn.jsdelivr.net/npm/openai@4.58.0/+esm";
+const openai = new OpenAI({ apiKey: "", dangerouslyAllowBrowser: true });
+const searchBtn = document.querySelector('#askBtn');
+const searchInput = document.querySelector('#questionInput');
+const output = document.getElementById("answerContent");
+const historyDiv = document.getElementById("history");
+
+searchBtn.addEventListener('click', askQuestion);
+searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') askQuestion(); });
+
+async function askQuestion() {
+  const query = searchInput.value.trim();
+  if (!query) return alert("Please type something.");
+  output.innerHTML = '<div class="answer-box">🤖 wait...</div>';
+  searchBtn.disabled = true;
+  try {
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      max_tokens: 150,
+      temperature: 0.6,
+      messages: [
+        { role: "system", content: "You are a helpful academic AI tutor. Always reply in short bullet points (10–15 points)." },
+        { role: "user", content: query }
+      ]
+    });
+    const answer = response.choices[0].message.content.trim().replace(/\n/g, "<br>• ");
+    output.innerHTML = `<div class="answer-box"><h3><i class="fas fa-robot"></i> Answer</h3><p>• ${answer}</p></div>`;
+  } catch (error) {
+    console.error(error);
+    output.innerHTML = '<div class="answer-box error">⚠️ Could not get a response from AI.</div>';
+  } finally {
+    searchBtn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>

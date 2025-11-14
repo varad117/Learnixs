@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learnixs-Digest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      color: #2d3748;
+    }
+    header {
+      background: linear-gradient(135deg, #544dd1 0%, #7c3aed 100%);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .logo-circle {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c3b8ff 0%, #4f46e5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    header h1 {
+      margin: 0;
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    main {
+      max-width: 950px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 50px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 {
+      margin: 0 0 28px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #000;
+      background: #b48bff;
+      padding: 6px 20px;
+      border-radius: 8px;
+      display: inline-block;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .class-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+    .btn-shared {
+      width: 200px;
+      padding: 15px 0;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      cursor: pointer;
+      transition: all .3s;
+    }
+    .btn-shared:hover {
+      background: linear-gradient(135deg, #6b63ff 0%, #5b34e5 100%);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+    #backBtn {
+      margin-top: 25px;
+      padding: 10px 25px;
+      font-size: 1rem;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+      transition: background .3s;
+    }
+    #backBtn:hover {
+      background: #372ea0;
+    }
+    /* Logo Adjustments */
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-circle {
+  width: 60px;            /* Increase size */
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;        /* Ensure image stays inside circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #c3b8ff 0%, #4f46e5 100%);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+
+.logo-circle:hover {
+  transform: scale(1.2);   /* Zoom effect on hover */
+}
+
+.logo-img {
+  width: 89px;   /* Was maybe 50px, increase as needed */
+  height: 89px;  /* Keep aspect ratio */
+  transition: transform 0.3s ease;
+}
+
+/* Back Button Style - Ensure this is in your <style> block */
+#backBtn {
+    margin-top: 25px; /* Spacing above the button */
+    width: 2000px;/
+    padding: 15px 0; /* Vertical padding */
+    font-size: 1.05rem; /* Text size */
+    font-weight: 600; /* Text weight */
+    color: #fff; /* Text color */
+    /* Gradient background */
+    background: linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%); 
+    border:none; 
+    border-radius:50px; /* Rounded corners */
+    cursor:pointer; 
+    transition:all .3s; 
+    /* Shadow */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    /* IMPORTANT: No display: none; here, as JavaScript will handle visibility */
+}
+/* Hover Effect */
+#backBtn:hover {
+    background: linear-gradient(135deg,#6b63ff 0%,#5b34e5 100%); 
+   transform: translateY(-4px); 
+   box-shadow: 0 10px 25px rgba(0,0,0,.35); 
+}
+
+.xp-notice {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--accent2, #1e90ff);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  animation: fadeout 2s forwards;
+}
+
+@keyframes fadeout {
+  0% {opacity: 1;}
+  80% {opacity: 1;}
+  100% {opacity: 0;}
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+   <div class="logo-wrapper">
+    <div class="logo-circle">
+      <img src="v.png" alt="Learnixs Logo" class="logo-img" />
+    </div>
+    <span class="logo-text">Learnixs</span>
+  </div>
+  <h1>Maharashtra Board Digests</h1>
+</header>
+
+<main>
+  <h2 id="sectionTitle">Select Class</h2>
+  <div id="levelContent" class="class-row"></div>
+  <button id="backBtn">← Back</button>
+</main>
+
+<script>
+const XP_REWARD_ON_PDF_OPEN = 5;
+let USER_XP = parseInt(localStorage.getItem("USER_XP")) || 0;
+
+// Update XP display badge (optional)
+function updateXPDisplay() {
+  const xpBadge = document.getElementById("xpBadge");
+  if (xpBadge) xpBadge.textContent = `${USER_XP} XP`;
+}
+
+// Popup message
+function showXPNotice(text) {
+  const notice = document.createElement("div");
+  notice.className = "xp-notice";
+  notice.textContent = text;
+  document.body.appendChild(notice);
+  setTimeout(() => notice.remove(), 2500);
+}
+
+/**
+ * 👇 Modified openPDF
+ * Shows ad/delay first, then opens PDF.
+ * XP is awarded in the background and displayed on next visit.
+ */
+function openPDF(pdfUrl) {
+  const XP_REWARD_ON_PDF_OPEN = 5;
+  let userXP = parseInt(localStorage.getItem("USER_XP") || "0");
+  userXP += XP_REWARD_ON_PDF_OPEN;
+  localStorage.setItem("USER_XP", userXP);
+  localStorage.setItem("SHOW_XP_POPUP_NEXT", "true");
+  window.open(pdfUrl, "_blank");
+}
+
+
+window.addEventListener("load", () => {
+  if (localStorage.getItem("SHOW_XP_POPUP_NEXT") === "true") {
+    alert("🎉 You earned +5 XP for reading a digest!");
+    localStorage.removeItem("SHOW_XP_POPUP_NEXT");
+  }
+});
+
+
+// Run when page loads
+document.addEventListener("DOMContentLoaded", () => {
+  updateXPDisplay();
+
+  // Step 5: If they earned XP last time, show popup now
+  if (localStorage.getItem("SHOW_XP_POPUP_NEXT") === "true") {
+    localStorage.removeItem("SHOW_XP_POPUP_NEXT");
+    showXPNotice(`+${XP_REWARD_ON_PDF_OPEN} XP earned!`);
+  }
+});
+</script>
+
+
+<script>
+// ✅ Login Check for digest.html
+(function() {
+  const token = localStorage.getItem("token");
+  console.log("Token in digest check:", token); // Debugging
+
+  // Trim whitespace and check properly
+  if (token && token !== "undefined" && token !== "null" && token.trim() !== "") {
+    console.log("✅ User logged in, allowed to stay on page.");
+  } else {
+    console.warn("❌ No valid token found, redirecting to login.html");
+    window.location.href = "login.html";
+  }
+})();
+</script>
+
+
+
+<script>
+const digests = {
+ 
+  "Class 5": {
+    "English": {
+      "Chapter 1.1: Don't Give Up!": "https://drive.google.com/file/d/1B9t74nyiqC5kKHU1G7wdD1hn0LOmORik/view?usp=drive_link",
+      "Chapter 1.2: Who's the Greatest": "https://drive.google.com/file/d/1uRTH9XzRVVH2VOjz-a7Rrs8H2f-dC5HG/view?usp=drive_link",
+      "Chapter 1.3: Autobiography of a Great Indian Bustard": "https://drive.google.com/file/d/1stQffmOH2r3d4-D8b5tr1UYW6JIU7Pe1/view?usp=drive_link",
+      "Chapter 1.4: Children are going to school": "https://drive.google.com/file/d/1wG58ETIuZHogyYFZYGq21NBt6zC6B1yz/view?usp=drive_link",
+      "Chapter 1.5: A kabaddi Match": "https://drive.google.com/file/d/1tEsZ2PVoZfo0xtWsU9dtxZA8skoUiBJS/view?usp=drive_link",
+      "Chapter 1.6: The peacock and the Crane": "https://drive.google.com/file/d/1tDZyqV1bcK649xOFg7b-C7bdnMOWIDMF/view?usp=drive_link",
+      "Chapter 1.7: Param vim chakra our Heroes": "https://drive.google.com/file/d/13roDQHvLJTmF1TuJaMEiG0M658FtIbrh/view?usp=drive_link",
+      "Chapter 2.1: The clothesline": "https://drive.google.com/file/d/1CqkF_Oo06Rth24x1YatKjNMSo5aYsn0L/view?usp=drive_link",
+      "Chapter 2.2: The World of a fabric": "https://drive.google.com/file/d/1lPlrBX-GjzO54tdDhLbO-IKjKWz2ykfm/view?usp=drive_link",
+      "Chapter 2.3: T": "",
+      "Chapter 2.4: T": "",
+      "Chapter 2.5: T": "",
+      "Chapter 2.6: T": "",
+      "Chapter 2.7: T": "",
+      "Chapter 3.1: T": "",
+      "Chapter 3.2: T": "",
+      "Chapter 3.3: T": "",
+      "Chapter 3.4: T": "",
+      "Chapter 3.5: T": "",
+      "Chapter 3.6: T": "",
+      "Chapter 3.7: T": "",
+      "Chapter 4.1: T": "",
+      "Chapter 4.2: T": "",
+      "Chapter 4.3: T": "",
+      "Chapter 4.4: T": "",
+      "Chapter 4.5: T": "",
+      "Chapter 4.6: T": "",
+      "Chapter 4.7: T": "",
+      "Chapter 4.8: T": "",
+    },
+    "Mathematics": {
+      "Chapter 1: Roman Numerals": "https://drive.google.com/file/d/1vBAUU1VpQ4NZyRvgNQnoSHWYyfjMpFNU/view?usp=drive_link",
+      "Chapter 2: Number Wark": "https://drive.google.com/file/d/13sQMDbMSsaPxjnOZjFWd5aDGlwJ_SVE0/view?usp=drive_link",
+      "Chapter 3: Addition and Subtraction": "https://drive.google.com/file/d/12Jp0qouUsEJeXHJzgzL_rq3KP23XwS4W/view?usp=drive_link",
+      "Chapter 4: Multiplication and Divison": "https://drive.google.com/file/d/19QbvKOFDKjsLipzul7OAQCL2K0elP0Rd/view?usp=drive_link",
+      "Chapter 5: Geometry": "LINK_HERE",
+      "Chapter 6: Angle": "https://drive.google.com/file/d/1qbIkxs0D4gJDMF5VsnjLBEJovoPCMT9k/view?usp=drive_link",
+      "Chapter 7: Circle": "https://drive.google.com/file/d/1YYd7PWDAduYyL3z0C5GvI_GxgYt63Px7/view?usp=drive_link",
+      "Chapter 8: Multiples and Factors": "https://drive.google.com/file/d/1QldV4nK6a-ZdTYuGgelMYCwZIjpSUIfv/view?usp=drive_link",
+      "Chapter 9: Decimal Fractions": "https://drive.google.com/file/d/1HS1fIrzh5nFAK9g_SPqwKklJTJCILvbg/view?usp=drive_link",
+      "Chapter 10: Measuring Time": "https://drive.google.com/file/d/1HUxcJG8mU-UhQn_QPGNq8X6r5tZmLTnh/view?usp=drive_link",
+      "Chapter 11: Problem on Measurement": "https://drive.google.com/file/d/1XMsf7Y6lCp3CtRbKBE-7OH3BG2F6OSgu/view?usp=drive_link",
+      "Chapter 12: Perimeter and Area": "https://drive.google.com/file/d/1miUdKmqZYhNv1FCz9jM9omFO0T6BiPAj/view?usp=drive_link",
+      "Chapter 13: Three Dimensional object and Nets": "https://drive.google.com/file/d/1YA5pJ7odxxEl8GtaA3k2J5niAnsRvGKT/view?usp=drive_link",
+      "Chapter 14: pictographs": "https://drive.google.com/file/d/1vhb6RpX0bTztWVnBM-DJDAKhA0te2trD/view?usp=drive_link",
+      "Chapter 15: patterns": "https://drive.google.com/file/d/13eCabO7cw3yOCvkCzUO8k4B6FDHJkAcR/view?usp=drive_link",
+      "Chapter 16: Prepration for Algebra": "https://drive.google.com/file/d/1drB9UETQpDyM6SEUCo2qXDc4HJ0nYDiD/view?usp=drive_link"
+    },
+    "EVS Part-1": {
+      "Chapter 1: Our Earth": "https://drive.google.com/file/d/115uSA9rwUiW9edyNJLt724u1kO4jX45z/view?usp=drive_link",
+      "Chapter 2: Motion": "https://drive.google.com/file/d/12pFlgYGiNaThaYMV-97I_iONMw5dDBSe/view?usp=drive_link",
+      "Chapter 3: Living world": "https://drive.google.com/file/d/12QoBHt2RPopDqo1j8juQQ7X5a4_S5U9b/view?usp=drive_link",
+      "Chapter 4: Environment": "https://drive.google.com/file/d/1WJO4GVDziXMmMyQvTWAoWI64bhjoUlJi/view?usp=drive_link",
+      "Chapter 5: Family value": "https://drive.google.com/file/d/1OXIMfo2hRNb2tC9FtwjlStVEF2mSV0ya/view?usp=drive_link",
+      "Chapter 6: Rules": "https://drive.google.com/file/d/1PtgF7BMFjiYn0EqJNHTmXms1k3UQbJEk/view?usp=drive_link",
+      "Chapter 7: Solve our own problem": "https://drive.google.com/file/d/1ckEwBB1SSU4dPMpMTisjYndrY1izsbLT/view?usp=drive_link",
+      "Chapter 8: Facilities": "https://drive.google.com/file/d/1WTKnzhAW65EhcM-aSeDvYVdUZD4m5Yf_/view?usp=drive_link",
+      "Chapter 9: Maps": "https://drive.google.com/file/d/1i7ZwcQsOMHhNuSjmS3asMH8dyLWDn7Cl/view?usp=drive_link",
+      "Chapter 10: know India": "https://drive.google.com/file/d/1qVxwQHFS_s21RvUztD4vdU8aoeEmr5jE/view?usp=drive_link",
+      "Chapter 11: Our Home": "https://drive.google.com/file/d/1rHG-G9eMRx3c6MVhXxgKCsNQfDK1OjeY/view?usp=drive_link",
+      "Chapter 12: Food": "https://drive.google.com/file/d/1GRa9k7SlzjWjRgAPGCoj9wkCAyReoU9p/view?usp=drive_link",
+      "Chapter 13: Preserving Food": "https://drive.google.com/file/d/1GmgMEpmsibuMYIIDORqW_VC2YL3onW1Q/view?usp=drive_link",
+      "Chapter 14: Transport": "https://drive.google.com/file/d/1CiwBkdjVHXaxQfcXTEXzqvjc9XuOHNHR/view?usp=drive_link",
+      "Chapter 15: Communication": "https://drive.google.com/file/d/1QbWh4r5ow4B-X-yapQr2cLqV2iHns3-S/view?usp=drive_link",
+      "Chapter 16: Water": "https://drive.google.com/file/d/1ygyaNKcSY9JuNxamUKxI3RO7syWoXnUE/view?usp=drive_link",
+      "Chapter 17: clothes": "https://drive.google.com/file/d/10phEFgU8xrcNZESaMuwHb2T2dibBdZMF/view?usp=drive_link",
+      "Chapter 18: The Environment": "https://drive.google.com/file/d/1BGbfkXNHIlrC0TJYG5OwntDdYDpAn4og/view?usp=drive_link",
+      "Chapter 19: Constituents of food": "https://drive.google.com/file/d/1LbP0ox4Yv_RybfxM5ybzBOZnBwgZBEnp/view?usp=drive_link",
+      "Chapter 20: Our Emotinal World": "https://drive.google.com/file/d/1lUWX_6gYu_ttIgs7HZhHzt-PXV0-l3my/view?usp=drive_link",
+      "Chapter 21: Busy at work": "https://drive.google.com/file/d/1DQq8viyT5uyBFhzRuIvroUtPJ51Hb4hb/view?usp=drive_link",
+      "Chapter 22: Growth": "https://drive.google.com/file/d/1V6yBoIe0uvzgtbBblMUJVBkvsMZirKGJ/view?usp=drive_link",
+      "Chapter 23: Infection Diseases": "https://drive.google.com/file/d/1c3mAY_rVpDxnccVAyRpt1Wh-zGaoVoeG/view?usp=drive_link",
+      "Chapter 24: Substances": "https://drive.google.com/file/d/1m4RY0aqLc6yTQ3HAWkt2mJaEDmHv06QK/view?usp=drive_link",
+      "Chapter 25: Community Health": "https://drive.google.com/file/d/1QafShgfaTKWu1Kl9cVpywmBwiNUGklV-/view?usp=drive_link"
+    },
+    "EVS Part-2": {
+      "Chapter 1: What is History": "https://drive.google.com/file/d/1gFvG8_UExdCsTXX9W3eO61nK-zzcaaW2/view?usp=drive_link",
+      "Chapter 2: History Time": "https://drive.google.com/file/d/19eXXQb4ZI_U8pavQ0evsWmI9cXNTMa3g/view?usp=drive_link",
+      "Chapter 3: Life on Earth": "https://drive.google.com/file/d/1IdGz9Zio_ajMmqF2MVINsTNlw_VJdYxt/view?usp=drive_link",
+      "Chapter 4: Evolution": "https://drive.google.com/file/d/1euV4rWtKVtMO6o7EU6fFewEoNmvRKScs/view?usp=drive_link",
+      "Chapter 5: Evolution of the Mankind": "https://drive.google.com/file/d/1djh-H1Dcoodgb8hWwbUWylooFbIN3J05/view?usp=drive_link",
+      "Chapter 6: Stone Age Stone Tools": "https://drive.google.com/file/d/1c31beX707u3sK2EcNRdJLJMZZ96EVcbG/view?usp=drive_link",
+      "Chapter 7: From Shelters to Village- Settlements": "https://drive.google.com/file/d/1YB0z91f58tR-hG5oDIrWqEptugsfVBo5/view?usp=drive_link",
+      "Chapter 8: Beginning of settled Life": "https://drive.google.com/file/d/1L28w70z5ev9Q9wIBnU4l-YHNLsZ78N1w/view?usp=drive_link",
+      "Chapter 9: Settled life and Urban civilization": "https://drive.google.com/file/d/1BIxFVL_iBKxc7XG9co4UMSXIY0i1R2tb/view?usp=drive_link",
+      "Chapter 10: Historic Period": "https://drive.google.com/file/d/1hxEqSgR3SONOwjtOPIWcplrfZtf0Pc6n/view?usp=drive_link"
+    },
+    "Marathi": {
+      "पाठ 1: ": "",
+      "पाठ 2: ": "",
+      "पाठ 3: ": "",
+      "पाठ 4: ": "",
+      "पाठ 5: ": "",
+      "पाठ 6: ": "",
+      "पाठ 8: ": "",
+      "पाठ 9: ": "",
+      "पाठ 10: ": ""
+    },
+    "Hindi": {
+      "पाठ 1: ": "",
+      "पाठ 2: ": "",
+      "पाठ 3: ": "",
+      "पाठ 4: ": "",
+      "पाठ 5: ": "",
+      "पाठ 6: ": "",
+      "पाठ 7: ": "",
+      "पाठ 8: ": "",
+      "पाठ 9: ": "",
+      "पाठ 10: ": ""
+    }
+  },
+  "Class 6": {
+     "English": {
+      "Chapter 1.1: Don't Give Up!": "https://drive.google.com/file/d/1B9t74nyiqC5kKHU1G7wdD1hn0LOmORik/view?usp=drive_link",
+      "Chapter 1.2: Who's the Greatest": "https://drive.google.com/file/d/1uRTH9XzRVVH2VOjz-a7Rrs8H2f-dC5HG/view?usp=drive_link",
+      "Chapter 1.3: Autobiography of a Great Indian Bustard": "https://drive.google.com/file/d/1stQffmOH2r3d4-D8b5tr1UYW6JIU7Pe1/view?usp=drive_link",
+      "Chapter 1.4: Children are going to school": "https://drive.google.com/file/d/1wG58ETIuZHogyYFZYGq21NBt6zC6B1yz/view?usp=drive_link",
+      "Chapter 1.5: A kabaddi Match": "https://drive.google.com/file/d/1tEsZ2PVoZfo0xtWsU9dtxZA8skoUiBJS/view?usp=drive_link",
+      "Chapter 1.6: The peacock and the Crane": "https://drive.google.com/file/d/1tDZyqV1bcK649xOFg7b-C7bdnMOWIDMF/view?usp=drive_link",
+      "Chapter 1.7: Param vim chakra our Heroes": "https://drive.google.com/file/d/13roDQHvLJTmF1TuJaMEiG0M658FtIbrh/view?usp=drive_link",
+      "Chapter 2.1: The clothesline": "https://drive.google.com/file/d/1CqkF_Oo06Rth24x1YatKjNMSo5aYsn0L/view?usp=drive_link",
+      "Chapter 2.2: The World of a fabric": "https://drive.google.com/file/d/1lPlrBX-GjzO54tdDhLbO-IKjKWz2ykfm/view?usp=drive_link",
+      "Chapter 2.3: T": "",
+      "Chapter 2.4: Anak krakatoa": "https://drive.google.com/file/d/1ns7T38pxEtQelZA-lnbm7ExWyidNnLOY/view?usp=drive_link",
+      "Chapter 2.5: The silver house ": "https://drive.google.com/file/d/1X_6tyVp4TRq3C4VzaHN8X-HKsb5o8uEB/view?usp=drive_link",
+      "Chapter 2.6: Ad,wise,' customers ": "https://drive.google.com/file/d/1GqokJHE8HskZ_KjrE2VR8xi3V-9Rv7d6/view?usp=drive_link",
+      "Chapter 2.7: yonamine and bushi": "https://drive.google.com/file/d/1f2h0Wbcpr7LW5aoz-NwANq1v8X_PHYew/view?usp=drive_link",
+      "Chapter 3.1: It can be done": "https://drive.google.com/file/d/1S0gw2jJ5zIUjeIpn2tF1jm_AB3nNTZxf/view?usp=drive_link",
+      "Chapter 3.2: Seven sisters": "https://drive.google.com/file/d/1GFw4x536_L3a07LLbKetu6TEdlTyobt2/view?usp=drive_link",
+      "Chapter 3.3: stone soup": "https://drive.google.com/file/d/1ImbUQ4uh820HkJCcLRyN5fLoQ8vTBz35/view?usp=drive_link",
+      "Chapter 3.4: A sushruta ( A peep into the past )": "https://drive.google.com/file/d/1xIFr8SK1M0aCRVYlFj9KZQugqtLQeqyj/view?usp=drive_link",
+      "Chapter 3.5: T": "",
+      "Chapter 3.6: The merchant of Venice": "https://drive.google.com/file/d/1gQKkfMfFbP6yk5snt3l_bGkYvqvd5vb3/view?usp=drive_link",
+      "Chapter 3.7: At the science fair": "https://drive.google.com/file/d/1sAflQB0SiGufjXlJ_dMQOey0lPfLlzR7/view?usp=drive_link",
+      "Chapter 4.1: sleep, my treasure": "https://drive.google.com/file/d/1I9wR7VoQhxn2LU-DQ6vxflE2ZN3R3oi1/view?usp=drive_link",
+      "Chapter 4.2: The story of gautama's quest": "https://drive.google.com/file/d/1j-xZK7d8aIAs4asWNOVooqXeitYnqsg5/view?usp=drive_link",
+      "Chapter 4.3: Mr. Nobody": "https://drive.google.com/file/d/1ZXhGLUDgbHFxupo0_NIWy8CHAdR1F1mF/view?usp=drive_link",
+      "Chapter 4.4: A mad tea party": "https://drive.google.com/file/d/1jCA2neu7auHd9CIF1gOdV7beyc_q3Ure/view?usp=drive_link",
+      "Chapter 4.5: If i can stop one heart from breaking": "https://drive.google.com/file/d/1vTc5SEgsri9Vh4B49QgOGRP4v1_QQUzw/view?usp=drive_link",
+      "Chapter 4.6: The phantom tollbooth(A book review)": "https://drive.google.com/file/d/1h7l96jrXmISvJU1zxhgkMq9ZLGKoapBZ/view?usp=drive_link",
+      "Chapter 4.7: The sword in the stone": "https://drive.google.com/file/d/1WsxftUwM0IB1xVyplcVaBAqJ2vdRDp6E/view?usp=drive_link",
+      "Chapter 4.8: An autumn greeting": "https://drive.google.com/file/d/1oD7jOYpuLiX9qc0Aar11S-cdvmHhc9JM/view?usp=drive_link",
+  },
+  "Mathematics": {
+    "Chapter 1: Basic concepts in Geometry": "https://drive.google.com/file/d/1YwQs43nPREoewsbDU1Wes0hHR3V3NwD3/view?usp=drive_link",
+    "Chapter 2: Angles math": "https://drive.google.com/file/d/1yf1__rSNlw8avq2W0PLytwJJcQkZvBUB/view?usp=drive_link",
+    "Chapter 3: Integers math": "https://drive.google.com/file/d/19I_v7z1UFA8Z4p30gYh5VpV8nCUJkYeR/view?usp=drive_link",
+    "Chapter 4: operations on fractions": "https://drive.google.com/file/d/1NJmpjEQoN5_Nn7pdT2Rrgq92qleybLC1/view?usp=drive_link",
+    "Chapter 5: Decimal fractions": "https://drive.google.com/file/d/1V5AnyCiVNr6dTamsYMABr4XxjMUJi6dS/view?usp=drive_link",
+    "Chapter 6: Bar graphs": "https://drive.google.com/file/d/1rLkanwZBs2O0BiDaqofPIolGICXzhpZu/view?usp=drive_link",
+    "Chapter 7: Symmetry": "https://drive.google.com/file/d/1_j_D1IhNmkK7e62Rt07yMSbgF8WCSW5Q/view?usp=drive_link",
+    "Chapter 8: Decimals": "LINK_HERE",
+    "Chapter 9: HCF-LCM": "https://drive.google.com/file/d/1_lea9r4zwWo0NBQmmIn8gYg8118Xl3Yc/view?usp=drive_link",
+    "Chapter 10: Equations": "https://drive.google.com/file/d/1LXPVsd7yGCSvgXdppIM7VVYyUzltEEDb/view?usp=drive_link",
+    "Chapter 11: Ratio and proportion": "https://drive.google.com/file/d/18NNfXCArRRbCY7DtYxYY4ZnmXhHN-mM7/view?usp=drive_link",
+    "Chapter 12: Percentage": "https://drive.google.com/file/d/197h6fmAYquaS_odFwCimdc5omXUIzf59/view?usp=drive_link",
+    "Chapter 13: Profit - loss": "https://drive.google.com/file/d/1CUXoj_EzKQZVYyw7H5t-aCimXU9stxKo/view?usp=drive_link",
+    "Chapter 14: Banks and simple interest": "https://drive.google.com/file/d/1eHHDRH9qJJTfj_yssz7EteMIQ2GMk1ww/view?usp=drive_link",
+    "Chapter 15: Triangles and their properties": "https://drive.google.com/file/d/16DyhuEtgmgQDopNpe5szqQXB0aVr1oa_/view?usp=drive_link",
+    "Chapter 16: Quadrilaterals": "https://drive.google.com/file/d/1-KjRGSGx44aCZYx8TpYgF8AZIcj5SB5u/view?usp=drive_link",
+    "Chapter 17: Geometrical constructions": "https://drive.google.com/file/d/1ShEKnOQQux-RNuxayOlK4twIp-17EedR/view?usp=drive_link",
+    "Chapter 18: Divisibility": "https://drive.google.com/file/d/1qn7xiwAnMq_pgrrpmxQBv3X3bybPYs_I/view?usp=drive_link",
+    "Chapter 19: Order of operations and the use of brackets": "https://drive.google.com/file/d/1Fok0Hp1dClcDK-65KoNU9iIDEv2c2kEe/view?usp=drive_link",
+    "Chapter 20: The use of letters in place of number": "https://drive.google.com/file/d/1oYi2x-K-kbV7fkzB99GL4rfPPa-9rrkD/view?usp=drive_link",
+    "Chapter 21: point,line,plane": "https://drive.google.com/file/d/1DKVtVUSBWmnMS1FqTNz9-NTD8zEmTmgf/view?usp=drive_link",
+    "Chapter 22: Angle": "https://drive.google.com/file/d/1Zj2Km1vQDuMzu_U8ycrP9YZ_AdvhKmDs/view?usp=drive_link",
+    "Chapter 23: pairs of angle": "https://drive.google.com/file/d/1mAeBYkIdNN4nxIsv2GzXlJUv5SDxvnps/view?usp=drive_link",
+    "Chapter 24: Natural numbers and whole number": "https://drive.google.com/file/d/1HKj6NYB9rRTSioBhbweH-j-UO4FLZ37I/view?usp=drive_link",
+    "Chapter 25: Indices": "https://drive.google.com/file/d/1TNcBJpHj1IBq9majjOEu1LteVIzu9aoD/view?usp=drive_link",
+    "Chapter 26: Squares and square root": "https://drive.google.com/file/d/1GBvawqobpBn-CpXV7l_wwFkXt5xcB7cL/view?usp=drive_link",
+    "Chapter 27: Decimal fraction-divison": "https://drive.google.com/file/d/1g9WoiQI8GRz6LgJFY0CFln5e9Cmwlps2/view?usp=drive_link",
+    "Chapter 28: Ratio and proportion": "https://drive.google.com/file/d/1RoskISPZlaLklOW8Tl7dw9zSJFzV0_97/view?usp=drive_link",
+    "Chapter 29: profit and loss": "https://drive.google.com/file/d/1kYTTg6fV6OIllYpEJq6IV055hl6HjbYN/view?usp=drive_link",
+    "Chapter 30: perimeter": "https://drive.google.com/file/d/1oOyk-zIlbgRC8o4K2eW1KoW2Htt-B8uv/view?usp=drive_link",
+    "Chapter 31: Integers": "https://drive.google.com/file/d/10KHNkWTLSLNRI6M_y7GJ_KrLL9xyHVHT/view?usp=drive_link",
+    "Chapter 32: Algebraic expressions": "https://drive.google.com/file/d/1rQpWVzVFutNy_eNWkmRbU9fQdgswTd0w/view?usp=drive_link",
+    "Chapter 33: Addition and subtraction of algebraic expressions": "https://drive.google.com/file/d/15XaAr_JJWERL7yw4l12Ai1AeWCrizwZE/view?usp=drive_link",
+    "Chapter 34: Equations with on variable": "https://drive.google.com/file/d/1dIn6slFXpLNZ4UHycRkY_lMmB9jJJCTK/view?usp=drive_link",
+    "Chapter 35: percentage": "https://drive.google.com/file/d/19p2-oH6gw0-utrnQdlPYd-mD-FNLTQHZ/view?usp=drive_link",
+    "Chapter 36: simple interest": "https://drive.google.com/file/d/1PS70hS_Ftr_BctRgUpqvkKLCxhkQcSey/view?usp=drive_link",
+    "Chapter 37: 1": "",
+    "Chapter 38: properties of triangle": "https://drive.google.com/file/d/1rUZRxP-BE-Dwd91wTmiFmJCMyrSiypeY/view?usp=drive_link",
+    "Chapter 39: Geometric constructions": "https://drive.google.com/file/d/1dyPiXgN_R267RjHbQxVGCZY4WZiNPUMm/view?usp=drive_link",
+    "Chapter 40: Bar graphs": "https://drive.google.com/file/d/1SBI68hEp4ebv1E0TZKswKtCwhAxCXmPT/view?usp=drive_link",
+    "Chapter 41: Area": "https://drive.google.com/file/d/1zb15rPqFoyFmo2OJiw8tSDB4mESNvUTV/view?usp=drive_link",
+    "Chapter 42: Volume": "https://drive.google.com/file/d/1bTGO3Ze-4_36c3a7gw8-PmNooQE934ig/view?usp=drive_link",  
+    "Chapter 43: Circle": "https://drive.google.com/file/d/11IP1lajCT-sMhKFZg3WJlWSaWyDH3k7K/view?usp=drive_link"       
+  },
+  "General Science": {
+    "1.water and land": "https://drive.google.com/file/d/1vv9o7xvZwfK2y87Qv_WYObWyni22hsrF/view?usp=drive_link",
+    "2.The living world": "https://drive.google.com/file/d/1fM-8x21ehKfZ0jsDjlAA6LgD4zf_Hl38/view?usp=drive_link",
+    "3.Diversity in living things": "https://drive.google.com/file/d/1v1m_VMqw5QrZFIxOM-er00w5ohEGtLc-/view?usp=drive_link",
+    "4.Disaster management": "https://drive.google.com/file/d/1Zpqp66rH75oCInq-9dSwMrXbb48KSnpw/view?usp=drive_link",
+    "5.Substance in the surrounding": "https://drive.google.com/file/d/1Y8JL16_0MssA8VTMkaSk5W2OOVzQpt7M/view?usp=drive_link",
+    "6.Substance in daily use": "https://drive.google.com/file/d/1j4EYz2YNl5osMMSl8J82k3K7zDXGeR24/view?usp=drive_link",
+    "7.Nutrition and diet": "https://drive.google.com/file/d/1G882Hlqt70xw6-spyzp00uZrr6tXXqtH/view?usp=drive_link",
+    "8.our skeleton system and the skin": "https://drive.google.com/file/d/1jl9Ewg_wz6J87PIN1D-DqisadWN09dsz/view?usp=drive_link",
+    "Chapter 9: Motion and types of motion": "https://drive.google.com/file/d/1_0m9yUsCeHRxHFSweyKSgxILJksUPMDf/view?usp=drive_link",
+    "Chapter 10: Force": "https://drive.google.com/file/d/1hrP5Xq3vOh2Mx-1tt9guiYVYDn0xdXgW/view?usp=drive_link",
+    "Chapter 11: work and energy": "https://drive.google.com/file/d/109glpR5LDlJ0Dj9ahs-uq3fa-19_PAAv/view?usp=drive_link",
+    "Chapter 12: simple machines": "https://drive.google.com/file/d/1eYCs3fu9hJEN5FEC9pJNnBaVNPHlBIRu/view?usp=drive_link",
+    "Chapter 13: sound": "https://drive.google.com/file/d/1dBuoC-NnwJ-lz6sUDt9zJMKRc4eZwINX/view?usp=drive_link",
+    "Chapter 14: light and shadows": "https://drive.google.com/file/d/16PzITlLS5MkUBuegT7azPM_yoCFWfzpP/view?usp=drive_link",
+    "Chapter 15: Fun with magnets": "https://drive.google.com/file/d/1zpH84s4UHbCgyxLqn7AqIR_2-Ky7EZLq/view?usp=drive_link",
+    "Chapter 16: The Universe": "https://drive.google.com/file/d/1kDgTApONHyQRB32nkM5JaevObjeWQiNp/view?usp=drive_link",
+    "Chapter 17: characteristic of living things": "https://drive.google.com/file/d/192vlF5KVf2oazS8minFfOR8svnDg2VTD/view?usp=drive_link",
+    "Chapter 18: characteristic of living things": "https://drive.google.com/file/d/1_s6Bdd9ZT0hAHEB4TZtky0VGvQvY9MP_/view?usp=drive_link",
+    "Chapter 19: plants": "https://drive.google.com/file/d/1TlgkPXBaWY3UHr4FdTsuBCKaQx_Bxf7G/view?usp=drive_link",
+    "Chapter 20: Measurement": "https://drive.google.com/file/d/1AyQhjGHnHoNPPDymmPAFQilPYN85pUWd/view?usp=drive_link",
+    "Chapter 21: Estimate of measurement ": "https://drive.google.com/file/d/1DzMRAp-DPY_8CyjnNYvwP3l-RW3jtl02/view?usp=drive_link",
+    "Chapter 22: Force": "https://drive.google.com/file/d/19WnmBn5VyX-7mP8Jvq3LizdWtj89CVbA/view?usp=drive_link",
+    "Chapter 23: Motion": "https://drive.google.com/file/d/19haIurw-LnJ3ZkLu0OFgD4boeaTwM72g/view?usp=drive_link",
+    "Chapter 24: simple machines": "https://drive.google.com/file/d/1d9zs3dFWEcPB1i4NDeCI6cu-xUkF4sUV/view?usp=drive_link",
+    "Chapter 25: work and energy": "https://drive.google.com/file/d/1wDy4khv_cCr4ELeit5Ih5qd7buhUQ0mH/view?usp=drive_link",
+    "Chapter 26: separating substance": "https://drive.google.com/file/d/14j6HQeZHAEkg-VDG_I5NN39qd6HEVrNn/view?usp=drive_link",
+    "Chapter 27: Organ System": "https://drive.google.com/file/d/1SZyWinG0oe9v6brEuy-1b0WiqdVIrZlv/view?usp=drive_link",
+    "Chapter 28: Our Earth": "https://drive.google.com/file/d/1Q2xX8VcBcPIOgyz6uKXx-h1Z3lw90iKt/view?usp=drive_link",
+    "Chapter 29: Our Environment ": "https://drive.google.com/file/d/1hLzP1L11mHXXqt38_4J5yO8CjpSGtpng/view?usp=drive_link",
+    "Chapter 30: Social Environment": "https://drive.google.com/file/d/1EIb-YUhYAMkWmhB4fi6KE-o1EQDoKxCA/view?usp=drive_link"
+  },
+  "History and Civics": {
+    "1.1: The indian subcontinent": "https://drive.google.com/file/d/1zFxcldQ3jAcl0hFkHKUIlfTi7zEhMeOU/view?usp=drive_link",
+    "1.2: source of history": "https://drive.google.com/file/d/1ANPm7ZEV0kLBpVyM3odcUY-aZWPCQb0s/view?usp=drive_link",
+    "1.3: The Harappan civilization": "https://drive.google.com/file/d/1Kmje52G1WG15e4mlvugC_anz4dmMVr1K/view?usp=drive_link",
+    "1.4: The Vedic civilization": "https://drive.google.com/file/d/1Vb86XVNnV7eym9KlduUZp6kIsFrVPNHo/view?usp=drive_link",
+    "1.5: Religious trends in  Ancient India": "https://drive.google.com/file/d/1AiGIvJzRDMl5TnUuQh8ZjEtioePTceQ8/view?usp=drive_link",
+    "1.6: Janapadas and mahajanapadas": "https://drive.google.com/file/d/1cA85VBaRdFZ0FFo8baSHoqL4oF13lpyw/view?usp=drive_link",
+    "1.7: India during the maurya period ": "https://drive.google.com/file/d/1FxoVxHZGUvJ6P3UD8XoMScMWAj5JHLsb/view?usp=drive_link",
+    "1.8: states after the maurya empire": "https://drive.google.com/file/d/1Ou3JJ1b6aBQ_naMi3h-170y9uot20-IZ/view?usp=drive_link",
+    "1.9: Ancient kingdoms of the south": "https://drive.google.com/file/d/1odC0yxs612EIJAUsAN7X4Ij59F0v8SJT/view?usp=drive_link",
+    "1.10: Ancient India: culture": "https://drive.google.com/file/d/16Qv3WHw82zbspT7a14_QQlobYnHQvXIf/view?usp=drive_link",
+    "1.11: Ancient India and the world": "https://drive.google.com/file/d/1q4Ls9KW-YhukNSHLNEI0r8h9eaDE1f7l/view?usp=drive_link",
+    "2.1: Our life in society": "https://drive.google.com/file/d/1DsWXRHLTYW0wYZzzladgXleu0EQpj8Di/view?usp=drive_link",
+    "2.2: diversity in society": "https://drive.google.com/file/d/1QNO42ofJZoKBHCP4LzEETR6_9TqMLtLL/view?usp=drive_link",
+    "2.3: Rural local government bodies": "https://drive.google.com/file/d/1ihsEB1KExtVKWXnxeZu5H4QhGLmHIaNl/view?usp=drive_link",
+    "2.4: urban local government bodies": "https://drive.google.com/file/d/1goT39sfpSbdPdPXPoLzpe3waKJ0SG6eY/view?usp=drive_link",
+    "2.5: District administration": "https://drive.google.com/file/d/1lb1Jr97qcrkUu6cBI_vyEWlChgBXf7je/view?usp=drive_link",
+  },
+  "Geography": {
+    "Chapter 1: The earth and the graticule": "https://drive.google.com/file/d/1tlbff4F3kBZOyI4Z_PG5t8hLe0uG-54l/view?usp=drive_link",
+    "Chapter 2: Let's us use the graticule": "https://drive.google.com/file/d/1bFh-Bo7-iooLf8lz0Sy0c2SkzFNPKiAp/view?usp=drive_link",
+    "Chapter 3: field visits": "https://drive.google.com/file/d/1X3sPh19qWIbQ9PaeWBFKpUJfc92NQHJ1/view?usp=drive_link",
+    "Chapter 4: Maps": "https://drive.google.com/file/d/1XYmRD52fpRBJxIcIpStNkwuMzKgs0qGg/view?usp=drive_link",
+    "Chapter 5: Major Domains of the Earth": "",
+    "Chapter 6: Important of oceans": "https://drive.google.com/file/d/1lSRoFTsZxcX8MEDqWVrZcWXljOKDPpjj/view?usp=drive_link",
+    "Chapter 7: Rocks and rocks types": "https://drive.google.com/file/d/1kz-GmfWwBa3nwnJTZaEE1sMjo2cqXZPF/view?usp=drive_link",
+    "Chapter 8: Natural resources": "https://drive.google.com/file/d/1u4mDXXoas4oFE66B-ogNzjm_9PGPq0FE/view?usp=drive_link",
+    "Chapter 9: Energy resources": "https://drive.google.com/file/d/1Vv1Uh2XEapTKfXne3phgoLWkRN6OlORj/view?usp=drive_link",
+    "Chapter 10: Human occupations": "https://drive.google.com/file/d/12C7QIAkBx9KKwJ-1c-y-K09E-A7RNlc4/view?usp=drive_link"
+  },
+  "Marathi": {
+    "पाठ 1: ": "",
+    "पाठ 2: ": "",
+    "पाठ 3: ": "",
+    "पाठ 4: ": "",
+    "पाठ 5: ": "",
+    "पाठ 6: ": "",
+    "पाठ 7: ": "",
+    "पाठ 8: ": "",
+    "पाठ 9: ": "",
+    "पाठ 10: ": ""
+  },
+  "Hindi": {
+    "पाठ 1: ": "",
+    "पाठ 2: ": "",
+    "पाठ 3: ": "",
+    "पाठ 4: ": "",
+    "पाठ 5: ": "",
+    "पाठ 6: ": "",
+    "पाठ 7: ": "",
+    "पाठ 8: ": "",
+    "पाठ 9: ": "",
+    "पाठ 10: ": ""
+  }
+},
+
+"Class 7": {
+    "English": {
+      "1.1: past, present, future": "https://drive.google.com/file/d/1puoDlZAW-URKBR297OgFkep-tdQKV7oW/view?usp=drive_link",
+      "1.2: odd one in": "https://drive.google.com/file/d/1f_Ynjb6Rz6wKQNDo3sqb2WMEMysSL29j/view?usp=drive_link",
+      "1.3: in the time of silver rain": "https://drive.google.com/file/d/14MHmdv7srJv6Qzr-WBQxxjoWlHUVlD7s/view?usp=drive_link",
+      "1.4: The king's choice": "https://drive.google.com/file/d/1G3WsVAPjxl6Z67jb2wRoCOXgA2zAv6To/view?usp=drive_link",
+      "1.5: Seeing eyes helping hand": "https://drive.google.com/file/d/1w4LfMEhN_GSSGstEsMhQMEO94kmh6IDn/view?usp=drive_link",
+      "1.6: college": "https://drive.google.com/file/d/1SDohMo9yK0bLFIOz6B0XRwtCX4IOwunC/view?usp=drive_link",
+      "2.1: form railway carriage": "https://drive.google.com/file/d/1ZCaHyPWkcmMv2mpc2P2YeoK09jmegT8p/view?usp=drive_link",
+      "2.2: The souvenir": "https://drive.google.com/file/d/1FTZiL2cWdvYuqkoShGYHBKL15XWlHVsW/view?usp=drive_link",
+      "2.3: Abdul becomes a Courtier": "https://drive.google.com/file/d/1bIQCQF2uLBt6ei7vXqQYsj6W5b4bYW7d/view?usp=drive_link",
+      "2.4: how doth the little busy bee": "https://drive.google.com/file/d/1Q_YSlefH5YNVhDJgEM6nsT045WyX2i5V/view?usp=drive_link",
+      "2.5: Learn yoga from animal": "https://drive.google.com/file/d/1knWMfsQ4LEsW7bF8LbjqrpnvUapS5N9P/view?usp=drive_link",
+      "2.6: Chasing the sea monster": "https://drive.google.com/file/d/1QSA0MCcf49QiPUjqTD_3gHbpsxF2qS32/view?usp=drive_link",
+      "2.7: Great scientist": "https://drive.google.com/file/d/1Ro48dY0tIqgStaZQyVA3ubvaafYgkbXm/view?usp=drive_link",
+      "3.1: Tartary": "https://drive.google.com/file/d/1N1hnTudcpAx9JqIc4D1NCmfg9zyZmueI/view?usp=drive_link",
+      "3.2: Compare a programme": "https://drive.google.com/file/d/1KrDL1q7OKtwj4IjvMSgZx-ZpZXG2Ak08/view?usp=drive_link",
+      "3.3: A crow in the House": "https://drive.google.com/file/d/14xAlWetFvgTzd6xxiEoKnjwQlRvK2UbA/view?usp=drive_link",
+      "3.4: The Brook": "https://drive.google.com/file/d/1OQwmTCw-_fxHUlvtQOQzeC0bdQQZ56uv/view?usp=drive_link",
+      "3.5: News Analysis": "https://drive.google.com/file/d/1RB2_ctuVbLSVgrFDNNZ4kNOBqLAbKd3y/view?usp=drive_link",
+      "3.6: Think Before you Speak": "https://drive.google.com/file/d/1woB6I5rmagbOYE2EwB5D8NEi78Qfy060/view?usp=drive_link",
+      "4.1: Under the Green wood tree": "https://drive.google.com/file/d/1qiQCBaH-F7R3QsTwx5ij5fcg08Hr4DvY/view?usp=drive_link",
+      "4.2: Unke munke timpetoo": "https://drive.google.com/file/d/1JbPb84DbDAanVJb8iIh95JxxrX9hwj2a/view?usp=drive_link",
+      "4.3: The red - headed league": "https://drive.google.com/file/d/1iHNHOFhAHVZ-w7mAzEX6BBzF_7k38ZHp/view?usp=drive_link",
+      "4.4: Home sweet home": "https://drive.google.com/file/d/1Ug7MrU6Ftf5_KGwWcngdtOTkCV2l_DKx/view?usp=drive_link",
+      "4.5: Seeing eyes helping hand": "https://drive.google.com/file/d/1_wP5mFjCSeCSIvG3pBq5f24hxo0dQKDU/view?usp=drive_link",
+      "4.6: Papa panov's special Christmas": "https://drive.google.com/file/d/1OTez0piRRAAuyux7FLVmwg8hQRUzCB_M/view?usp=drive_link"
+  },
+   
+    "Mathmatics": {
+    "Chapter 1: Geometrical constructions": "https://drive.google.com/file/d/1rK7ptizcnhf8KE_q0FnDiBWZ1QhY81fy/view?usp=drive_link",
+    "Chapter 2: ": "",
+    "Chapter 3: HCF and LCM": "https://drive.google.com/file/d/1fawL81gF8qBwf_IvyEeWipnwV4GWMVDa/view?usp=drive_link",
+    "Chapter 4: Angles and pairs of angles": "https://drive.google.com/file/d/1FeRsAi0ZY_MJshx-3I5nMFqSiSlngEz8/view?usp=drive_link",
+    "Chapter 5: operations on rational number": "https://drive.google.com/file/d/1dMvPQ_YwK2uFMfvFT7xXY2867ACM2Fas/view?usp=drive_link",
+    "Chapter 6: Indices": "https://drive.google.com/file/d/1ZgOZponHlNJjJl_VVIwLqq5P_RIeAsVy/view?usp=drive_link",
+    "Chapter 7: Joint bar graph": "https://drive.google.com/file/d/1b_iVhikE-vvCHM004CrQcL96gh2j7haP/view?usp=drive_link",
+    "Chapter 8: Algebraic expressions and operations on them": "https://drive.google.com/file/d/1vYh0HoBv2p4lK0K7p3Av99NmcekFiNZo/view?usp=drive_link",
+    "Chapter 9: Direct proportion and inverse proportion": "https://drive.google.com/file/d/1aSPnN8AjPN7qKwP5xf2yfR_hdq96cn4V/view?usp=drive_link",
+    "Chapter 10: Banks and simple interest": "https://drive.google.com/file/d/19zS4-Af5CGLVTKFsXGZQ5jJqj3Z-mDEm/view?usp=drive_link",
+    "Chapter 11: Circle": "https://drive.google.com/file/d/1hI-Ow_TeyA4VVrImAQ82BuObOJ83qMtz/view?usp=drive_link",
+    "Chapter 12: perimeter and Area": "https://drive.google.com/file/d/1msQMtnad2MNTYZ7o8A1ODggaGrPWk8XV/view?usp=drive_link",
+    "Chapter 13: ": "",
+    "Chapter 14: Algebraic formulae - expansion of square": "https://drive.google.com/file/d/1FIK9Ksnax-ziCXLNCTsqZDankmXR1zMw/view?usp=drive_link",
+    "Chapter 15: Statistics": "https://drive.google.com/file/d/1fW2a5jY-dE0rzBDsgJNmHuPhYg64T4pj/view?usp=drive_link",
+    "Chapter 16: Miscellaneous problem set - 1": "https://drive.google.com/file/d/1SD1ej-dhADv5J52awddgDSJ9dA4Jq7GE/view?usp=drive_link",
+    "Chapter 17: Miscellaneous problem set - 2": "https://drive.google.com/file/d/1N3t1szUyargF2jluPgu4VByv2bYv8TLU/view?usp=drive_link",
+    "Chapter 1: properties of triangle": "https://drive.google.com/file/d/1qlao9f9UwEmDQ2Qwyn9t0HLjf4MZJ7qu/view?usp=drive_link",
+    "Chapter 2: Square and square roots ": "https://drive.google.com/file/d/171AZWmT-InOxhDAYlRFHkSxtDGMl6fiL/view?usp=drive_link",
+    "Chapter 3: Indices": "https://drive.google.com/file/d/14XMB7ezvnFJ0DOi7K-BpH07XMDC3Jd0Z/view?usp=drive_link",
+    "Chapter 4: Averages": "https://drive.google.com/file/d/128uuJJhQ703OQfcqMVuZ3rJ3njuxfeJs/view?usp=drive_link",
+    "Chapter 5: variation": "https://drive.google.com/file/d/1ugwqIx-QzfQeSpqdily3dVLIobqk5miu/view?usp=drive_link",
+    "Chapter 6: Theorem of pythagoras": "https://drive.google.com/file/d/1VvUyNldTjF8u7Zno_te8iRLerZ1RH1La/view?usp=drive_link",
+    "Chapter 7: Product of Algebraic Expressions": "https://drive.google.com/file/d/1nDznwJ2WM7J29qvzDg0eOaqEpDT7qqq0/view?usp=drive_link",
+    "Chapter 8: Congratulations of Triangles": "https://drive.google.com/file/d/1KQHOu-dWxXI9n_02TlRWLCD3YzHNqV4s/view?usp=drive_link",
+    "Chapter 9: ": "",
+    "Chapter 10: ": "",
+    "Chapter 11 Simple interest": "https://drive.google.com/file/d/1Lws2qvJT-jCM3kfXf7q8BWZs0D3OG9fo/view?usp=drive_link",
+    "Chapter 12: Rational Numbers ": "https://drive.google.com/file/d/1GDmn2UrBwnGuJn3AQScosooXsAbnSxKu/view?usp=drive_link",
+    "Chapter 13: ": "",
+    "Chapter 14: Profit and Loss": "https://drive.google.com/file/d/1c9xW0_7v7VDAeb_Q_-9IVs_OgdTTutc6/view?usp=drive_link",
+    "Chapter 15: Congruence": "https://drive.google.com/file/d/1vD9X8gUy-Pyi7V47SWrzGydSztc0XVDC/view?usp=drive_link",
+    "Chapter 16: Types of Quadrilaterals": "https://drive.google.com/file/d/1aZARnCK4CakJI9flV5oWZNYs3xPfv3ig/view?usp=drive_link",
+    "Chapter 17: Area": "https://drive.google.com/file/d/1fZERwLzXYzr_oPyt1tqZs8LyAdqJD0QB/view?usp=drive_link",
+    "Chapter 18: ": "",
+    "Chapter 19: Factors of Algebraic": "https://drive.google.com/file/d/1o3W6OX0Tk1uEBIiy9T61SjhdlI2NqxFl/view?usp=drive_link",
+    "Chapter 20: Joint bar graphs": "https://drive.google.com/file/d/1Gc_o_IW4pSnvIGwaIXo4OfDZpGpJBDT1/view?usp=drive_link",
+    "Chapter 21: Volume and surface area": "https://drive.google.com/file/d/1_HQs8br5io26dBsk3HTXGX0lYdDzyewC/view?usp=drive_link",
+    "Chapter 22: Circle": "https://drive.google.com/file/d/1y8jRaLl63RJE2lbSQ75xcTpGbTFXVP0c/view?usp=drive_link",
+    "Chapter 23: Congratulations Quadrilaterals": "https://drive.google.com/file/d/1WSzJmHXuIPVcl3A_u8skqfDsrybmYFAJ/view?usp=drive_link"
+  },
+  
+  "Genral Science": {
+    "1.The living world": "https://drive.google.com/file/d/1Wdq234vT-QTetj5eH4xYm15KkicjwlSQ/view?usp=drive_link",
+    "2.plants: structure and function": "https://drive.google.com/file/d/1LAhong4SfsWflvODH2YlajRwA4iLa01N/view?usp=drive_link",
+    "3.properties of natural resources": "https://drive.google.com/file/d/1HleaCOlznUQZ1MrabuwGGV-k0Q9Mmj9D/view?usp=drive_link",
+    "4.Nutrition in living organisms": "https://drive.google.com/file/d/1FKv6ap8zMTu0XoTdGLInaC69bATFYbDr/view?usp=drive_link",
+    "5.Food safety": "https://drive.google.com/file/d/1n7vSorafummDjL7qopRyxfiHb_5bilqM/view?usp=drive_link",
+    "6.Measurement of physics quantities": "https://drive.google.com/file/d/1dSDzDfG2lrwqz6qro7NtdQdHP7SnG1bM/view?usp=drive_link",
+    "7.Motion, force and work": "https://drive.google.com/file/d/1u3pqgvfXLO9ypaQHpRJdeRT2xw7XHhhP/view?usp=drive_link",
+    "8.Static electricity": "https://drive.google.com/file/d/1GDSv0VzrTSl0trmgo8N8NyQB54OMvuQt/view?usp=drive_link",
+    "9.Heat": "https://drive.google.com/file/d/1b2VTKPv4t89Y-JUAFuy8_8XZ8OtPvNyx/view?usp=drive_link",
+    "10.Disaster management": "https://drive.google.com/file/d/15HkSjSnzLytQ6-LmCFee6diVOFtn4I6v/view?usp=drive_link",
+    "11.Cell structure and micro organisms": "https://drive.google.com/file/d/1NrEeGRrDMGjvkhhAGIUst6fD2wYIdk3Z/view?usp=drive_link",
+    "12.The muscular system": "https://drive.google.com/file/d/19cIKYSeTECOer4Gj9QwHA7gbnriqMqfs/view?usp=drive_link",
+    "13.Changes - physical and chemical": "https://drive.google.com/file/d/1mUU4dUFMejpyArJoHC_wkftmzw9JSmUD/view?usp=drive_link",
+    "14.Elements, compound, and mixtures": "https://drive.google.com/file/d/1hxTt7jambCevC8nhBd1RsVK_aVNIW54x/view?usp=drive_link",
+    "15.Materials we use": "https://drive.google.com/file/d/1iKoOFhtnzl4hsz1qYwiZS_lac6hmAlMS/view?usp=drive_link",
+    "16.Natural resources": "https://drive.google.com/file/d/1tPS9HrwhcAjr7wHofV0-MxXMjqEFJqrs/view?usp=drive_link",
+    "17.Effects of light": "https://drive.google.com/file/d/1Do2aYR5LS_J6tosllhlqxnAOAVh9VvMT/view?usp=drive_link",
+    "18.Sound: production of sound": "https://drive.google.com/file/d/1exhmQdLW4igbTmDBhkyRIlmgZ43rrX5U/view?usp=drive_link",
+    "19.Properties of a magnetic field": "https://drive.google.com/file/d/1X1zUikBPguVX6WHGkWWgSNV9-Dio2dmD/view?usp=drive_link",
+    "20.In the world of star": "https://drive.google.com/file/d/1gGnSIbUe938yOiKjceGkqvRb6i8KzEm0/view?usp=drive_link",
+    "1.Natural resource": "https://drive.google.com/file/d/1awfxD3iFFKwEcNEBD4ozulh1_W9ipVO3/view?usp=drive_link",
+    "2.Water - A natural resource": "https://drive.google.com/file/d/15bXPuXWgf_nys3steRBRxBNYreKvSdXa/view?usp=drive_link",
+    "3.propagation of light": "https://drive.google.com/file/d/1Ghwv_5O-28OzY5fYeB8AOBx2OWES0QBc/view?usp=drive_link",
+    "4.Transmission of heat": "https://drive.google.com/file/d/10ACOS1uq7uqw05HqPqUIIcGQX6t6tm_W/view?usp=drive_link",
+    "5.Effects of heat": "https://drive.google.com/file/d/1JBLFnZSLzC1_xT1mgoPycKv1ieXrm_j3/view?usp=drive_link",
+    "6.The organisation of living things": "https://drive.google.com/file/d/1674nQ7wmG-HyPZW4D5uI_ilnG9gi_o9D/view?usp=drive_link",
+    "7.Reproduction in Living": "https://drive.google.com/file/d/15L7Gl8ulZoy_UvufQQZcgr1J9asVatZq/view?usp=drive_link",
+    "8.Circulation of substances": "https://drive.google.com/file/d/1Vujg0JvNZaDIXety2zB58KX8E5IoxDwJ/view?usp=drive_link",
+    "9.Classification of substances": "https://drive.google.com/file/d/1FtXtLIHe7N7dlC0Q61bY0pEj_ygG7vGa/view?usp=drive_link",
+    "10.Production of sound": "https://drive.google.com/file/d/1nH8zsqfPThFZIIljK3E2KfDFxEgyViWX/view?usp=drive_link",
+    "11.Propagation of sound waves": "https://drive.google.com/file/d/1cEs8mcahpV-Wq1m5tyeGo_j4vuahB5jq/view?usp=drive_link",
+    "12.Electric charge": "https://drive.google.com/file/d/1Mse3O3_orWnhYDwQRm4YGol1Nk0ZJhAI/view?usp=drive_link",
+    "13.Food and Nutrition": "https://drive.google.com/file/d/1h7Xnp-Pnnsa5O99Z0_N7iXW-RMG-ho8i/view?usp=drive_link",
+    "14.Food and Protection of food": "https://drive.google.com/file/d/1Sfx8lZ3o7YsRN8FsuFJBAKYQBltvxQH8/view?usp=drive_link",
+    "15.Heath and Disease": "https://drive.google.com/file/d/1C3u2hJlVFri1bgMR7n3hZvChdLGLEBr-/view?usp=drive_link",
+    "16.Control and Coordination": "https://drive.google.com/file/d/1xD4JEN3TIcSr52j6WOaeG-J1J893pdfP/view?usp=drive_link",
+    "17.Acids, Bases and salts": "https://drive.google.com/file/d/1kIh-g8arfk3ocmg9DSd_G7jV7RjlqhMw/view?usp=drive_link",
+    "18.Properties of water ": "https://drive.google.com/file/d/1313sW6ZT7IyOYURJVUj7hCFhyqfJ0XQh/view?usp=drive_link",
+  },
+  "History and Civics": {
+    "Chapter 1: Sources of History": "https://drive.google.com/file/d/17d54M22dAxxLiVG9IzY1-3sA44pm2oXC/view?usp=drive_link",
+    "Chapter 2: Indian before the Times of Shivaji Maharaj": "https://drive.google.com/file/d/1UEAwvfuFz0qObUdaIZ6Uhu1YkYsgkH9t/view?usp=drive_link",
+    "Chapter 3: Religious Synthesis": "https://drive.google.com/file/d/1RTkrWkJ1XttyI1bTghV-qiGuVURFao9s/view?usp=drive_link",
+    "Chapter 4: Maharashtra before The Times of Shivaji Maharaj": "https://drive.google.com/file/d/1ZTQsfC-zQtw1uXav_zoigLEKYKpeBfmB/view?usp=drive_link",
+    "Chapter 5: The foundation of the Swaraj": "https://drive.google.com/file/d/12kQH4KhT3EW0lP6aHZrZtUfhhjiWr5fy/view?usp=drive_link",
+    "Chapter 6: Conflict with the Mughals": "https://drive.google.com/file/d/1eBBIO5lcKU-HRB23JQd0Kc9SeEbz-1SO/view?usp=drive_link",
+    "Chapter 7: the administration of the Swaraj": "https://drive.google.com/file/d/1Giwnu8IZcA_VuYEARiHmtPQhhWrRbWc8/view?usp=drive_link",
+    "Chapter 8: An Ideal rules ": "https://drive.google.com/file/d/1nAKUT1PhfTDgl9vp4MUI_O6n4fh29cwR/view?usp=drive_link",
+    "Chapter 9: the Maratha war of independence": "https://drive.google.com/file/d/1gqjs5Y3SmsWq0NLWyjIWX3Fo7A9uUCkX/view?usp=drive_link",
+    "Chapter 10: the expression  the Moradabad ": "https://drive.google.com/file/d/1qEc70zUCwUoBMD2bff3CH-h9earVWRQU/view?usp=drive_link",
+    "Chapter 11: Maratha the protectors of the nation": "https://drive.google.com/file/d/1e22Yhpzc3dz-2btFA1_WqrMCKCwi3hTO/view?usp=drive_link",
+    "Chapter 12: progression of the expire": "https://drive.google.com/file/d/1qkqUXhAklOIs-KbdQftyWJbbgyJXz0Yu/view?usp=drive_link",
+    "Chapter 13: life of the people in Maharashtra": "https://drive.google.com/file/d/13CJgufLA6cCFbbIgIw0jpgkcF-ZXXdxL/view?usp=drive_link",
+    "Chapter 14: preamble to the constitution": "https://drive.google.com/file/d/1wPZUfZgbmxFPMwB9g7c4c6pvhYabvJJf/view?usp=drive_link",
+    "Chapter 15: factory of the constitution": "https://drive.google.com/file/d/1HenommpEHZBXyaxp1eu3Bv5Y9rg2hjaO/view?usp=drive_link",
+    "Chapter 16: fundamental right part-1": "https://drive.google.com/file/d/1AhbBBbOQA0HVKQgBsr4QA91R6D4NLaNI/view?usp=drive_link",
+    "Chapter 17: fundamental right part 2": "https://drive.google.com/file/d/1pU3aQXEQhC59nW0oZzCBhmQ9BacKukSl/view?usp=drive_link",
+    "Chapter 18: fundamental duties": "https://drive.google.com/file/d/1Xar5AYd468MfMsmEz2OABWaBAEDkMrEB/view?usp=drive_link"
+  },
+  "Geography": {
+    "Chapter 1: ": "",
+    "Chapter 2: ": "",
+    "Chapter 3: ": "",
+    "Chapter 4: ": "",
+    "Chapter 5: ": "",
+    "Chapter 6: ": "",
+    "Chapter 7: ": "",
+    "Chapter 8: ": "",
+    "Chapter 9: ": "",
+    "Chapter 10: ": ""
+  },
+  "Marathi": {
+    "पाठ 1: ": "",
+    "पाठ 2: ": "",
+    "पाठ 3: ": "",
+    "पाठ 4: ": "",
+    "पाठ 5: ": "",
+    "पाठ 6: ": "",
+    "पाठ 7: ": "",
+    "पाठ 8: ": "",
+    "पाठ 9: ": "",
+    "पाठ 10: ": ""
+  },
+  "Hindi": {
+    "पाठ 1: ": "",
+    "पाठ 2: ": "",
+    "पाठ 3: ": "",
+    "पाठ 4: ": "",
+    "पाठ 5: ": "",
+    "पाठ 6: ": "",
+    "पाठ 7: ": "",
+    "पाठ 8: ": "",
+    "पाठ 9: ": "",
+    "पाठ 10: ": ""
+  }
+},
+
+"Class 8": {
+  "English": {
+    "Chapter 1: A time to believe": "https://drive.google.com/file/d/1oLle1pLLzYV12elQDIWuUtTUZu2TUlXh/view?usp=drive_link",
+    "Chapter 2: Dick whittington and his cat": "https://drive.google.com/file/d/1U_Wg2YPv8ar3xyjjwOFI7OSydyIScx_M/view?usp=drive_link",
+    "Chapter 3: The pilgrim": "https://drive.google.com/file/d/1MJ4L1xgQToAZxTgBfGuuA9DmYqIuYKc_/view?usp=drive_link",
+    "Chapter 4: Ravathi's musial plants": "https://drive.google.com/file/d/1R9XMGnljR47FrZkEwXCcVVlOp11eiiOI/view?usp=drive_link",
+    "Chapter 5: vocation": "https://drive.google.com/file/d/1G88SAAfIJp406bEW86cd_FeG2HJ87NnZ/view?usp=drive_link",
+    "Chapter 6: Natural created man and woman as equals": "https://drive.google.com/file/d/1wlBzPCYsZ9LPLq9ve8mud0t7R_MjsXQf/view?usp=drive_link",
+    "Chapter 7: The worm": "https://drive.google.com/file/d/1ZuHkiEdBeH46OBOBZRtPn-q3FGtF_HqV/view?usp=drive_link",
+    "Chapter 8: Three visions for India": "https://drive.google.com/file/d/1UwqHKB6Fuln_MlmnfYTgBRZF5G0IiOMr/view?usp=drive_link",
+    "Chapter 9: The happy prince": "https://drive.google.com/file/d/1gNJfP2BVosdTDneFqNjiuvv-iSm-ubyY/view?usp=drive_link",
+    "Chapter 10: The plate of gold": "https://drive.google.com/file/d/1zcr8qonhF3c-zamCfUOTuFIwzZz-0vQ7/view?usp=drive_link",
+    "Chapter 11: The kite festival": "https://drive.google.com/file/d/1evGHUP4rn1rgN9wHWfUwyGJc9P1mzfjl/view?usp=drive_link",
+    "Chapter 12: The last leaf": "https://drive.google.com/file/d/1yKkR97vzl8L66ID6RthK_2OJxsJW21sn/view?usp=drive_link",
+    "Chapter 13: Leisure": "https://drive.google.com/file/d/1k2jW8Q7ggaG4IOpJNrpXCkMRUMglN2-0/view?usp=drive_link",
+    "Chapter 14: The vet": "https://drive.google.com/file/d/1xVT0jQ4tNAHhXf4NWMflb1xk_x6TpKJy/view?usp=drive_link",
+    "Chapter 15: Revolutionary steps in surgery": "https://drive.google.com/file/d/1S7MkIKF-ng5UCidk4Cow224KYWuq7mzK/view?usp=drive_link",
+    "Chapter 16: The bees": "https://drive.google.com/file/d/1R3GPC68bOMUL8pLnRzEoHooQqIgYvcya/view?usp=drive_link",
+    "Chapter 17: Ramanujan": "https://drive.google.com/file/d/1GuOwX3IGI6SwR1cmAyIi8urFDfNY-yfP/view?usp=drive_link",
+    "Chapter 18: A battle to baffle": "https://drive.google.com/file/d/1BAcoO70IzARtciV6wccPpnta7ahjDBr9/view?usp=drive_link",
+    },
+
+"Mathmatics": {
+  " 1: ": "",
+  " 2: Parallel Line and Transversal": "https://drive.google.com/file/d/1sTi9aHNREu7aUDodKeVUxlaSuTPf8mpT/view?usp=drive_link",
+  " 3: Indices and Cube Root": "https://drive.google.com/file/d/1eg-tJgPbnELh9OaB3wp295P2C8Zh6Hmk/view?usp=drive_link",
+  " 4: Altitude  and medians of Triangle": "https://drive.google.com/file/d/136qU88GJ2eKdoBD9HfcX7_euiNDv6SFY/view?usp=drive_link",
+  " 5: Exemption formula": "https://drive.google.com/file/d/1UfoKbPhOhErKJe8ifkukpLA1PYcSNMRA/view?usp=drive_link",
+  " 6: Factorasation of Algebraic Expressions": "https://drive.google.com/file/d/1JTLeUGftZdtPXEP4cnLjQfk7Nnjz9iDy/view?usp=drive_link",
+  " 7: Variation": "https://drive.google.com/file/d/18EI0WomySyawbw_bNH2z3xMhg9PwfaLO/view?usp=drive_link",
+  " 8: ": "",
+  " 9: Discount and Commision": "https://drive.google.com/file/d/10kWt2syKi4o03p8TqQ6liP4fNPhuz5zr/view?usp=drive_link",
+  " 10: Division of polynomials": "https://drive.google.com/file/d/1opRdyTaRfYCcRybEczgh8QcE4CXvFgTb/view?usp=drive_link",
+  " 11: Statistics": "https://drive.google.com/file/d/1sRksPcqu-gd9q713RA97I_0620AkNKRX/view?usp=drive_link",
+  " 12: Equations in Varible": "https://drive.google.com/file/d/1FAvgv-oldqTQ3w8TpWXM66AqQGTfWXbX/view?usp=drive_link",
+  " 13: Congruence of Triangles": "https://drive.google.com/file/d/1R81kAOxVhws-0C7HYaqFJiRiHJYcPQfD/view?usp=drive_link",
+  " 14: Compound Interest": "https://drive.google.com/file/d/1_yg_fNlnduTEC7IRlYYSnOZstDvdaVmg/view?usp=drive_link",
+  " 15: Area": "https://drive.google.com/file/d/1E-fy3I05AsvwDqp3I1R7sIAu0yn_VQtM/view?usp=drive_link",
+  " 16: Surface Area and Volume": "https://drive.google.com/file/d/1EG0mgdbT2iB0x3tHbAXliBvrKiPvXwCe/view?usp=drive_link",
+  " 17: Circle :chord and Arc": "https://drive.google.com/file/d/1rCZL97jl0uT5FPEMLshTU3KqYxvUqwU7/view?usp=drive_link"
+},
+
+"Genral Science": {
+ "1: Living World and Classification Microbes": "https://drive.google.com/file/d/1L3FIk64BxL5tI8cdSVSGsjj25_fjuUj9/view?usp=drive_link",
+ "2: Health and Diseases": "https://drive.google.com/file/d/1VkNHLQA6VeHhTANoOLgkLLglvRZOq-pI/view?usp=drive_link",
+ "3: Force and Pressure": "https://drive.google.com/file/d/1fBD3RQ6VZBkQJinMRYuWL13FOpKjfwla/view?usp=drive_link",
+ "4: Current Electricity and Magnetism": "https://drive.google.com/file/d/1P7CbX88bYfsY9ECzj34px_1IZuvd85dQ/view?usp=drive_link",
+ "5: Inside and Atom": "https://drive.google.com/file/d/1LXs2vJx9NB__pYWW8wxb5f1VJw_zSBfv/view?usp=drive_link",
+ "6: Composition of Matter": "https://drive.google.com/file/d/1YNulh6daHIMNPQx7FGDZhRve-wvr4oNu/view?usp=drive_link",
+ "7: Metal and Nonmetal": "https://drive.google.com/file/d/1A5SEgJwHSYhR7t4I50afk5QBlImyAKPw/view?usp=drive_link",
+ "8: Pollution": "https://drive.google.com/file/d/1XxmhJc23P_Sr9oQj3j1InI8AsS8_bALq/view?usp=drive_link",
+ "9: Disaster Management": "https://drive.google.com/file/d/1k3_RQ4hSJC8ihNuw-MmDqCW6LdeKjDtg/view?usp=drive_link",
+ "10: Cell and Cell Organelles": "https://drive.google.com/file/d/1KawtS11OLRJS22NHkjwMvmHUDlxS7W8C/view?usp=drive_link",
+ "11: Human Body and Organ System": "https://drive.google.com/file/d/14mngIAyUs9CeFxKK9OqunoMtttPJy6oL/view?usp=drive_link",
+ "12: Introduction to Acid and Base": "https://drive.google.com/file/d/1BuSAEDCxPuk8OSjgv-KKFNu4NP03jhE3/view?usp=drive_link",
+ "13: Chemical Change and Chemical Bond": "https://drive.google.com/file/d/1uXYNiiYnhXZNbF-cMWkflgKChpOmt13f/view?usp=drive_link",
+ "14: Measurement and Effects of Heat": "https://drive.google.com/file/d/1nekb8Lx_6qnGuzquUKcXRbCoVHXFjnrW/view?usp=drive_link",
+ "15: Sound": "https://drive.google.com/file/d/1M9Ugj9wrToYf-tZx_imuO3aff-hESh2V/view?usp=drive_link",
+ "16: Reflections of Light": "https://drive.google.com/file/d/1w8jr9zGS9AavePxAsRoQgzKd15Bhv0i1/view?usp=drive_link",
+ "17: Man Made Materials": "https://drive.google.com/file/d/116a-ileQ1Ew40TwU_C5j18wxxm4yJJ3m/view?usp=drive_link",
+ "18: Animal Husbandry": "https://drive.google.com/file/d/1kwHxfm_7LA0_Lyrg1TZ_GFQCFSquhod7/view?usp=drive_link",
+},
+"History and Civics": {
+    "Chapter 1: sources of History": "https://drive.google.com/file/d/17p8u4ve6FwMEN6e-zcEMwm5rdlx0j0Zi/view?usp=drive_link",
+    "Chapter 2: Europe and india": "https://drive.google.com/file/d/1zkXp7wswZbQ7aWIhXWRjkVfKdceGPzlk/view?usp=drive_link",
+    "Chapter 3: Effects of British rule": "https://drive.google.com/file/d/1Yqt6HWe-vYLZXB9aT8zwJmmMrIixBoLN/view?usp=drive_link",
+    "Chapter 4: The freedom struggle of 1857": "https://drive.google.com/file/d/1QgHjRystTEzWvGwGh6zKMXtJT0T-ldXI/view?usp=drive_link",
+    "Chapter 5: Social and religious reforms": "https://drive.google.com/file/d/1XycFJJrCGqrHRxtG1it66gdVD0VkN8uv/view?usp=drive_link",
+    "Chapter 6: Beginning of freedom movement": "https://drive.google.com/file/d/1PehQiYh7-GcjJufhJrTUdLliwqbX36Mg/view?usp=drive_link",
+    "Chapter 7: Non - co - operation movement": "https://drive.google.com/file/d/1jQ7P1HvGaFfQURrZQpcVa6dB1zQ-pX4z/view?usp=drive_link",
+    "Chapter 8: Civil disobedience movement": "https://drive.google.com/file/d/1UnyVALZIqkXiL00_3iDctfHfbQk1PkJT/view?usp=drive_link",
+    "Chapter 9: Last phase of struggle for independence": "https://drive.google.com/file/d/1HXr6pA1a32RtQvF5jtmB4SAT7EV6zRwz/view?usp=drive_link",
+    "Chapter 10: Armed revolutionary movement": "https://drive.google.com/file/d/1-wsWg1YInMZhS0FCF6rTzIRVM3mMLVjS/view?usp=drive_link",
+    "Chapter 11: Struggle for equality": "https://drive.google.com/file/d/1i7FbdCExxefESmcxWh4wmivxj7rTmBXm/view?usp=drive_link",
+    "Chapter 12: India grains independence": "https://drive.google.com/file/d/100JvqZB8uXgUkz475gNs3x4tQHzTQv93/view?usp=drive_link",
+    "Chapter 13: fulfillment of struggle for independence": "https://drive.google.com/file/d/1RzapQOHLtRs4V0yy40wb6lmaRjpfzOhw/view?usp=drive_link",
+    "Chapter 14: Formation of state of Maharashtra": "https://drive.google.com/file/d/1PVeWkrxwocg6MBRZPxk_yOxRq787ZfbX/view?usp=drive_link",
+    "Chapter 1: Introduction to the parliamentary system": "https://drive.google.com/file/d/1EAw24IY6-QfwAB7Hk29er8lCRth5qmS4/view?usp=drive_link",
+    "Chapter 2: The Indian parliament": "https://drive.google.com/file/d/1429bG0s6cty9va9lIS1KuDkmbWVbLVs9/view?usp=drive_link",
+    "Chapter 3: The union executive": "https://drive.google.com/file/d/12wKoHMfQppnpIZc1HoMwaTYQbzb-EgZL/view?usp=drive_link",
+    "Chapter 4: The Indian judicial system": "https://drive.google.com/file/d/17l0ETbfEEURJ7Jc6Igq4eJxUnx6KCUSJ/view?usp=drive_link",
+    "Chapter 5: The state government": "https://drive.google.com/file/d/1gV6E74VFBomYn54Avpwh4gGuyU-MxCMj/view?usp=drive_link",
+    "Chapter 6: Bureaucracy": "https://drive.google.com/file/d/1UTv4itDXgzSO2yhG1TWr113BZhDkpQIK/view?usp=drive_link"
+ },
+"Geography": {
+"Chapter 1: Local Time and Standard Time": "https://drive.google.com/file/d/167NaOuKsYYN5pV8tR4zvO4tQzb7u7A_-/view?usp=drive_link",
+"Chapter 2: Interior of the Earth": "https://drive.google.com/file/d/1YtQHuWaOqDaDpFbhBjIU0xSXAI3bsvQe/view?usp=drive_link",
+"Chapter 3: Humidity and clouds": "https://drive.google.com/file/d/150d46K4v2lI9L7ckeOoSPktCaotXLirL/view?usp=drive_link",
+"Chapter 4: structure of ocean floor": "https://drive.google.com/file/d/1FZCLYcl61HfNr_K3_WQxvDw3qQk3wi4B/view?usp=drive_link",
+"Chapter 5: ocean currents": "https://drive.google.com/file/d/1n7esKL-Kcw7Q_VkSU-0YhLl2l6z7K-yI/view?usp=drive_link",
+"Chapter 6: Land use": "https://drive.google.com/file/d/1wE0gOA4Z4EQPgAYcN8MExTthHZA7NKG4/view?usp=drive_link",
+"Chapter 7: population": "https://drive.google.com/file/d/1Al65C01Yf2n5GKuhMjvtPGwRKXrmIut0/view?usp=drive_link",
+"Chapter 8: lndustries": "https://drive.google.com/file/d/1EfBFcueQAq43bJpjFdl5KTyHG9oTOI_k/view?usp=drive_link",
+"Chapter 9: Map scale": "https://drive.google.com/file/d/1xn6phJVVCNLPsHy2-lGcRI64fRUv8Abh/view?usp=drive_link"
+ },
+ 
+ "Hindi": {
+    "पाठ 1.1: हे मातृभूमि": "https://drive.google.com/file/d/1rBcxPpQCxEww28zYjeg_MoHTNCcYmtCe/view?usp=drive_link",
+    "पाठ 1.2: वारिस कौन": "https://drive.google.com/file/d/1niuF1vRllmoQaQNw2UBRV_72Pi2qhLJy/view?usp=drive_link",
+    "पाठ 1.3: नाखून क्यू बढते ह!": "https://drive.google.com/file/d/1l1AuB5ZzhWRmbw8Yfmk8d0bS1No___L3/view?usp=drive_link",
+    "पाठ 1.4: गाँव - शहर": "https://drive.google.com/file/d/1XZgp1xlrgj-_Mhqh9v5MgfrJ5zlrRxGw/view?usp=drive_link",
+    "पाठ 1.5: मधुबन": "https://drive.google.com/file/d/1lKEGTPqfHjYEtweu4A-yMMwMGe6rVyKS/view?usp=drive_link",
+    "पाठ 1.6: जरा प्यार से बोलना सीख लिजे": "https://drive.google.com/file/d/14gMwjfEIXZgLVGECIdTXYSVZylNzQFUF/view?usp=drive_link",
+    "पाठ 1.7: मेरे रजा साहाब": "https://drive.google.com/file/d/1imLy5XDNO-iFX2lcvHdnh2qrO879-tUQ/view?usp=drive_link",
+    "पाठ 1.8: पुर्ण विश्राम": "https://drive.google.com/file/d/1afQD7R8PKVdYA3DNTZcIOEYJqUsers00/view?usp=drive_link",
+    "पाठ 2.1: धरती का आँगन महके": "https://drive.google.com/file/d/1M6NoOYTvscbQnRvluoBae27yzA5aOvNG/view?usp=drive_link",
+    "पाठ 2.2: दो लघुकथाएँ": "https://drive.google.com/file/d/1LT3R7i4_2KpOC-5j15PJ7qggwLCDHlNz/view?usp=drive_link",
+    "पाठ 2.3: लकड़हारा और वन": "https://drive.google.com/file/d/1XF5O1BpK2w2GgW1tugvXQzerp6vDr3F5/view?usp=drive_link",
+    "पाठ 2.4: सौहार्द - सौमनस्य": "https://drive.google.com/file/d/1Qc1EnyhDTR8bJIxtNWgMfQcCzefFK2wU/view?usp=drive_link",
+    "पाठ 2.5: खेती से आई तब्दीलियाँ": "https://drive.google.com/file/d/1ZC_RBUsE5TKOlNn0RvH-rWIRas75RBRz/view?usp=drive_link",
+    "पाठ 2.6: अंधायुग": "https://drive.google.com/file/d/1EavCWBVItkJevkN8TDf9b82X2CratzFC/view?usp=drive_link",
+    "पाठ 2.7: स्वराज्य मेरा जन्मसिद्ध अधिकार है": "https://drive.google.com/file/d/1W7VHf0kceZCYWoKb921YpBY9dj68PTDW/view?usp=drive_link",
+    "पाठ 2.8: मेरा विद्रोह": "https://drive.google.com/file/d/1S5xXgjv1HFbMuzaEGFkBtIbegMTa-acR/view?usp=drive_link",
+    "पाठ 2.9: नहीं कुछ इससे बढ़कर": "https://drive.google.com/file/d/1Xd8-Y1U71ieED4kQHh_TtQh8Ri3CErqK/view?usp=drive_link"
+  }
+},
+
+"Class 9": {
+
+"Math-1": {
+    "Chapter 1: Sets": "https://drive.google.com/file/d/1yJ0MP08ctKGc8e-m74oa-TK8e_kGdydG/view?usp=sharing",
+    "Chapter 2: Real Numbers": "https://drive.google.com/file/d/1dnayxVr54WAVw04-gdoFH-hEAzsNEzp-/view?usp=sharing",
+    "Chapter 3: Polynomials": "https://drive.google.com/file/d/1Zp4lKn1J4Tr8gBSLyCgEi973zvNPCVOF/view?usp=drive_link",
+    "Chapter 4: Ratio and Proportion": "https://drive.google.com/file/d/1lts9FswLnImKC4SpmLCvcsOkMdDZ4v1q/view?usp=drive_link",
+    "Chapter 5: Linear Equations in Two variables": "https://drive.google.com/file/d/1Jr3-XZ0lCPXso2jmF_PvNwV2ReWzJixG/view?usp=drive_link",
+    "Chapter 6: Finacial planning": "https://drive.google.com/file/d/1ysaJI2zWe_CTTDq9oXeAte3lqTuHT8Uh/view?usp=drive_link",
+    "Chapter 7: Statistics": "https://drive.google.com/file/d/1reTEksVZl1ciRxvtu_oLiS6WYXjs_9wa/view?usp=drive_link",
+ },
+
+"Math-2": {
+    "Chapter 1: Basic conapts in Geometry": "https://drive.google.com/file/d/1iPlo3Bg7DKdlsa8NaIxaRd9yus8oSZNl/view?usp=drive_link",
+    "Chapter 2: Parallel Lines": "https://drive.google.com/file/d/1NxAkeuX6cVTVfA0eZM1kK_WGp70cTHWA/view?usp=drive_link",
+    "Chapter 3: Triangles": "https://drive.google.com/file/d/1c6Hg4JFnhmUwg3ZAciWIKJQBB1hx_tP-/view?usp=drive_link",
+    "Chapter 4: Constructions of Triangles": "https://drive.google.com/file/d/10PR2n5DlnlVQAlF57vWSt6gV-B0kPgeS/view?usp=drive_link",
+    "Chapter 5: Quadrilaterals": "https://drive.google.com/file/d/1G1QneQqciazoUych1o1SfU11C8v8SZh4/view?usp=drive_link",
+    "Chapter 6: Circles": "https://drive.google.com/file/d/1MAn3bItJ_i_zEa1nUYdtJP1OBNltxr7U/view?usp=drive_link",
+    "Chapter 7: Co-ordinate Geometry": "https://drive.google.com/file/d/1TRSQOqmgYOP3fGQy4oifv0cIB1McqnNG/view?usp=drive_link",
+    "Chapter 8: Trigonometry": "https://drive.google.com/file/d/1s58UvOOcIHi1JTfXMj24D_u9kdN-8E4D/view?usp=drive_link",
+    "Chapter 9:  Surface Area and Volume": "https://drive.google.com/file/d/118i9FNMA4LrDu9p-D3w0EjdI71UHSSLr/view?usp=drive_link"
+  },
+
+  "Science": {
+    "Chapter 1: Laws of Motion": "https://drive.google.com/file/d/1NCTxF1G5R2i6kFMWb8WSlP31mWZoxmtO/view?usp=drive_link",
+    "Chapter 2: Work and Energy": "https://drive.google.com/file/d/1dJORwp6Zcq2V60BHdVbu4K9ubrd972KE/view?usp=drive_link",
+    "Chapter 3: Current Electricity": "https://drive.google.com/file/d/1EPRfPkEysPS09x9dqpAlmcd9s08IjZzy/view?usp=drive_link",
+    "Chapter 4: Measurement of motion": "https://drive.google.com/file/d/1ytD8wPjjcWjZil9g_NNDaReJRcb-HAfR/view?usp=drive_link",
+    "Chapter 5: Acids, Bases, and salts": "https://drive.google.com/file/d/1n9hWXb2fUl1AW3RON1ETK1iziF0ieECn/view?usp=drive_link",
+    "Chapter 6: classification of Plant": "https://drive.google.com/file/d/17Ail4nU4s8yx7M_hfMUuXp529fMmBefs/view?usp=drive_link",
+    "Chapter 7: Energy flow in an ecosystem": "https://drive.google.com/file/d/1uSe-KynokRdr2n-tOjuDNK2hZXc-vUme/view?usp=drive_link",
+    "Chapter 8: Useful and harmful microbes": "https://drive.google.com/file/d/1FNtLnPJK5dc1JgMLyZ1-kRtjjK8D6IK6/view?usp=drive_link",
+    "Chapter 9: Environment Management": "https://drive.google.com/file/d/1IJgjLuvzVy82jxY3z_gWiigjMk5Ff8VI/view?usp=drive_link",
+    "Chapter 10: ": "",
+    "Chapter 11: Reflection of light": "https://drive.google.com/file/d/1J3h0S_HRQcPXaWjCrXjkoLKH8TWUv2ZP/view?usp=drive_link",
+    "Chapter 12: Study of Sound": "https://drive.google.com/file/d/19VJFwNZk_j1F3nIqEN3K0j-s3gIgTPiS/view?usp=drive_link",
+    "Chapter 13: Carbon an important element": "https://drive.google.com/file/d/1oeS8UDokysgtStzgKzpg2joZHGmQ9Q-p/view?usp=drive_link",
+    "Chapter 14: Substances in common use": "https://drive.google.com/file/d/15jbyF1Cp0UHsxUu5PBJgJ0_MEq01pKMv/view?usp=drive_link",
+    "Chapter 15: Life Processes in Living organisms": "https://drive.google.com/file/d/1sJws-XYOVSZ2ZU11ZBecWCVDDGJvew_n/view?usp=drive_link",
+    "Chapter 16: ": "",
+    "Chapter 17: Introduction to biotechnology": "https://drive.google.com/file/d/1nVkdQbz5yfVp2p3Mw57z9yFU1Ng7iaE5/view?usp=drive_link"
+    },
+  "Geography": {
+    "Chapter 1: distributional maps": "https://drive.google.com/file/d/14gq4sMBjUFQIXt0fo0kG5JFf8x9VTnBP/view?usp=drive_link",
+    "Chapter 2: Endogenetic movement": "https://drive.google.com/file/d/1wcXy_n2_awvbv9eZtvyceCNWNQMS2SRE/view?usp=drive_link",
+    "Chapter 3: exogenetic movement part - 1": "https://drive.google.com/file/d/1Uob6_CsTUYD8oQ7rIZgBQ9IPgE3I2_L7/view?usp=drive_link",
+    "Chapter 4: exogenetic movement part - 2": "https://drive.google.com/file/d/1YoOWChHDWtXm8D2sOkd6S7d3eUzLvJHy/view?usp=drive_link",
+    "Chapter 5: Precipetation": "https://drive.google.com/file/d/1md8b_F37BCIGBAlOlhq4pIdUOeRnU46J/view?usp=drive_link",
+    "Chapter 6: properties of sea water": "https://drive.google.com/file/d/1ddNMNK4T96ClLlXMywDGSw6_0WZ_eBoK/view?usp=drive_link",
+    "Chapter 7: International date line": "https://drive.google.com/file/d/1OV23jYlC_KYlLkCF_6e78xDWNp3MYS0f/view?usp=drive_link",
+    "Chapter 8: Introduction to economics": "https://drive.google.com/file/d/14yJKx-REeXZN7POZQv4fTX8Hg76W2ZHr/view?usp=drive_link",
+    "Chapter 9: Trade": "https://drive.google.com/file/d/1y9OaQpRJQQn7vmYilKm9XFsdFXI3-Fa9/view?usp=drive_link",
+    "Chapter 10: Urbanisation": "https://drive.google.com/file/d/1fnwVP5pm6Dq9N6fLs5_LQHzMJgNFgvtD/view?usp=drive_link",
+    "Chapter 11: Transport and communication": "https://drive.google.com/file/d/1dcq68RSiHSGARI1LbcqvYqirGgS4pCSH/view?usp=drive_link",
+    "Chapter 12: Tourism": "https://drive.google.com/file/d/16CunGShOkoqh-O9p5-1lf0qqTa4abK3F/view?usp=drive_link"
+  },
+
+    "Hindi": {
+    "पाठ 1: आराधना ": "https://drive.google.com/file/d/13-QcyGj5FYilFKP3b67v1I8mxhMYJlqx/view?usp=drive_link",
+    "पाठ 2: बारहमासा": "https://drive.google.com/file/d/1kegtg7Mu8aBjSNP7THGzVNI1mfQCvbpR/view?usp=drive_link",
+    "पाठ 3: विपत्तियों से रक्षा कर": "https://drive.google.com/file/d/1c3JIWJMP2KkA3hlKUFmardzhPeHh15mW/view?usp=drive_link",
+    "पाठ 4: शेखचिल्ली लोकभारती": "https://drive.google.com/file/d/1lLqFjM91f7-Z1nV3Sx5ggliHUhakK9K7/view?usp=drive_link",
+    "पाठ 5: लड़की का पिता": "https://drive.google.com/file/d/1YliNfRPwYFnXVTrsHR9IYRixwtByKCDg/view?usp=drive_link",
+    "पाठ 6: परदुषित हवा हर साँस में": "https://drive.google.com/file/d/1VzF98zfkqagYqhaTpkuJmfYfra1PQiXh/view?usp=drive_link",
+    "पाठ 7: इंब्राहीम गार्दी": "https://drive.google.com/file/d/1ksUnIVj73ukugZlSfN3w5YIudHIAEyho/view?usp=drive_link",
+    "पाठ 8: कोलंबस का जहाजी सफर": "https://drive.google.com/file/d/1EcUSzXjjLNF0CYH6YjkwVpYgYPS1VM_F/view?usp=drive_link",
+    "पाठ 9: हे नम्रता के सम्राट": "https://drive.google.com/file/d/1W9a6HB7QJ2N9DkQrDK10jkO4pMac8_9S/view?usp=drive_link",
+    "पाठ 10: संत  कवि भारती (कबीर)": "https://drive.google.com/file/d/1VVfnVxgVOOuuFuQPO2mvE0xm5B50BK7h/view?usp=drive_link",
+    "पाठ 11: मुत्कि की आकांक्षा": "https://drive.google.com/file/d/1gDek5KoQiYPfs9M5xqYuJ5vcp1eRChFd/view?usp=drive_link",
+    "पाठ 12: विज्ञापनयुग": "https://drive.google.com/file/d/14g5cRTMC3Ln3qpJ6FVpeJuF9mDWKPsOa/view?usp=drive_link",
+    "पाठ 13: संस्कुति": "https://drive.google.com/file/d/1ydmYqHMFZn9xyQzUHX-XJhX6cJ-qWAJJ/view?usp=drive_link",
+    "पाठ 14: आचार्य काका कालेलकर": "https://drive.google.com/file/d/1vP8DAjr-Pxxuzg31XxqlHiQw3fOxYXZF/view?usp=drive_link",
+    "पाठ 15: भाई - बहन": "https://drive.google.com/file/d/1Ol4CoDa8mIaECnjeupFTpIoF3uWWrj-X/view?usp=drive_link",
+    "पाठ 16: आ रहि रवि की सवारी": "https://drive.google.com/file/d/1GSme3VFPSxcVK30Wcw-xW4CcLo5DpIOo/view?usp=drive_link",
+    "पाठ 17: संत कवी भारती (राहीम)": "https://drive.google.com/file/d/1OEEvBT_seUW1bgMZm1pJyuQ817N8Bo6a/view?usp=drive_link",
+    "पाठ 18: आपनी भाषा": "https://drive.google.com/file/d/1IKiuQ912sPin7dArriYsW1DRFQnyyn8D/view?usp=drive_link",
+    "पाठ 19: एक दिन भी जी मगर": "https://drive.google.com/file/d/10yh5-nTRRCmoejarLS_hIn1seXz0VnH3/view?usp=drive_link",
+    "पाठ 20: गुदड़साई": "https://drive.google.com/file/d/1LshS0jAyvzqvBPWOyKIs0FnjGUqb_vGe/view?usp=drive_link",
+    "पाठ 21: हिला हुआ आदमी": "https://drive.google.com/file/d/1cz5I_9ycjdlv5Jurk8w39qBpqiw_26UE/view?usp=drive_link",
+    "पाठ 22: धर्म निरपेक्षता की प्रशंसा": "https://drive.google.com/file/d/1php_0kVum4oKxTfbcVjPuc0EJtSRM_HU/view?usp=drive_link",
+    "पाठ 23: राष्ट्रसंत गाड़गे बाबा": "https://drive.google.com/file/d/1BIw_px263z_EIClKJ8PvKAvtJWOv62we/view?usp=drive_link",
+    "पाठ 24: ": "",
+    "पाठ 25: मंदीर यह हमारा": "https://drive.google.com/file/d/1FZoemZgLS5x2VnpQ6anp5P7i4nGW7L0J/view?usp=drive_link",
+    "पाठ 26: संत कवि भारती(मीरा-तुलसी)": "https://drive.google.com/file/d/1FqAvq0yeenTHYVKD8sFpMXvHNMSwBj6s/view?usp=drive_link",
+    "पाठ 27: संत कवि भारती (तुलसी)": "https://drive.google.com/file/d/10WPnrsogvQc6iksfaooupbUddg5c61MA/view?usp=drive_link",
+    "पाठ 28: और भी दूँ": "https://drive.google.com/file/d/1WNzqosPWmWQIJ2PqX1H5eWv4hABmOkuw/view?usp=drive_link",
+    "पाठ 29: अशोक का शस्त्रत्याग": "https://drive.google.com/file/d/1D9n5YlOfnsZ0-YmzBP8vnpK-pIawe5rA/view?usp=drive_link",
+    "पाठ 30: बँटवारा": "https://drive.google.com/file/d/1F6ebacjRn3aEC9r_kYOwfQV_cchXvpJ6/view?usp=drive_link",
+    "पाठ 31: धन्यवाद": "https://drive.google.com/file/d/10O0FaHXbh3S2fTYoIWOqNqu_E4zF_dKQ/view?usp=drive_link",
+    "पाठ 32: कल्पना चावला - व्यक्तित्त्व": "https://drive.google.com/file/d/1oI2gl3m6eeyAtbTTNHQ_4NNnuLwGSrDU/view?usp=drive_link",
+    "पाठ 33: भारत स्वरभास्कर - भीमसेन जोशी": "https://drive.google.com/file/d/1w0F0QtMeYn4_5KW2hcsCZOdfNJbTyDVG/view?usp=drive_link"
+  },
+    "History": {
+    "Chapter 1: Sources of History": "https://drive.google.com/file/d/1UlpPVV7dy2ZyDTOdL7-qY2dEq0XPTm7Q/view?usp=drive_link",
+    "Chapter 2: India event after 1960": "https://drive.google.com/file/d/1YQPrqFvumEz0uzdTVK-vacU-paRNgfxZ/view?usp=drive_link",
+    "Chapter 3: Indian's Internal challenges": "https://drive.google.com/file/d/17xf3x2tFY8R_Mi2NV-DAVylq5rsRpFZZ/view?usp=drive_link",
+    "Chapter 4: Economic Development": "https://drive.google.com/file/d/1NI5LyOcLQERkyrqYWb0OUHMl3DBPYDnO/view?usp=drive_link",
+    "Chapter 5: Education": "https://drive.google.com/file/d/1eOtsv0IKzEJ-A6ilqj_wW73O6tsKzWlM/view?usp=drive_link",
+    "Chapter 6: Empowerment of Women and Other Weaker Sections": "https://drive.google.com/file/d/1R0rnT7_Z5XCpyyWzAGJJ-aoDIdd8GMmT/view?usp=drive_link",
+    "Chapter 7: Science and Technology": "https://drive.google.com/file/d/1cwEbZj8yZV2OJZRmntecwdQLuamgJ1fL/view?usp=drive_link",
+    "Chapter 8: Industry and Trade": "https://drive.google.com/file/d/1ijUcNXbiyh074qqKngNSTIYLf54j5MOZ/view?usp=drive_link",
+    "Chapter 9: Changing Life:1": "https://drive.google.com/file/d/18GmF-tn_vYvUp-OAGveJBhExhwpAJHYo/view?usp=drive_link",
+    "Chapter 10:  Changing Life:2": "https://drive.google.com/file/d/1WuT-NXIJdgV4vA8bgDR0jQZ97nGf_Yp9/view?usp=drive_link"
+  },
+  "Political Science": {
+    "Chapter 1: ": "",
+    "Chapter 2: ": "",
+    "Chapter 3: India's defence system": "https://drive.google.com/file/d/14kVDMoRfeRDpxU0475o5k5jqyG4qUhj1/view?usp=drive_link",
+    "Chapter 4: The unit nation": "https://drive.google.com/file/d/1S-Aqnyfq9w59ZW-utlzIiRrWQK_MgD8F/view?usp=drive_link",
+    "Chapter 5: India and other countries": "https://drive.google.com/file/d/158E0Ae3XzgQ_SiBkl0R4DV4XGFbDe_fK/view?usp=drive_link",
+    "Chapter 6: International problems": "https://drive.google.com/file/d/1ra83fvCZlxXBmg6YmtHrciXSSAHwk1K2/view?usp=drive_link"
+  }, 
+  
+   "English": {
+    "Chapter 1: Life": "https://drive.google.com/file/d/1L-A3v39hQXxVDGJ-n9eg_SkEaJzhJ8to/view?usp=drive_link",
+    "Chapter 2: A Synopsis-The Swiss Family Robinson": "https://drive.google.com/file/d/1dXSH0pDQEmusAoyHb67tczHiTEkWXtT-/view?usp=drive_link",
+    "Chapter 3: Have You Ever Seen": "https://drive.google.com/file/d/1LnTZrryrJ05dHXa3hImyv5BYqSYd0VIw/view?usp=drive_link",
+    "Chapter 4: Have you thought of the verb ‘have’": "https://drive.google.com/file/d/1HF4RWahYbR5qJWuT5s0Cj62_tNQmQkpE/view?usp=sharing",
+    "Chapter 5: The Necklace": "https://drive.google.com/file/d/1N5A37lx7RUn2AgdCXZFSRvj_HtJYq-z7/view?usp=sharing",
+    "Chapter 6: Invictus": "https://drive.google.com/file/d/1qMxupcky2Y8xx9AWB-FN5JvxxJBIkfv_/view?usp=drive_link",
+    "Chapter 7: A true story of sea turtles": "https://drive.google.com/file/d/1YvkiNLFsFDeBsLjjKSfw2DRiA3Yew3vH/view?usp=drive_link",
+    "Chapter 8: Somebody's mother": "https://drive.google.com/file/d/1IjrM91modQE8eZr1DN8Z494D_APNNDqF/view?usp=drive_link",
+    "Chapter 9: A fall of Troy": "https://drive.google.com/file/d/1412-Q28nXC4aOmouQbUNN2GVtLzyZMlN/view?usp=drive_link",
+    "Chapter 10: Autumn": "https://drive.google.com/file/d/1N5FeC9dyXaFwr0hpuXGHt1hWr1ywSW9m/view?usp=drive_link",
+    "Chapter 11: The past in the present": "https://drive.google.com/file/d/1y-wDge1KHO3EU-5WJSEq7vEWbS8DL09b/view?usp=drive_link",
+    "Chapter 12: Silver": "https://drive.google.com/file/d/1oUbkzUOR27SabbF_9TPFsANvA6Aw4ppp/view?usp=drive_link",
+    "Chapter 13: Reading works of arts": "https://drive.google.com/file/d/1NsCij-U5W_Wb3vnNMUCRruYK-yOsI7J2/view?usp=drive_link",
+    "Chapter 14: the road not taken": "https://drive.google.com/file/d/1fFmq9xsMvC1JvCyrOB8lQL6qMBMObVfq/view?usp=drive_link",
+    "Chapter 15: How the first letter was written": "https://drive.google.com/file/d/1cYov0VKnlzmAjcSu4IkwV0OGEbuN25a-/view?usp=drive_link",
+    "Chapter 16: please silent !": "https://drive.google.com/file/d/1faff3iqJvlaUDbc8Fp742Gd-NN_Bl3sV/view?usp=drive_link"
+  }
+  },
+ 
+  "Class 10" : {
+
+    "English": {
+    "Chapter 1.1: Where the Mind is Without Fear": "https://drive.google.com/file/d/1doZ5d6j4tSghvktn6iIFHoZti2GVozOx/view?usp=drive_link",
+    "Chapter 1.2: The Theif's Story": "https://drive.google.com/file/d/1G2gn6Q6teMJYTc7mrnvit5xyrkrlm3Du/view?usp=drive_link",
+    "Chapter 1.3: On Wings of Courage": "https://drive.google.com/file/d/1duhBIDcVb-5vh3c0_Tki7IPVN8bal-ec/view?usp=drive_link",
+    "chapter 1.4: All the World's a Stage": "https://drive.google.com/file/d/1bQW1XkZCSBeZxnPwv-XrBqlpGGv5jB3C/view?usp=drive_link",
+    "Chapter 1.5: Joan of Arc": "https://drive.google.com/file/d/1FyvG5FaUHkKHbjSt5f5UJLIjGevj-kod/view?usp=drive_link",
+    "Chapter 1.6: The Alchemy of Nature": "https://drive.google.com/file/d/1VUj8Un3qRG_840Od6CNhOTZQsBmP58uG/view?usp=drive_link",
+    "Chapter 2.1: Animals": "https://drive.google.com/file/d/18sb2HaEKqVPvWRlXa4XJtG9qGfXztPum/view?usp=drive_link",
+    "Chapter 2.2: Three Questions": "https://drive.google.com/file/d/1Z_czEgY-T1swHsLaiVDOpkYa6kjez3BX/view?usp=drive_link",
+    "Chapter 2.3: Connecting the Dots": "https://drive.google.com/file/d/1A9q9j1spX8u0wKN3H-9eDXc3mPP_Gn_F/view?usp=drive_link",
+    "Chapter 2.4: The Pulley": "https://drive.google.com/file/d/1hHFgcDnj-fWGSW8zKkHbniddQuxnALa1/view?usp=drive_link",
+    "Chapter 2.5: Let's March": "https://drive.google.com/file/d/1H7CzvXQfo9KTQeQVUKvzSeoxig4gQNmq/view?usp=drive_link",
+    "Chapter 2.6: Science and Spirituality": "https://drive.google.com/file/d/1zDnrInniqA2zaZX7VLr4n1HK406I9jxL/view?usp=drive_link",
+    "Chapter 3.1: Night of the Scorpion": "https://drive.google.com/file/d/1lehq3J5o2xszB0_UWEn4oFVag_8Rydnj/view?usp=drive_link",
+    "Chapter 3.2: The Night I Met Einstein": "https://drive.google.com/file/d/1zx93mN1RqYa7pk_R42t7nFhn4-Ux4q3T/view?usp=drive_link",
+    "Chapter 3.3: Stephen Hawking": "https://drive.google.com/file/d/1E-kNGzzeMvlxCBmJ8Rbzvdf9VEJshODm/view?usp=drive_link",
+    "Chapter 3.4: The Will to Win": "https://drive.google.com/file/d/1bLNaUg26tGA21gdrzt8I-EP5EHO6lvOL/view?usp=drive_link",
+    "Chapter 3.5: Unbeatable Super Mom-Mary Kom": "https://drive.google.com/file/d/1N2YJeMQvuCMWA9_K58zVNNz5m6Yhu55m/view?usp=drive_link",
+    "Chapter 3.6: The Concert": "https://drive.google.com/file/d/1kTNkMPkpk-xalLFMml-mQugOlxi-eWy1/view?usp=drive_link",
+    "Chapter 4.1: A Thing of Beauty is a Joy For Ever": "https://drive.google.com/file/d/1r_sLcOREUoaTI4wqFmWR-kY91mGWHDpk/view?usp=drive_link",
+    "Chapter 4.2: The Luncheon": "https://drive.google.com/file/d/1Yq0IEanBCzHBYrylaOBjtLi7zBg-Zkq9/view?usp=drive_link",
+    "Chapter 4.3: World Hertiage": "https://drive.google.com/file/d/1hvyfJ40Buw4maM1u6XBqhkpXfuJWL20I/view?usp=drive_link",
+    "Chapter 4.4: The Height of the Ridiculous": "https://drive.google.com/file/d/1oTykfJwJTt9Sy-PvKSx5V4NHynGeIwvD/view?usp=drive_link",
+    "Chapter 4.5: The Old Man and The Sea: Book Rwview": "https://drive.google.com/file/d/11u5vlKQsny4wPnSGtdkzylGlDrIkXmWb/view?usp=drive_link",
+    "Chapter 4.6: The Gift of the Magi": "https://drive.google.com/file/d/1R5hN_OjPXbXcXlto3gqKSch5DGh_ko6S/view?usp=drive_link"
+  },
+  "Math-1": {
+    "Chapter 1: Linear equations in two variable": "https://drive.google.com/file/d/1uMhyhTxymdx1G92aNho94unwbc_4mPEU/view?usp=drive_link",
+    "Chapter 2: Quadratic equation": "https://drive.google.com/file/d/1u2N72-xB1cxlMtpfMKYHWsw1PvkLLa2L/view?usp=drive_link",
+    "Chapter 3: Arithmetic progression": "https://drive.google.com/file/d/16brC5zRvf2JZIh1hLcoQYAeaTgiK1czf/view?usp=drive_link",
+    "Chapter 4: ": "",
+    "Chapter 5: Probability": "https://drive.google.com/file/d/1dQjvw_CKZzguIeLXyGAsPrfqtfjgQYfj/view?usp=drive_link",
+    "Chapter 6: statics": "https://drive.google.com/file/d/1fnAIeNfXOGR_3RcOyTyXUsuL1LwKeOHr/view?usp=drive_link"
+  },
+
+  "Math-2": {
+    "Chapter 1: similarity": "https://drive.google.com/file/d/1ihPQ6JP7MPzY0FkXp2vwgZ_FXFJ3HQV2/view?usp=drive_link",
+    "Chapter 2: ": "",
+    "Chapter 3: Circle": "https://drive.google.com/file/d/1bB6FMTXaxHSWnGSccKFJGQwbKpe-3pr8/view?usp=drive_link",
+    "Chapter 4: Geometric construction": "https://drive.google.com/file/d/13L6bhWPtwluB-6tzJobjoDCgZthY2q5D/view?usp=drive_link",
+    "Chapter 5: co-ordinate geometry": "https://drive.google.com/file/d/1NxghzZZBGsQQpcxEiDOyD5A63syr2j5S/view?usp=drive_link",
+    "Chapter 6: Trigonometry": "https://drive.google.com/file/d/11TCKE5Zp7PhjY3wE6RUub0ReBrSaFb7C/view?usp=drive_link",
+    "Chapter 7: Mensuration": "https://drive.google.com/file/d/1d8Qcf8InllUr8h3GHrEWnbXhEeB3-Uz4/view?usp=drive_link"
+  },
+
+  "Science and technology-1": {
+    "Chapter 1: Gravitational": "https://drive.google.com/file/d/1bDSOdyusjkEKDfQHc2yBgjnlZ9owKHHM/view?usp=drive_link",
+    "Chapter 2: Periodic classification of element": "https://drive.google.com/file/d/1RJleEONC2mvCryjDgiMxzZ_NIgPdCFWi/view?usp=drive_link",
+    "Chapter 3: Chemical reaction and equation": "https://drive.google.com/file/d/1aiFPuBM7UlR8EHTLiXqoIusE-_6HnvSw/view?usp=drive_link",
+    "Chapter 4: Effects of electric current": "https://drive.google.com/file/d/1Rvxn2soWWRftDmF_V2Sd_0oqU47fKUhl/view?usp=drive_link",
+    "Chapter 5: Heat": "https://drive.google.com/file/d/10ga4BFAtGXV9PcTR6Z7fKs-eoU90aswx/view?usp=drive_link",
+    "Chapter 6: Reflection of light": "https://drive.google.com/file/d/1V3SXaTVne7mtXC8mket3tgTOFN33C_zK/view?usp=drive_link",
+    "Chapter 7: Lenses": "https://drive.google.com/file/d/1RpLHP4NO0yX68DYyBfnQfUuCbbyaG34C/view?usp=drive_link",
+    "Chapter 8: Metallargy": "https://drive.google.com/file/d/1LE3g56FoBw4r_Y4Ms5uWIkriIfadU6lY/view?usp=drive_link",
+    "Chapter 9: Carbon compounds": "https://drive.google.com/file/d/174JcPL8w80fur2lj93rY413QTQ80QH6D/view?usp=drive_link",
+    "Chapter 10: Space Missions": "https://drive.google.com/file/d/1RTjViC5JIL-qUMeZKlEx6D_IWAAZ1Vlv/view?usp=drive_link"
+  },
+
+  "Science and technology-2": {
+    "Chapter 1: Heredity and Evolution": "https://drive.google.com/file/d/1xNbfoqlMg6xyr3Q8q-pkCMsXQh8uli9f/view?usp=drive_link",
+    "Chapter 2: Life processes in Living organisms-1": "https://drive.google.com/file/d/1KiXUAbrCbs1-Hk8HPF3tMCtPGrKevbdo/view?usp=drive_link",
+    "Chapter 3: Life processes in Living organisms-2": "https://drive.google.com/file/d/1MXf0VcnactIHqFZoM6mCS_vCv3Nyt016/view?usp=drive_link",
+    "Chapter 4: Environmental Management": "https://drive.google.com/file/d/1U0HRvM3AUsJnkmNe7T5T7hYNozGGTbL_/view?usp=drive_link",
+    "Chapter 5: Towards Green Energy": "https://drive.google.com/file/d/1utDzENmR206RehXcFsok7ZZx8qKB_KMw/view?usp=drive_link",
+    "Chapter 6: Animal classification": "https://drive.google.com/file/d/1RFf0K3xreotOLcwRY7bMgz4IbIdP-PWm/view?usp=drive_link",
+    "Chapter 7: Introduction to Microbiology": "https://drive.google.com/file/d/1aymHddEtDwaX0PVeMUy_iEiuqRF1QJ9u/view?usp=drive_link",
+    "Chapter 8: Cell Biology and Biotechnology": "https://drive.google.com/file/d/19ngx0ru4liHhmPdsBlVecCSGiUPL3G2r/view?usp=drive_link",
+    "Chapter 9: Social Health": "https://drive.google.com/file/d/1fSMRaKHD-iAX_uxTvlnuvZ8Vw21r9ssd/view?usp=drive_link",
+    "Chapter 10: ": ""
+  },
+
+  "History": {
+    "Chapter 1: Historiography Development in the West History": "https://drive.google.com/file/d/1wCrT0r9ferdbrkBAR-Q3XAnKadedA3-U/view?usp=drive_link",
+    "Chapter 2: Historiography India tradition History": "https://drive.google.com/file/d/1ycxTxiMqE8qTLlR8HpU1uyM-USSI1gyl/view?usp=drive_link",
+    "Chapter 3: Applied History": "https://drive.google.com/file/d/1R4nX5qwb9oCiyxbK6_cCyiBBd8z4GEYK/view?usp=drive_link",
+    "Chapter 4: History for Indian Arts": "https://drive.google.com/file/d/1E4gSqmkfwuO7vr_zfhK9cMPzz_Lxekp3/view?usp=drive_link",
+    "Chapter 5: Mass media and History": "https://drive.google.com/file/d/1sEiQQ_y8-WIaGRs3YpbmBGGrD5D2XM2G/view?usp=drive_link",
+    "Chapter 6: Entertainment and History": "https://drive.google.com/file/d/1G4GstLedfRjmYtsaumj09RQIVyU0-HnK/view?usp=drive_link",
+    "Chapter 7: Sports and History": "https://drive.google.com/file/d/11QC9fe68lKe03tQhtcoDx56G1VI0jSg3/view?usp=drive_link",
+    "Chapter 8: Tourism and History": "https://drive.google.com/file/d/19-iF0GNVcE_z7S5vXqFrfwGN_smk5_rH/view?usp=drive_link",
+    "Chapter 9: Heritage Management": "https://drive.google.com/file/d/1tooJJ5_JSDWRFybfs5X08SGhXuWE1w0z/view?usp=drive_link"
+  },
+
+  "Political Science": {
+    "Chapter 1: Working of the Consitution": "https://drive.google.com/file/d/1K7iOrf5GK7F6SA-AcyTGY-TrfgdjKOb4/view?usp=drive_link",
+    "Chapter 2: The Electoral Process": "https://drive.google.com/file/d/1T8FVL1czQu-psLKr7bSE9tE204mOEkLg/view?usp=drive_link",
+    "Chapter 3: Political Parties": "https://drive.google.com/file/d/1zzy4JCyOLljhRGcp31gA1cNbg2G0_-5n/view?usp=drive_link",
+    "Chapter 4: Social and Political Movements": "https://drive.google.com/file/d/1tWe7sBjFr93-sYQrJ2ZdxpJnt_8C5btK/view?usp=drive_link",
+    "Chapter 5: Challemges faced by the Indian Democracy": "https://drive.google.com/file/d/17aUfqRFnoEb72p9DRSt_gKUhE8HfGAcm/view?usp=drive_link"
+  },
+  
+  "Geography": {
+    "Chapter 1: Field Visit": "https://drive.google.com/file/d/1CTv1FErHZ9PZiTWfQdfwXTi0VZaugCRk/view?usp=drive_link",
+    "Chapter 2: Location and Extent": "https://drive.google.com/file/d/1DrnwAx1FyVuYMQuCqM2tXv0HRDs8-IgZ/view?usp=drive_link",
+    "Chapter 3: Physiography and Drainage": "https://drive.google.com/file/d/1V7VKxCjOxN1pRfLAqCdHMc2kjmTyt0hB/view?usp=drive_link",
+    "Chapter 4: Climate": "https://drive.google.com/file/d/1ZlDVeZevIRerqtgI1_VT7-PNyJ5HmP5w/view?usp=drive_link",
+    "Chapter 5: Nature Vegetation and Wildlife": "https://drive.google.com/file/d/1Bqqu3yDjVdR4SYbJmqZJpldZ_GjejKZn/view?usp=drive_link",
+    "Chapter 6: Population": "https://drive.google.com/file/d/1QHhfi0OfJs_r41UX8W_GEvd3j3sPvLE4/view?usp=drive_link",
+    "Chapter 7: Human Settlement": "https://drive.google.com/file/d/1Z9j6MJQgfDmA6sd_E1JbEg0l3HkHpC5C/view?usp=drive_link",
+    "Chapter 8: Economy and Occupations": "https://drive.google.com/file/d/1pow1SggLThct_9iNogGIJY8dn1TvCJG2/view?usp=drive_link",
+    "Chapter 9: Tourism": "https://drive.google.com/file/d/16vlnOxxsZZTYe3KrhlKlplqqAoy5L0VI/view?usp=drive_link"
+  },
+  "Marathi": {
+    "पाठ 1: ": "",
+    "पाठ 2: ": "",
+    "पाठ 3: ": "",
+    "पाठ 4: ": "",
+    "पाठ 5: ": "",
+    "पाठ 6: ": "",
+    "पाठ 7: ": "",
+    "पाठ 8: ": "",
+    "पाठ 9: ": "",
+    "पाठ 10: ": ""
+  },
+  "Hindi": {
+    "पाठ 1: ": "",
+    "पाठ 2: ": "",
+    "पाठ 3: ": "",
+    "पाठ 4: ": "",
+    "पाठ 5: ": "",
+    "पाठ 6: ": "",
+    "पाठ 7: ": "",
+    "पाठ 8: ": "",
+    "पाठ 9: ": "",
+    "पाठ 10: ": ""
+  }
+  },
+};
+
+const levelContent = document.getElementById("levelContent");
+const backBtn = document.getElementById("backBtn");
+const sectionTitle = document.getElementById("sectionTitle");
+
+// State variables to track navigation
+let currentClass = null;
+let currentSubject = null;
+
+// ===== Show Classes (Level 1: Home View) =====
+function showClasses() {
+  sectionTitle.textContent = "Select Class";
+  levelContent.innerHTML = "";
+  
+  // 🔑 Back button logic for the home screen (Always visible and goes to main index)
+  backBtn.style.display = 'block'; 
+  backBtn.onclick = () => { window.location.href = 'index.html'; }; // Directs to your main home page
+  backBtn.textContent = '← Go to Home';
+  
+  currentClass = null;
+  currentSubject = null;
+  
+  // Display Class Buttons
+  Object.keys(digests).forEach(cls => {
+    const btn = document.createElement("button");
+    btn.textContent = cls;
+    btn.className = "btn-shared";
+    btn.onclick = () => showSubjects(cls);
+    levelContent.appendChild(btn);
+  });
+}
+
+// ===== Show Subjects (Level 2 View) =====
+function showSubjects(cls) {
+  currentClass = cls;
+  sectionTitle.textContent = cls + " - Select Subject";
+  levelContent.innerHTML = "";
+  
+  // 🔑 Back button logic for the subject screen (Back to classes)
+  backBtn.style.display = 'block';
+  backBtn.onclick = () => { showClasses(); }; 
+  backBtn.textContent = '← Back to Classes';
+  
+  currentSubject = null; 
+
+  // Display Subject Buttons
+  Object.keys(digests[cls]).forEach(sub => {
+    const btn = document.createElement("button");
+    btn.textContent = sub;
+    btn.className = "btn-shared";
+    btn.onclick = () => showChapters(cls, sub);
+    levelContent.appendChild(btn);
+  });
+}
+
+// ===== Show Chapters (Level 3 View) =====
+// Display Chapter Buttons
+function showChapters(cls, sub) {
+  currentSubject = sub;
+  sectionTitle.textContent = cls + " / " + sub + " - Select Chapter";
+  levelContent.innerHTML = "";
+
+  // 🔙 Back button logic
+  backBtn.style.display = 'block';
+  backBtn.onclick = () => { showSubjects(cls); };
+  backBtn.textContent = `← Back to ${cls} Subjects`;
+
+  // 🧾 Display chapters
+  const chapters = digests[cls][sub];
+  Object.keys(chapters).forEach(chapterTitle => {
+    const link = chapters[chapterTitle];
+    const btn = document.createElement("button");
+    btn.textContent = chapterTitle;
+    btn.className = "btn-shared";
+
+    if (link === "LINK_HERE" || !link) {
+      btn.disabled = true;
+      btn.textContent += " (WIP)";
+      btn.style.opacity = '0.6';
+      btn.style.cursor = 'not-allowed';
+    } else {
+      btn.onclick = () => openPDF(link);
+    }
+    levelContent.appendChild(btn);
+  });
+}
+
+// Start the application
+showClasses();
+</script>
+
+</body>
+</html>

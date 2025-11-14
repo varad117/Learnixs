@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Learnixs — Leaderboard</title>
+  <link rel="stylesheet" href="xp.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🏆 Class Leaderboard</h1>
+      <div class="meta" id="classBoardHeader">Loading class & board…</div>
+      <div class="meta" id="weekInfo"></div>
+      <div class="controls">
+        <button class="btn" id="backBtn">← Back</button>
+        <button class="btn primary" id="refreshBtn">Refresh</button>
+      </div>
+    </header>
+
+    <div class="panel">
+      <div id="listContainer" class="list">Loading leaderboard…</div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_ROOT = "https://api.learnixs.com/api";
+    const token = localStorage.getItem('token');
+    let userClass = null;
+    let userBoard = null;
+    let userId = null;
+    let page = 1;
+    const PAGE_SIZE = 25;
+    let total = 0;
+
+    // Compute next Sunday 12 AM
+    function getNextSunday(){
+      const now = new Date();
+      const day = now.getDay(); // Sunday=0
+      const diff = (7 - day) % 7;
+      const nextSunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+      nextSunday.setHours(0,0,0,0);
+      return nextSunday;
+    }
+
+    document.getElementById('weekInfo').textContent = `Week resets: ${getNextSunday().toDateString()}`;
+
+    // ✅ Load user class & board from profile (same logic as profile.html)
+    async function loadUserInfo(){
+      if(!token){
+        document.getElementById('classBoardHeader').textContent = 'Please login to see class/board';
+        return;
+      }
+      try{
+        const res = await fetch(`${API_ROOT}/profile`, {
+          headers: { "Authorization": `Bearer ${token}` }
+        });
+        if(!res.ok) throw new Error('Profile not found');
+        const data = await res.json();
+        userClass = data.class || data.userClass || "—";
+        userBoard = data.board || data.userBoard || "—";
+        userId = data.id || data.userId || null;
+        document.getElementById('classBoardHeader').textContent = `Class: ${userClass} • Board: ${userBoard}`;
+      }catch(err){
+        console.error('Error loading profile info', err);
+        document.getElementById('classBoardHeader').textContent = 'Error loading class/board';
+      }
+    }
+
+    // ✅ Load leaderboard
+    async function loadLeaderboard(pg=1){
+      const container = document.getElementById('listContainer');
+      container.innerHTML = 'Loading…';
+      try{
+        const url = new URL(`${API_ROOT}/xp/leaderboard`);
+        url.searchParams.set('limit',200);
+
+        const res = await fetch(url.toString(), {
+          headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+        });
+
+        if(!res.ok) throw new Error('Failed to fetch leaderboard');
+        const d = await res.json();
+        if(!d.success || !Array.isArray(d.leaderboard)){
+          container.innerHTML = '<div class="empty">No leaderboard data available.</div>';
+          return;
+        }
+
+        // ✅ Filter by detected class & board
+        const filtered = d.leaderboard.filter(s => {
+          if(userClass && userBoard)
+            return (s.class === userClass && s.board === userBoard);
+          return true;
+        });
+
+        filtered.sort((a,b)=>b.xp - a.xp);
+        total = filtered.length;
+
+        if(total===0){
+          container.innerHTML = '<div class="empty">No students in your class/board yet.</div>';
+          renderPager();
+          return;
+        }
+
+        const start = (pg-1)*PAGE_SIZE;
+        const pageSlice = filtered.slice(start, start + PAGE_SIZE);
+
+        container.innerHTML = '';
+        pageSlice.forEach((s,i)=>{
+          const rank = start + i + 1;
+          const div = document.createElement('div');
+          div.className = 'item';
+          div.innerHTML = `
+            <div class="place">#${rank}</div>
+            <div class="name">
+              <div>${escapeHtml(s.name || s.User?.full_name || s.userName || 'User')}</div>
+              <div>${escapeHtml(s.class || s.User?.class || '')} • ${escapeHtml(s.board || s.User?.board || '')}</div>
+            </div>
+            <div class="xp-container">
+              <div class="xp">${Number(s.xp).toLocaleString()} XP</div>
+              <div class="level-badge">Lv ${s.level ?? computeLevelFromXp(s.xp)}</div>
+            </div>
+          `;
+          container.appendChild(div);
+        });
+
+        renderPager();
+      }catch(err){
+        console.error('leaderboard load err', err);
+        container.innerHTML = '<div class="empty">Failed to load leaderboard.</div>';
+      }
+    }
+
+    // Pagination
+    function renderPager(){
+      const p = document.getElementById('pager');
+      p.innerHTML = '';
+      const pages = Math.ceil(total / PAGE_SIZE);
+      if(pages <= 1) return;
+      for(let i=1;i<=pages;i++){
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        btn.style.padding = '6px 10px';
+        btn.textContent = i;
+        if(i===page) btn.style.opacity='0.6';
+        btn.addEventListener('click', ()=>{ page=i; loadLeaderboard(page); });
+        p.appendChild(btn);
+      }
+    }
+
+    // Level calculation
+    function computeLevelFromXp(xp){
+      if(!xp) return 1;
+      return Math.floor(Math.sqrt(xp/100))+1;
+    }
+
+    // Escape HTML
+    function escapeHtml(text){
+      if(!text) return '';
+      return text.replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; });
+    }
+
+    // Buttons
+    document.getElementById('refreshBtn').addEventListener('click', ()=> loadLeaderboard(page));
+    document.getElementById('backBtn').addEventListener('click', ()=> history.back());
+
+    // Initialize
+    (async function(){
+      await loadUserInfo();     // ✅ Get user class & board first
+      await loadLeaderboard();  // ✅ Then load leaderboard for that class/board
+    })();
+  </script>
+</body>
+</html>

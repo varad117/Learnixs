@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Classes 4-10: AI Notes Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    color: #2d3748;
+}
+header {
+    background: linear-gradient(135deg, #544dd1 0%, #7c3aed 100%);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #c3b8ff 0%, #4f46e5 100%);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+.logo-circle:hover { transform: scale(1.2); }
+.logo-img { width: 89px; height: 89px; transition: transform 0.3s ease; }
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+}
+main {
+    max-width: 950px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 50px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+h2 {
+    margin: 0 0 28px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #000;
+    background: #b48bff;
+    padding: 6px 20px;
+    border-radius: 8px;
+    display: inline-block;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.class-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 28px;
+}
+.btn-shared {
+    min-width: 180px;
+    padding: 15px 0;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    cursor: pointer;
+    transition: all .3s;
+}
+.btn-shared:hover {
+    background: linear-gradient(135deg, #6b63ff 0%, #5b34e5 100%);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+#backBtn {
+    margin-top: 25px;
+    padding: 12px 25px;
+    font-size: 1rem;
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    display: none;
+    transition: background .3s;
+}
+#backBtn:hover { background: #372ea0; }
+.ai-notes {
+    text-align: left;
+    background: #f9f9ff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #1a202c;
+}
+.ai-notes ul { margin: 10px 0 10px 20px; }
+.ai-notes li { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+ <script>
+  let token = localStorage.getItem("authToken");
+
+  // Check if token is missing or too short (e.g. less than 20 chars)
+ 
+</script>
+
+<header>
+    <div class="logo-wrapper">
+        <div class="logo-circle">
+            <img src="v.png" alt="Learnixs Logo" class="logo-img" />
+        </div>
+        <span class="logo-text">Learnixs</span>
+    </div>
+    <h1>📚 AI Notes Hub 📝</h1>
+</header>
+
+<main>
+    <h2 id="sectionTitle">Select Class</h2>
+    <div id="levelContent" class="class-row"></div>
+    <button id="backBtn">← Back</button>
+</main>
+
+<script>
+// 1️⃣ Data: class -> subject -> chapter
+const notesData = {
+  "Class 4": {
+    "English": {
+      "Chapter 1: The Donkey": "Write 1-2 pages student-friendly notes in points about 'The Donkey'."
+    },
+    "Mathematics": {
+      "Chapter 1: Numbers": "Write 1-2 pages student-friendly notes in points about 'Numbers'."
+    },
+    "Marathi": {
+      "पाठ 1: माझा शाळा": "Write 1-2 pages student-friendly notes in points about 'माझा शाळा'."
+    }
+  }
+};
+
+const levelContent = document.getElementById("levelContent");
+const sectionTitle = document.getElementById("sectionTitle");
+const backBtn = document.getElementById("backBtn");
+let historyStack = [];
+
+// 2️⃣ Create buttons
+function createButtons(items, type="") {
+  levelContent.innerHTML = "";
+  const row = document.createElement("div");
+  row.className = "class-row";
+
+  for(const key in items){
+    const btn = document.createElement("button");
+    btn.textContent = key;
+    btn.className = "btn-shared";
+
+    if(type === "ai") {
+      btn.onclick = async () => {
+        levelContent.innerHTML = "<p>Generating notes, please wait...</p>";
+        const notes = await fetchAINotes(items[key]);
+        displayNotes(notes);
+      }
+    } else {
+      btn.onclick = () => navigate(key, items[key]);
+    }
+
+    row.appendChild(btn);
+  }
+  levelContent.appendChild(row);
+}
+
+// 3️⃣ Navigate between class → subject → chapter
+function navigate(title, data) {
+  historyStack.push({ title: sectionTitle.textContent, data: levelContent.innerHTML });
+  sectionTitle.textContent = title;
+  backBtn.style.display = "inline-block";
+
+  if(typeof data === "string") {
+    fetchAINotes(data).then(displayNotes);
+  } else if(Object.keys(data).length > 0 && typeof data === "object") {
+    createButtons(data, Object.values(data)[0] && typeof Object.values(data)[0] === "string" ? "ai" : "");
+  }
+}
+
+// 4️⃣ Back button
+backBtn.onclick = () => {
+  if(historyStack.length > 0){
+    const last = historyStack.pop();
+    sectionTitle.textContent = last.title;
+    levelContent.innerHTML = last.data;
+  }
+  if(historyStack.length === 0) backBtn.style.display = "none";
+}
+
+// 5️⃣ Display AI notes
+function displayNotes(notes){
+  levelContent.innerHTML = `<div class="ai-notes">${notes}</div>`;
+}
+
+// 6️⃣ Call OpenAI API
+async function fetchAINotes(prompt) {
+    const response = await fetch("/generate-notes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt })
+    });
+
+    const data = await response.json();
+    if (!data.success) throw new Error(data.message);
+    return data.notes;
+}
+
+
+// Initialize
+createButtons(notesData);
+</script>
+
+</body>
+</html>

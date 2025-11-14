@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unlock Leaderboard - Learnixs</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(180deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .lock {
+      font-size: 90px;
+      margin-bottom: 20px;
+      transition: transform 0.5s, color 0.5s;
+    }
+
+    .locked {
+      color: #ff4c4c;
+      animation: pulse 1.5s infinite;
+    }
+
+    .unlocked {
+      color: #00ff88;
+      transform: rotate(-10deg);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #e0e0e0;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .btn-unlock {
+      background-color: #ffd700;
+      color: #333;
+    }
+
+    .btn-unlock:hover {
+      background-color: #ffcc00;
+      transform: scale(1.05);
+    }
+
+    .btn-disabled {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #ccc;
+      cursor: not-allowed;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="lockIcon" class="lock locked">🔒</div>
+    <h2 id="statusText">Leaderboard Locked</h2>
+    <p id="infoText">Earn 50 XP to unlock access to your class leaderboard!</p>
+    <button id="unlockBtn" class="btn btn-disabled" disabled>Locked</button>
+  </div>
+
+  <script>
+    async function fetchXP() {
+      try {
+        const res = await fetch('https://api.learnixs.com/api/xp', {
+          credentials: 'include'
+        });
+        const data = await res.json();
+
+        if (data && data.xp !== undefined) {
+          updateUI(data.xp);
+        } else {
+          document.getElementById("infoText").textContent = "Unable to load XP data.";
+        }
+      } catch (error) {
+        console.error("Error fetching XP:", error);
+        document.getElementById("infoText").textContent = "Server error while fetching XP.";
+      }
+    }
+
+    function updateUI(xp) {
+      const lockIcon = document.getElementById("lockIcon");
+      const statusText = document.getElementById("statusText");
+      const infoText = document.getElementById("infoText");
+      const unlockBtn = document.getElementById("unlockBtn");
+
+      if (xp >= 50) {
+        lockIcon.textContent = "🔓";
+        lockIcon.classList.remove("locked");
+        lockIcon.classList.add("unlocked");
+        statusText.textContent = "Leaderboard Unlocked!";
+        infoText.textContent = `You have ${xp} XP — Great job!`;
+        unlockBtn.textContent = "Enter Leaderboard";
+        unlockBtn.classList.remove("btn-disabled");
+        unlockBtn.classList.add("btn-unlock");
+        unlockBtn.disabled = false;
+        unlockBtn.onclick = () => {
+          localStorage.setItem("leaderboardUnlocked", "true");
+          window.location.href = "leaderboard.html";
+        };
+      } else {
+        infoText.textContent = `You currently have ${xp} XP. Earn ${50 - xp} more XP to unlock!`;
+      }
+    }
+
+    fetchXP();
+  </script>
+</body>
+</html>

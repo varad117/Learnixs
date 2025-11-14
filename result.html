@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnFlow Test Results</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg,#f5f7fa,#e4e8f0);
+    color: #2d3748;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 { color:#544dd1; margin-bottom:20px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+  }
+  th, td {
+    padding: 12px;
+    border: 1px solid #ccc;
+    text-align: center;
+  }
+  th { background:#544dd1; color:white; }
+  tr:nth-child(even) { background:#f2f2f2; }
+  select {
+    padding: 8px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Your Test Results</h1>
+
+<label>Filter by Test Type:</label>
+<select id="filterType">
+  <option value="all">All</option>
+  <option value="weekly">Weekly</option>
+  <option value="monthly">Monthly</option>
+  <option value="custom">Custom</option>
+</select>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Test Type</th>
+      <th>Score</th>
+      <th>Total</th>
+      <th>Percentage</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody id="resultsBody">
+    <tr><td colspan="6">Loading results...</td></tr>
+  </tbody>
+</table>
+
+<script>
+const userId = localStorage.getItem("userId"); // or get it from your auth system
+const resultsBody = document.getElementById("resultsBody");
+const filterType = document.getElementById("filterType");
+
+async function fetchResults() {
+  if (!userId) {
+    resultsBody.innerHTML = "<tr><td colspan='6'>User not logged in.</td></tr>";
+    return;
+  }
+
+  try {
+    const res = await fetch(`https://api.learnixs.com/api/get-results/${userId}`);
+    if (!res.ok) throw new Error("Failed to fetch results");
+    const data = await res.json();
+    renderResults(data.results || []);
+  } catch (err) {
+    console.error(err);
+    resultsBody.innerHTML = `<tr><td colspan='6'>Error loading results.</td></tr>`;
+  }
+}
+
+function renderResults(results) {
+  const type = filterType.value;
+  const filtered = type === "all" ? results : results.filter(r => r.testType === type);
+  
+  if (filtered.length === 0) {
+    resultsBody.innerHTML = `<tr><td colspan='6'>No results found.</td></tr>`;
+    return;
+  }
+
+  resultsBody.innerHTML = filtered.map((r, idx) => `
+    <tr>
+      <td>${idx+1}</td>
+      <td>${r.testType.charAt(0).toUpperCase() + r.testType.slice(1)}</td>
+      <td>${r.score}</td>
+      <td>${r.total}</td>
+      <td>${((r.score/r.total)*100).toFixed(1)}%</td>
+      <td>${new Date(r.createdAt).toLocaleString()}</td>
+    </tr>
+  `).join("");
+}
+
+filterType.addEventListener("change", fetchResults);
+
+// initial fetch
+fetchResults();
+</script>
+
+</body>
+</html>

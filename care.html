@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Care Inbox | Learnixs</title>
+  <style>
+    body {
+      background: #0a0f24;
+      color: white;
+      font-family: "Poppins", sans-serif;
+      padding: 40px;
+    }
+    h1 {
+      color: #00bcd4;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .msg {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+    .msg strong {
+      color: #00bcd4;
+    }
+    .msg p {
+      margin: 5px 0;
+    }
+    .msg small {
+      color: #ccc;
+      font-size: 0.85rem;
+    }
+    button {
+      background: #00bcd4;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      color: white;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    button:hover {
+      background: #009fb7;
+    }
+  </style>
+</head>
+<body>
+  <h1>Messages Received</h1>
+  <button onclick="loadMessages()">🔄 Refresh</button>
+  <div id="messages"></div>
+
+  <script>
+    function loadMessages() {
+      fetch("https://learnixs.com/get_notifications.php?get_all=1")
+        .then(response => response.json())
+        .then(data => {
+          const container = document.getElementById("messages");
+          container.innerHTML = "";
+          if (data.length === 0) {
+            container.innerHTML = "<p>No messages yet.</p>";
+          } else {
+            data.reverse().forEach(msg => {
+              container.innerHTML += `
+                <div class="msg">
+                  <strong>${msg.name}</strong> (${msg.email})<br>
+                  <p>${msg.message}</p>
+                  <small>📅 ${msg.created_at}</small>
+                </div>`;
+            });
+          }
+        })
+        .catch(err => {
+          document.getElementById("messages").innerHTML = "<p>⚠️ Could not load messages.</p>";
+          console.error(err);
+        });
+    }
+
+    loadMessages();
+  </script>
+</body>
+</html>

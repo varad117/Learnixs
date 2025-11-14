@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 Learnixs Study Session</title>
+<style>
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #544dd1, #7c3aed);
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+}
+h1 {
+  text-shadow: 0 0 8px rgba(255,255,255,0.4);
+}
+#classBoard {
+  background: rgba(255,255,255,0.1);
+  padding: 8px 15px;
+  border-radius: 12px;
+  margin: 10px auto;
+  width: fit-content;
+}
+#responseBox {
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 15px;
+  line-height: 1.6;
+  text-align: left;
+  margin-top: 15px;
+  overflow-y: auto;
+  max-height: 75vh;
+}
+button {
+  background: #ffde59;
+  border: none;
+  color: #000;
+  font-weight: bold;
+  border-radius: 20px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin: 8px;
+}
+button:hover { background: #ffd233; }
+.loader {
+  animation: blink 1s infinite;
+  text-align: center;
+  color: #ffde59;
+  font-weight: bold;
+}
+@keyframes blink { 50% { opacity: 0.5; } }
+img.preview {
+  max-width: 100%;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+hr {
+  border: 0;
+  height: 1px;
+  background: rgba(255,255,255,0.2);
+  margin: 20px 0;
+}
+.topic {
+  margin-bottom: 20px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.05);
+}
+.topic h4 {
+  margin: 5px 0;
+}
+.topic div {
+  padding-left: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>📘 AI Study Session</h1>
+<div id="classBoard">Class: — | Board: —</div>
+
+<div id="responseBox">
+  <p>Loading your study material...</p>
+</div>
+
+<div style="margin-top:15px;">
+  <input type="file" id="answerImage" accept="image/*" style="display:none;" />
+  <button id="uploadBtn">📷 Upload Answer</button>
+  <button id="aiCheckBtn" style="display:none;">🤖 Check My Answer</button>
+</div>
+
+<script>
+let userClass = "—";
+let userBoard = "—";
+let userEmail = "";
+let uploadedImage = null;
+
+// Reference to response box
+const responseBox = document.getElementById("responseBox");
+
+// Load timetable from localStorage or default
+const timetableHtml = localStorage.getItem("weeklyTimetable")
+  ? JSON.parse(localStorage.getItem("weeklyTimetable")).timetable
+  : `<table>
+      <tr><td>Newton's Laws</td></tr>
+      <tr><td>Work and Energy</td></tr>
+      <tr><td>Gravitation</td></tr>
+    </table>`;
+
+// Display timetable
+responseBox.innerHTML = timetableHtml;
+
+// Initialize study session
+async function initStudySession() {
+  const token = localStorage.getItem("token") || "demo-token";
+
+  // Example: User profile
+  userClass = "10";
+  userBoard = "CBSE";
+  document.getElementById("classBoard").textContent = `Class: ${userClass} | Board: ${userBoard}`;
+
+  responseBox.innerHTML = `<p class="loader">🧠 AI generating topic explanations...</p>`;
+
+  try {
+    const res = await fetch("https://api.learnixs.com/api/study-session", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({ className: userClass, board: userBoard, timetableHtml })
+    });
+
+    if (!res.ok) throw new Error("Failed to fetch AI explanations");
+
+    const data = await res.json();
+    const { aiContent, topics } = data;
+
+    if (!topics || topics.length === 0) {
+      responseBox.innerHTML = `<p>⚠️ No topics returned from AI.</p>`;
+      return;
+    }
+
+    // Render AI explanations
+    responseBox.innerHTML = "";
+    const explanations = (aiContent || "").split("<br>");
+    topics.forEach((topic, i) => {
+      const topicDiv = document.createElement("div");
+      topicDiv.className = "topic";
+      topicDiv.innerHTML = `
+        <h4>📌 ${topic}</h4>
+        <div>${explanations[i] || aiContent}</div>
+      `;
+      responseBox.appendChild(topicDiv);
+    });
+
+  } catch (err) {
+    responseBox.innerHTML = `<p>⚠️ Error: ${err.message}</p>`;
+  }
+}
+
+// Handle answer image upload
+document.getElementById("uploadBtn").addEventListener("click", () => {
+  document.getElementById("answerImage").click();
+});
+
+document.getElementById("answerImage").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  uploadedImage = file;
+
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = document.createElement("img");
+    img.src = ev.target.result;
+    img.className = "preview";
+    responseBox.appendChild(img);
+    document.getElementById("aiCheckBtn").style.display = "inline-block";
+  };
+  reader.readAsDataURL(file);
+});
+
+// Check answer via AI
+document.getElementById("aiCheckBtn").addEventListener("click", async () => {
+  if (!uploadedImage) return alert("Please upload your answer image first.");
+
+  responseBox.innerHTML += `<p class='loader'>🔍 Analyzing your answer...</p>`;
+
+  const formData = new FormData();
+  formData.append("image", uploadedImage);
+  formData.append("className", userClass);
+  formData.append("board", userBoard);
+
+  try {
+    const token = localStorage.getItem("token") || "demo-token";
+    const res = await fetch("https://api.learnixs.com/api/check-answer", {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${token}` },
+      body: formData
+    });
+
+    if (!res.ok) throw new Error("AI check failed");
+    const data = await res.json();
+
+    responseBox.innerHTML += `
+      <hr/>
+      <h3>✅ AI Feedback</h3>
+      <div>${data.feedback || "No feedback returned."}</div>
+      <hr/>
+      <h4>📘 Correct Solution & Formula</h4>
+      <div>${data.correctSolution || "—"}</div>
+      <p><strong>Exam Importance:</strong> ${data.importance || "Useful for JEE / board-level conceptual clarity."}</p>
+    `;
+
+  } catch (err) {
+    responseBox.innerHTML += `<p>⚠️ Error checking answer: ${err.message}</p>`;
+  }
+});
+
+// Start
+initStudySession();
+</script>
+
+
+
+</body>
+</html>

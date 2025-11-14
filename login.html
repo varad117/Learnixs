@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Learnixs – Login / Signup</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+body {
+  margin:0;
+  font-family:"Poppins",sans-serif;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  color:#333;
+}
+.container {
+  background:#fff;
+  width:90%;
+  max-width:400px;
+  padding:25px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 6px 20px rgba(0,0,0,0.25);
+}
+.logo-circle {
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:#4f46e5;
+  color:#fff;
+  font-weight:bold;
+  font-size:1.4rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 10px auto;
+}
+h2 { margin-bottom:20px; }
+.input-group { margin-bottom:12px; text-align:left; }
+.input-group label { font-size:0.9rem; font-weight:500; display:block; margin-bottom:6px; }
+.input-group input {
+  width:100%;
+  padding:10px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:1rem;
+}
+.btn {
+  width:100%;
+  padding:12px;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:5px;
+}
+.btn:hover { background:linear-gradient(135deg,#6b63ff,#5b34e5); }
+.extra-links { margin-top:15px; font-size:0.9rem; }
+.extra-links a { color:#4f46e5; text-decoration:none; cursor:pointer; }
+.extra-links a:hover { text-decoration:underline; }
+#otpGroup, #forgotOtpGroup { margin-top:8px; display:flex; gap:5px; flex-wrap:wrap; }
+#otpGroup input, #forgotOtpGroup input { flex:1 1 100px; }
+#otpGroup button, #forgotOtpGroup button {
+  flex:0 0 100px;
+  background:#7c3aed;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+#otpGroup button:hover, #forgotOtpGroup button:hover { background:#5b34e5; }
+.hidden { display:none !important; }
+@media (max-width:480px){
+  .container { padding:20px; width:95%; }
+  #otpGroup input, #forgotOtpGroup input, #otpGroup button, #forgotOtpGroup button { flex:1 1 48%; margin-bottom:5px; }
+}
+.logo-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #4f46e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px auto;
+  overflow: hidden; /* Ensures the image stays inside the circle */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Makes sure image fills the circle without stretching */
+}
+
+</style>
+</head>
+<head>
+  <meta charset="UTF-8">
+  <title>Learnixs</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX"
+          crossorigin="anonymous"></script>
+  ...
+</head>
+<script>
+// ✅ Safe check for already logged-in users
+document.addEventListener("DOMContentLoaded", () => {
+  const token = localStorage.getItem("token");
+  if (token && token.trim() !== "") {
+    console.log("✅ Already logged in, redirecting to home...");
+    window.location.href = "index.html"; // or your dashboard
+  }
+});
+</script>
+
+<body>
+
+<body>
+
+<div class="container">
+ <div class="logo-circle">
+      <img src="v.png" alt="Learnixs Logo" class="logo-img" />
+    </div>
+  <h2 id="formTitle">Learnixs-Login</h2>
+
+  <!-- LOGIN -->
+  <form id="loginForm">
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="Enter your Gmail" required autocomplete="email" />
+    </div>
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password" />
+      <p style="text-align:right;margin:5px 0;"><a onclick="showForgot()">Forgot Password?</a></p>
+    </div>
+    <button type="submit" class="btn">Login</button>
+  </form>
+
+  <!-- SIGNUP -->
+  <form id="signupForm" class="hidden">
+    <div class="input-group">
+      <label>Full Name</label>
+      <input type="text" id="signupName" placeholder="Your name" required autocomplete="name" />
+    </div>
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="signupEmail" placeholder="Enter Gmail" required autocomplete="email" />
+      <div style="margin-top:5px;">
+        <button type="button" id="sendOtpBtn" onclick="sendSignupOtp()">Send OTP</button>
+        <button type="button" id="resendOtpBtn" class="hidden" onclick="sendSignupOtp()">Resend OTP</button>
+        <span id="otpTimer" style="margin-left:10px; font-size:0.85rem; color:#555;"></span>
+      </div>
+    </div>
+    <div class="input-group hidden" id="otpGroup">
+      <input type="text" id="signupOtp" placeholder="6-digit OTP" autocomplete="one-time-code" />
+      <button type="button" onclick="verifySignupOtp()">Verify</button>
+    </div>
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="signupPassword" placeholder="Set password" required autocomplete="new-password" />
+    </div>
+    <div class="input-group">
+      <label>Confirm Password</label>
+      <input type="password" id="signupConfirm" placeholder="Confirm password" required autocomplete="new-password" />
+    </div>
+    <button type="submit" class="btn">Learnixs Sign Up</button>
+  </form>
+
+  <!-- FORGOT PASSWORD -->
+  <form id="forgotForm" class="hidden">
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="forgotEmail" placeholder="Enter Gmail" required autocomplete="email" />
+      <button type="button" id="forgotSendOtp" onclick="sendForgotOtp()">Send OTP</button>
+      <span id="forgotOtpTimer" style="margin-left:10px; font-size:0.85rem; color:#555;"></span>
+    </div>
+    <div class="input-group hidden" id="forgotOtpGroup">
+      <input type="text" id="forgotOtp" placeholder="6-digit OTP" autocomplete="one-time-code" />
+      <button type="button" onclick="verifyForgotOtp()">Verify</button>
+    </div>
+    <div class="input-group">
+      <label>New Password</label>
+      <input type="password" id="forgotPassword" placeholder="New Password" required autocomplete="new-password" />
+    </div>
+    <div class="input-group">
+      <label>Confirm Password</label>
+      <input type="password" id="forgotConfirm" placeholder="Confirm Password" required autocomplete="new-password" />
+    </div>
+    <button type="submit" class="btn">Reset Password</button>
+  </form>
+
+  <div class="extra-links" id="linksLogin">
+    <p>Don't have an account? <a onclick="showSignup()">Sign Up</a></p>
+  </div>
+  <div class="extra-links hidden" id="linksSignup">
+    <p>Already have an account? <a onclick="showLogin()">Login</a></p>
+  </div>
+</div>
+
+
+<script>
+const BASE_URL = "https://api.learnixs.com/api";
+
+
+
+
+let signupOtpToken = null, forgotOtpToken = null;
+let otpCountdown = null, forgotCountdown = null;
+
+// ========== UI Switch ==========
+function showSignup(){ 
+  document.getElementById("loginForm").classList.add("hidden"); 
+  document.getElementById("forgotForm").classList.add("hidden"); 
+  document.getElementById("signupForm").classList.remove("hidden"); 
+  document.getElementById("linksLogin").classList.add("hidden"); 
+  document.getElementById("linksSignup").classList.remove("hidden"); 
+  document.getElementById("formTitle").innerText="Sign Up";
+}
+function showLogin(){ 
+  document.getElementById("signupForm").classList.add("hidden"); 
+  document.getElementById("forgotForm").classList.add("hidden"); 
+  document.getElementById("loginForm").classList.remove("hidden"); 
+  document.getElementById("linksLogin").classList.remove("hidden"); 
+  document.getElementById("linksSignup").classList.add("hidden"); 
+  document.getElementById("formTitle").innerText="Login";
+}
+function showForgot(){ 
+  document.getElementById("loginForm").classList.add("hidden"); 
+  document.getElementById("signupForm").classList.add("hidden"); 
+  document.getElementById("forgotForm").classList.remove("hidden"); 
+  document.getElementById("formTitle").innerText="Forgot Password";
+}
+
+// ========== Helpers ==========
+function isValidGmail(email){ return /^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(email); }
+function showError(msg){ alert(msg); }
+function startOtpTimer(type="signup",seconds=45){
+  let timer=seconds;
+  const span=type==="signup"?document.getElementById("otpTimer"):document.getElementById("forgotOtpTimer");
+  span.innerText=`${timer}s`;
+  const countdown=setInterval(()=>{
+    timer--;
+    span.innerText=`${timer}s`;
+    if(timer<=0){
+      clearInterval(countdown);
+      span.innerText="";
+      if(type==="signup") document.getElementById("resendOtpBtn").disabled=false;
+      else document.getElementById("forgotSendOtp").disabled=false;
+    }
+  },1000);
+  if(type==="signup") otpCountdown=countdown; else forgotCountdown=countdown;
+}
+
+// ========== LOGIN ==========
+document.getElementById("loginForm").onsubmit = async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value.trim();
+
+  if (!email || !password) {
+    showError("Enter email & password");
+    return;
+  }
+
+  try {
+const res = await fetch(`${BASE_URL}/login`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ email, password }),
+  credentials: "include" // ✅ allows cookies & CORS credentials
+});
+
+
+
+    const data = await res.json();
+    console.log("Login Response:", data);
+
+    // ✅ Try all possible token formats
+    const token =
+      data.token ||
+      (data.data && data.data.token) ||
+      (data.user && data.user.token);
+
+    if (!res.ok || !token) {
+      alert(data.message || "❌ Login failed. Please check credentials.");
+      return;
+    }
+
+    // ✅ Store user data locally for billing & profile
+    localStorage.setItem("token", token);
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("username", data.username || data.name || email);
+    localStorage.setItem("phone", data.phone || "");
+
+    alert("✅ Login successful!");
+
+// ✅ Redirect to the page user originally wanted
+const urlParams = new URLSearchParams(window.location.search);
+const redirectPage = urlParams.get('redirect'); // e.g., "profile"
+if (redirectPage) {
+  window.location.href = redirectPage + ".html";
+} else {
+  window.location.href = "index.html"; // default
+}
+
+  } catch (err) {
+    console.error("Login Error:", err);
+    showError("❌ Could not connect to server. Please try again later.");
+  }
+};
+
+
+
+// ========== SIGNUP OTP ==========
+async function sendSignupOtp() {
+  const email = document.getElementById("signupEmail").value.trim();
+  const sendBtn = document.getElementById("sendOtpBtn");
+  const otpGroup = document.getElementById("otpGroup");
+  const resendBtn = document.getElementById("resendOtpBtn");
+
+  // 🧠 Validation
+  if (!email) return alert("Please enter your email first!");
+  if (!isValidGmail(email)) return alert("Please enter a valid Gmail address!");
+
+  // ✅ Instant user feedback
+  alert("✅ OTP has been sent successfully to your Gmail!");
+
+  // ⚡ Instantly show OTP input & timer
+  otpGroup.classList.remove("hidden");
+  resendBtn.classList.remove("hidden");
+  sendBtn.disabled = true;
+  startOtpTimer("signup", 45); // Start immediately (no backend wait)
+
+  // 🔄 Background OTP API call
+  try {
+    const res = await fetch(`${BASE_URL}/send-otp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+
+    // Parse backend response
+    const data = await res.json();
+
+    if (!res.ok) {
+      console.error("Backend error:", data);
+      throw new Error(data.message || "Failed to send OTP");
+    }
+
+    // ✅ OTP sent successfully (backend confirmation)
+    console.log("✅ OTP successfully sent to:", email);
+    signupOtpToken = data.otpToken || null; // store if needed later
+  } catch (err) {
+    console.error("❌ OTP Send Error:", err.message);
+
+    // 🚫 Show friendly error and reset button
+    alert("⚠️ Failed to send OTP. Please try again later.");
+    sendBtn.disabled = false;
+  }
+}
+
+
+
+
+async function verifySignupOtp() {
+  const email = document.getElementById("signupEmail").value.trim();
+  const otp = document.getElementById("signupOtp").value.trim();
+
+  if (!otp) return alert("Enter OTP first");
+
+  try {
+    const response = await fetch(`${BASE_URL}/verify-otp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, otp })
+    });
+
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.message);
+
+    alert("✅ OTP Verified!");
+    window.otpVerified = true; // ✅ mark OTP as verified globally
+    signupOtpToken = data.otpToken || "verified"; // optional: if backend sends token
+
+    document.getElementById("signupOtp").disabled = true;
+} catch (err) {
+  console.error("❌ Register error:", err.message);
+  console.error(err.stack);
+  res.status(500).json({ success: false, message: "Signup failed", error: err.message });
+}
+
+}
+
+// ========== SIGNUP ==========
+document.getElementById("signupForm").onsubmit = async e=>{
+  e.preventDefault();
+  const name=document.getElementById("signupName").value.trim();
+  const email=document.getElementById("signupEmail").value.trim();
+  const password=document.getElementById("signupPassword").value;
+  const confirm=document.getElementById("signupConfirm").value;
+  if(!name||!email||!password||!confirm) return showError("Fill all fields");
+  if(password!==confirm) return showError("Passwords do not match");
+  if(!signupOtpToken&&!window.otpVerified) return showError("Verify OTP first");
+  try{
+    const res=await fetch(`${BASE_URL}/register`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name,email,password,otpToken:signupOtpToken})
+    });
+    const data=await res.json();
+    const token=data.token||(data.data&&data.data.token);
+    if(!res.ok||!token) throw new Error(data.message||"Signup failed");
+    localStorage.setItem("token",token);
+    localStorage.setItem("userEmail",email);
+    alert("✅ Signup Successful!");
+    window.location.href="index.html";
+  }catch(err){console.error(err);showError(err.message||"Signup failed");}
+};
+
+// ========== FORGOT PASSWORD ==========
+async function sendForgotOtp() {
+  const email = document.getElementById("forgotEmail").value.trim();
+  if (!isValidGmail(email)) return alert("Enter valid Gmail");
+
+  // ✅ Instant feedback
+  alert("✅ OTP has been sent successfully to your Gmail!");
+
+  // ⚡ Instantly show OTP field & timer
+  document.getElementById("forgotOtpGroup").classList.remove("hidden");
+  document.getElementById("forgotSendOtp").disabled = true;
+  startOtpTimer("forgot", 45); // Start immediately!
+
+  // 🔄 Send OTP in background
+  try {
+    const res = await fetch(`${BASE_URL}/send-otp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email })
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message);
+    forgotOtpToken = data.otpToken;
+  } catch (err) {
+    console.error(err);
+    alert("⚠️ Failed to send OTP. Please try again later.");
+  }
+}
+
+
+async function verifyForgotOtp(){
+  const code=document.getElementById("forgotOtp").value.trim();
+  if(!code) return showError("Enter OTP");
+  try{
+    const res=await fetch(`${BASE_URL}/verify-otp`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({code})
+    });
+    const data=await res.json();
+    if(!res.ok||!data.success) throw new Error(data.message);
+    forgotOtpToken=data.otpToken||"verified";
+    alert("OTP verified");
+  }catch(err){console.error(err);showError(err.message||"OTP verify failed");}
+}
+
+document.getElementById("forgotForm").onsubmit = async e=>{
+  e.preventDefault();
+  const email=document.getElementById("forgotEmail").value.trim();
+  const password=document.getElementById("forgotPassword").value;
+  const confirm=document.getElementById("forgotConfirm").value;
+  if(!email||!password||!confirm) return showError("Fill all fields");
+  if(password!==confirm) return showError("Passwords do not match");
+  if(!forgotOtpToken) return showError("Verify OTP first");
+  try{
+    const res=await fetch(`${BASE_URL}/reset-password`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email,password,otpToken:forgotOtpToken})
+    });
+    const data=await res.json();
+    if(!res.ok) throw new Error(data.message||"Password reset failed");
+    alert("✅ Password reset successful!");
+    showLogin();
+  }catch(err){console.error(err);showError(err.message||"Reset failed");}
+}
+</script>
+
+
+</body>
+</html>

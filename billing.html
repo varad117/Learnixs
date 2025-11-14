@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learnixs Premium Billing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+    .container {
+      background: #fff;
+      width: 90%;
+      max-width: 420px;
+      padding: 25px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .logo-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #4f46e5;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px auto;
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: #222;
+    }
+    .status {
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: linear-gradient(135deg, #6b63ff, #5b34e5);
+    }
+    .billing-history {
+      text-align: left;
+      margin-top: 20px;
+      font-size: 0.9rem;
+    }
+    .billing-item {
+      background: #f9f9ff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .back-btn {
+      display: inline-block;
+      background: #e5e7eb;
+      color: #333;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: background 0.2s;
+    }
+    .back-btn:hover {
+      background: #d1d5db;
+    }
+    @media (max-width: 480px) {
+      .container { padding: 20px; width: 95%; }
+    }
+    .selection-box {
+  margin-top: 15px;
+  text-align: left;
+}
+.selection-box label {
+  display: block;
+  font-weight: 500;
+  margin: 8px 0 4px;
+}
+.selection-box select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 95%;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-btn">← Back to Home</a>
+    <div class="logo-circle">L</div>
+    <h2>Learnixs Premium</h2>
+    <p id="subscription-status" class="status">Checking your subscription...</p>
+    <p id="user-email">Loading...</p>
+
+ <div class="selection-box">
+  <label for="classSelect">Select Class:</label>
+  <select id="classSelect" required>
+    <option value="">-- Choose Class --</option>
+    <option value="4">Class 4</option>
+    <option value="5">Class 5</option>
+    <option value="6">Class 6</option>
+    <option value="7">Class 7</option>
+    <option value="8">Class 8</option>
+    <option value="9">Class 9</option>
+    <option value="10">Class 10</option>
+  </select>
+
+  <label for="boardSelect">Select Board:</label>
+  <select id="boardSelect" required>
+    <option value="">-- Choose Board --</option>
+    <option value="CBSE">CBSE</option>
+    <option value="State">State Board</option>
+    <option value="Semi">Semi-English</option>
+  </select>
+  </div>
+    <button id="upgrade-btn" class="btn">Upgrade to Premium</button>
+
+    <div class="billing-history">
+      <h3>Billing History</h3>
+      <div id="billing-history"><p>Loading...</p></div>
+    </div>
+  </div>
+
+<script>
+const backendUrl = "https://api.learnixs.com/api";
+const token = localStorage.getItem("token");
+const userEmail = localStorage.getItem("userEmail");
+const username = localStorage.getItem("username") || "Guest";
+const phone = localStorage.getItem("phone") || "";
+
+if (!token) {
+  alert("⚠️ Please log in first!");
+  window.location.href = "login.html";
+}
+
+
+// ---------------- PROFILE ----------------
+async function checkSubscription() {
+  try {
+    const res = await fetch(`${backendUrl}/profile`, {
+      method: "GET",
+      headers: {
+        "Authorization": "Bearer " + localStorage.getItem("token"),
+        "Content-Type": "application/json"
+      }
+    });
+
+    console.log("✅ Profile API status:", res.status);
+
+    // If the API fails, show Free Plan UI
+    if (!res.ok) {
+      console.warn("Profile fetch failed. Status:", res.status);
+      document.getElementById("subscription-status").textContent =
+        "⚠️ Could not fetch subscription details. Showing Free Plan.";
+      document.getElementById("upgrade-btn").style.display = "inline-block";
+      document.querySelector(".selection-box").style.display = "block";
+      document.getElementById("user-email").textContent = localStorage.getItem("userEmail") || "Guest";
+      return;
+    }
+
+    const text = await res.text();
+    console.log("🟢 Profile API raw response:", text);
+
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (err) {
+      console.error("Failed to parse profile JSON:", err);
+      data = {};
+    }
+
+    // Show user email if available
+    if (data.email) {
+      document.getElementById("user-email").textContent = data.email;
+    } else {
+      document.getElementById("user-email").textContent = localStorage.getItem("userEmail") || "Guest";
+    }
+
+    const className = localStorage.getItem("className");
+    const boardName = localStorage.getItem("boardName");
+
+    // 🔒 Auto deactivate if expiry passed
+    if (data.premiumExpiry) {
+      const expiryDate = new Date(data.premiumExpiry);
+      const today = new Date();
+      if (today > expiryDate) {
+        document.getElementById("subscription-status").textContent =
+          "🚀 Free Plan — Upgrade to unlock Premium features!";
+        document.getElementById("upgrade-btn").style.display = "inline-block";
+        document.querySelector(".selection-box").style.display = "block";
+        return;
+      }
+    }
+
+    if (data.isPremium) {
+      // 🌟 Premium Active UI
+      const expiry = data.premiumExpiry
+        ? new Date(data.premiumExpiry).toLocaleDateString()
+        : new Date(new Date().getFullYear() + 1, 2, 1).toLocaleDateString(); // default 1 March next year
+
+      document.getElementById("subscription-status").innerHTML =
+        `<span style="color:green; font-weight:600;">🟢 Premium Active</span> — valid till ${expiry}`;
+
+      document.getElementById("upgrade-btn").style.display = "none";
+      document.querySelector(".selection-box").style.display = "none";
+
+      // Show selected class & board on top
+      if (className && boardName) {
+        document.getElementById("user-email").innerHTML += `
+          <br><span style="font-size:0.9rem; color:#555;">
+          🎓 Class: ${className} | 🏫 Board: ${boardName}</span>`;
+      }
+
+    } else {
+      // Free Plan UI
+      document.getElementById("subscription-status").textContent =
+        "🚀 Free Plan — Upgrade to unlock Premium features!";
+      document.getElementById("upgrade-btn").style.display = "inline-block";
+      document.querySelector(".selection-box").style.display = "block";
+    }
+
+  } catch (err) {
+    console.error("❌ checkSubscription error:", err);
+
+    // Fallback UI if fetch completely fails
+    document.getElementById("subscription-status").textContent =
+      "⚠️ Could not fetch subscription details. Showing Free Plan.";
+    document.getElementById("upgrade-btn").style.display = "inline-block";
+    document.querySelector(".selection-box").style.display = "block";
+    document.getElementById("user-email").textContent = localStorage.getItem("userEmail") || "Guest";
+  }
+}
+
+
+// ---------------- BILLING HISTORY ----------------
+async function loadBillingHistory() {
+  try {
+    const res = await fetch(`${backendUrl}/billing-history`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    if (!res.ok) throw new Error("Failed to load billing");
+    const data = await res.json();
+
+    const container = document.getElementById("billing-history");
+    container.innerHTML = "";
+
+    if (!data.history || data.history.length === 0) {
+      container.innerHTML = "<p>No billing history yet.</p>";
+      return;
+    }
+
+    data.history.forEach((p) => {
+      const item = document.createElement("div");
+      const date = new Date(p.createdAt).toLocaleDateString();
+      item.className = "billing-item";
+      // divide amount (paise → ₹)
+      item.innerHTML = `
+        <span>₹${(p.amount / 100).toFixed(0)} - ${p.status.toUpperCase()}</span>
+        <small>${date}</small>
+      `;
+      container.appendChild(item);
+    });
+  } catch (err) {
+    console.error("Load history error:", err);
+    document.getElementById("billing-history").innerHTML =
+      "<p class='text-danger'>Failed to load billing history.</p>";
+  }
+}
+
+// ---------------- CREATE ORDER ----------------
+async function createOrder() {
+  const classSelect = document.getElementById("classSelect").value;
+  const boardSelect = document.getElementById("boardSelect").value;
+
+  if (!classSelect || !boardSelect) {
+    alert("⚠️ Please select your Class and Board before upgrading!");
+    return;
+  }
+
+  localStorage.setItem("className", classSelect);
+  localStorage.setItem("boardName", boardSelect);
+
+  try {
+    const res = await fetch(`${backendUrl}/create-order`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ amount: 39900 }), // ₹399
+    });
+
+    const data = await res.json();
+    if (!data.success || !data.order) throw new Error("Order creation failed");
+
+    const keyData = await fetch(`${backendUrl}/get-key`, {
+      credentials: "include",
+    }).then((r) => r.json());
+
+    if (!keyData || !keyData.key) {
+      alert("❌ Payment setup failed. Please try again later.");
+      return;
+    }
+
+    const options = {
+      key: keyData.key,
+      amount: data.order.amount,
+      currency: "INR",
+      name: "Learnixs Premium",
+      description: `Upgrade for Class ${classSelect} - ${boardSelect}`,
+      order_id: data.order.id,
+
+      handler: async (response) => {
+        try {
+          const verify = await fetch(`${backendUrl}/verify-payment`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+              ...response,
+              email: userEmail,
+              username,
+              phone,
+              className: classSelect,
+              boardName: boardSelect,
+            }),
+          });
+
+          const result = await verify.json();
+
+          if (result.success) {
+            alert("✅ Payment successful! Premium activated.");
+            localStorage.setItem("premiumUpdate", Date.now());
+localStorage.setItem("premiumUpdate", Date.now());
+
+            await checkSubscription(); // refresh UI
+            await loadBillingHistory();
+          } else {
+            alert("❌ Payment verification failed.");
+          }
+        } catch (err) {
+          console.error("Verify-payment fetch failed:", err);
+          alert("❌ Payment verification error. Please try again.");
+        }
+      },
+    };
+
+    const rzp = new Razorpay(options);
+    rzp.open();
+
+  } catch (err) {
+    console.error("Create order error:", err);
+    alert("❌ Could not create payment order. Please try again.");
+  }
+}
+
+// ---------------- EVENT LISTENERS ----------------
+document.addEventListener("DOMContentLoaded", () => {
+  checkSubscription();
+  loadBillingHistory();
+});
+
+document.getElementById("upgrade-btn").addEventListener("click", createOrder);
+</script>
+
+</body>
+</html>

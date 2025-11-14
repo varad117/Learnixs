@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Settings - LearnFlow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Reset and Layout */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* ----------------------- */
+        /* Sidebar Styling */
+        /* ----------------------- */
+        .sidebar {
+            width: 250px;
+            background-color: #ffffff;
+            color: #333;
+            padding: 20px 0;
+            border-right: 1px solid #e0e0e0;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        /* Top User Info (Removed "View profile" link as requested) */
+        .user-info {
+            padding: 0 20px 20px 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #333;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .user-avatar span {
+            /* Placeholder for the 'SI' logo text */
+            transform: scaleX(0.7); 
+        }
+        .user-details strong {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        /* Navigation Links */
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #555;
+            font-size: 15px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .nav-item a:hover {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        .nav-item .icon {
+            width: 20px;
+            margin-right: 15px;
+            text-align: center;
+        }
+        .nav-item.active a {
+            background-color: #e6f7ff; /* Light blue background for active */
+            color: #007bff; /* Primary blue text */
+            border-left: 3px solid #007bff;
+            font-weight: 600;
+            padding-left: 17px; /* Compensate for border-left */
+        }
+        .new-badge {
+            background-color: #28a745;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: auto;
+            font-weight: 600;
+        }
+
+        /* Sidebar Toggle Arrow */
+        .sidebar-toggle {
+            position: absolute;
+            left: 100%;
+            top: 200px;
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-left: none;
+            width: 25px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            color: #777;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+        }
+
+        /* ----------------------- */
+        /* Main Content Styling */
+        /* ----------------------- */
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+            background-color: #ffffff;
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .main-content h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        /* Settings Tabs */
+        .settings-tabs {
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 30px;
+            display: flex;
+        }
+        .settings-tab {
+            padding: 10px 0;
+            margin-right: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            color: #777;
+            position: relative;
+            transition: color 0.2s;
+        }
+        .settings-tab.active {
+            color: #007bff;
+            font-weight: 600;
+        }
+        .settings-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #007bff;
+        }
+
+        /* Profile Details */
+        .profile-section {
+            padding-top: 10px;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #333;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            position: relative;
+        }
+        .profile-avatar span {
+             transform: scaleX(0.7); 
+        }
+        .camera-icon {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 50%;
+            padding: 5px;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Info Fields */
+        .info-field {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 15px 0;
+        }
+        .info-field-label {
+            font-weight: 600;
+            color: #333;
+            width: 150px;
+        }
+        .info-field-value {
+            flex-grow: 1;
+            color: #555;
+        }
+        .info-field-edit {
+            color: #007bff;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-toggle">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+
+        <div class="user-info">
+            <div class="user-avatar">
+                <span>SI</span>
+            </div>
+            <div class="user-details">
+                <strong>David</strong>
+            </div>
+        </div>
+
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="#"><span class="icon"><i class="fas fa-home"></i></span> Home</a>
+            </li>
+            <li class="nav-item">
+                <a href="#"><span class="icon"><i class="fas fa-comment-dots"></i></span> Messages</a>
+            </li>
+            <li class="nav-item">
+                <a href="#"><span class="icon"><i class="fas fa-credit-card"></i></span> Billing</a>
+            </li>
+            <li class="nav-item">
+                <a href="#"><span class="icon"><i class="fas fa-trophy"></i></span> Achievements <span class="new-badge">New</span></a>
+            </li>
+            <li class="nav-item">
+                <a href="#"><span class="icon"><i class="fas fa-users"></i></span> Connections</a>
+            </li>
+            <li class="nav-item">
+                <a href="#"><span class="icon"><i class="fas fa-user-friends"></i></span> Group Sessions</a>
+            </li>
+            <li class="nav-item">
+                <a href="#"><span class="icon"><i class="fas fa-ellipsis-h"></i></span> More</a>
+            </li>
+            
+            <li class="nav-item" style="border-top: 1px solid #e0e0e0; margin-top: 20px;">
+                <a href="#" style="padding: 8px 20px;">Invoice History</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" style="padding: 8px 20px;">Support</a>
+            </li>
+
+            <li class="nav-item" style="position: absolute; bottom: 20px; width: 100%; border-top: 1px solid #e0e0e0; padding-top: 10px;">
+                 <a href="#"><span class="icon"><i class="fas fa-briefcase"></i></span> Open to jobs</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <h1>Settings</h1>
+        
+        <div class="settings-tabs">
+            <div class="settings-tab active">Personal Info</div>
+            <div class="settings-tab">Login & Security</div>
+        </div>
+        
+        <div class="profile-section">
+            
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <span>SI</span>
+                    <div class="camera-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-field">
+                <div class="info-field-label">Name</div>
+                <div class="info-field-value">David</div>
+                <div class="info-field-edit">Edit</div>
+            </div>
+            
+            <div class="info-field">
+                <div class="info-field-label">Country</div>
+                <div class="info-field-value">
+                    <span style="font-size: 1.2em; margin-right: 8px;">🇮🇹</span>Italy
+                </div>
+                <div class="info-field-edit">Edit</div>
+            </div>
+            
+            <div class="info-field">
+                <div class="info-field-label">Timezone</div>
+                <div class="info-field-value">GMT+1:00 (Rome)</div>
+                <div class="info-field-edit">Edit</div>
+            </div>
+
+            <div class="info-field">
+                <div class="info-field-label">Phone Number</div>
+                <div class="info-field-value" style="color:#aaa;">(Not set)</div>
+                <div class="info-field-edit">Edit</div>
+            </div>
+            
+        </div>
+    </div>
+
+</body>
+</html>

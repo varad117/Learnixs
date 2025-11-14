@@ -1,0 +1,9 @@
+Any Device (User pays)
+       ↓
+Razorpay
+       ↓ (Webhook)
+Your Backend
+       ↓
+Updates Database → isPremium=true
+       ↓
+Any Other Device → Login → /profile → Sees Active ✅

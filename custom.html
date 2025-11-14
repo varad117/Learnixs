@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LearnFlow AI Test Generator — Locked</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif;}
+body {background: linear-gradient(135deg,#f5f7fa,#e4e8f0); color:#2d3748; min-height:100vh; overflow-x:hidden;}
+
+/* Scrollable container for mobile */
+.container {
+  max-width:900px; margin:0 auto; padding:20px;
+  display:flex; flex-direction:column; overflow-y:auto; -webkit-overflow-scrolling:touch;
+}
+
+/* Headings */
+h1,h2,h3 {color:#544dd1; margin-bottom:10px;}
+
+/* Forms & Buttons */
+button {cursor:pointer; transition:0.3s; border:none; border-radius:8px; width:100%; max-width:300px; margin:10px auto; display:block;}
+input, select {padding:8px; margin:5px 0 15px 0; width:100%; border:1px solid #ccc; border-radius:5px;}
+label {font-weight:500; display:block; margin-bottom:5px;}
+
+/* Student info form */
+#student-info-form button {background: linear-gradient(135deg,#7c3aed,#544dd1); color:white; padding:12px;}
+
+/* Quiz container */
+.quiz-block {background:#fff; padding:15px; margin-bottom:20px; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.1);}
+.quiz-block p {margin-bottom:10px; font-weight:600;}
+.quiz-block label {display:block; margin-bottom:5px; cursor:pointer; padding:6px; border:1px solid #e2e8f0; border-radius:6px;}
+.quiz-block input[type="radio"]:checked + span {background:#ebf4ff; border-color:#544dd1; font-weight:600;}
+.warning-msg {color:#ff0000; font-size:13px; margin-top:5px;}
+
+/* Certificate container */
+#certificate-container {background:#fff; padding:25px; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.15); margin-top:20px; text-align:center;}
+#certificate-container h2 {color:#7c3aed; font-size:2em; margin-bottom:15px;}
+#certificate-sign {margin-top:30px; font-family:'Brush Script MT', cursive; font-size:1.8em; color:#544dd1;}
+
+/* Class & Board badge */
+#class-board-badge {position: fixed; top: 15px; left: 15px; background-color: #7c3aed; color: #fff; padding: 8px 15px; border-radius: 10px; font-weight: 600; z-index: 1000;}
+#submit-answer {
+  background: linear-gradient(135deg,#7c3aed,#544dd1); /* purple gradient */
+  color: #fff; /* white text for visibility */
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  width: 100%;
+  max-width: 300px;
+  margin-top: 15px;
+  display: block;
+}
+#submit-answer:hover {
+  background: linear-gradient(135deg,#644ede,#6f3afc); /* slightly brighter on hover */
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Step 1: Student Info -->
+  <div id="test-generation-form">
+    <h1>Generate Your Custom AI Test</h1>
+    <form id="student-info-form">
+      <input type="hidden" id="class">
+      <input type="hidden" id="board">
+      <label>Subject:</label>
+      <input type="text" id="subject" placeholder="E.g., Science" required>
+      <label>Chapter:</label>
+      <input type="text" id="chapter" placeholder="E.g., Light and Reflection" required>
+      <label>Medium:</label>
+      <select id="medium" required>
+        <option value="English">English</option>
+        <option value="Marathi">Marathi</option>
+        <option value="Hindi">Hindi</option>
+      </select>
+      <label>Difficulty:</label>
+      <select id="difficulty" required>
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+      </select>
+      <label>Number of Questions (Max 100):</label>
+      <input type="number" id="num-questions" value="10" min="1" max="100">
+      <button type="submit"><i class="fas fa-play-circle"></i> Generate Test</button>
+    </form>
+  </div>
+
+  <!-- Class & Board badge -->
+  <div id="class-board-badge">Class: -- | Board: --</div>
+
+  <!-- Step 1.5: Instruction Page -->
+  <div id="exam-instructions" style="display:none; background:#fff; padding:20px; border-radius:15px; box-shadow:0 6px 20px rgba(0,0,0,0.1);">
+    <h2>Exam Instructions</h2>
+    <ul style="margin:15px 0 20px 20px; line-height:1.6;">
+      <li>🔒 Screen will be locked during the test.</li>
+      <li>🚫 If you exit, refresh, or switch tabs — your test is cancelled.</li>
+      <li>⏱️ Answer all questions carefully before submitting.</li>
+      <li>🏆 XP and marks only given for valid completion.</li>
+    </ul>
+    <button id="start-test" style="background:#544dd1;color:#fff;padding:10px 20px;">Start Test</button>
+  </div>
+
+  <!-- Step 2: Quiz -->
+  <div id="quiz-container" style="display:none;">
+    <h2 id="quiz-topic"></h2>
+    <form id="quiz-form"></form>
+    <div class="warning-msg" id="answer-warning"></div>
+    <button id="submit-answer"><i class="fas fa-check-circle"></i> Submit Answer</button>
+
+  </div>
+
+  <!-- Step 3: Certificate -->
+  <div id="certificate-container" style="display:none;">
+    <h2>Learnixs Certificate</h2>
+    <div id="certificate-content"></div>
+    <div id="certificate-sign">Learnixs Team</div>
+    <button onclick="window.location.href='premium.html';"><i class="fas fa-door-open"></i> Exit</button>
+
+  </div>
+
+</div>
+
+<script>
+(async function(){
+  const token = localStorage.getItem("token");
+  if(!token){ window.location.href="login.html"; return; }
+
+  const formEl = document.getElementById('student-info-form');
+  const classInput = document.getElementById('class');
+  const boardInput = document.getElementById('board');
+  let generatedQuizData = [], currentQuestionIndex = 0, score = 0;
+
+  // Load profile
+  async function loadProfileClassBoard(){
+    try {
+      const res = await fetch("https://api.learnixs.com/api/profile",{headers:{"Authorization":`Bearer ${token}`}});
+      if(!res.ok) return;
+      const data = await res.json();
+      classInput.value = data.class || localStorage.getItem("userClass") || "";
+      boardInput.value = data.board || localStorage.getItem("userBoard") || "";
+      document.getElementById("class-board-badge").textContent = `Class: ${classInput.value||"--"} | Board: ${boardInput.value||"--"}`;
+      localStorage.setItem("userClass",classInput.value);
+      localStorage.setItem("userBoard",boardInput.value);
+      localStorage.setItem("userName",data.name || "Student");
+    } catch(err){ console.error(err); }
+  }
+  await loadProfileClassBoard();
+
+  // Generate Test
+  formEl.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const submitBtn = formEl.querySelector('button');
+    const subject=document.getElementById('subject').value.trim();
+    const chapter=document.getElementById('chapter').value.trim();
+    const medium=document.getElementById('medium').value;
+    const difficulty=document.getElementById('difficulty').value;
+    const numQuestions=parseInt(document.getElementById('num-questions').value);
+
+    submitBtn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Generating…';
+    submitBtn.disabled=true;
+
+    try{
+      const res=await fetch('https://api.learnixs.com/api/generate-test',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`},
+        body: JSON.stringify({className:classInput.value, board:boardInput.value, subject, chapter, medium, difficulty, numQuestions})
+      });
+      const data = await res.json();
+      if(!res.ok || data.error){ alert("Failed to generate test"); return;}
+      generatedQuizData = data.questions || [];
+      if(!generatedQuizData.length){ alert("No questions returned."); return;}
+      document.getElementById('test-generation-form').style.display='none';
+      document.getElementById('exam-instructions').style.display='block';
+    }catch(err){ console.error(err); alert("Server error"); }
+    finally{ submitBtn.innerHTML='Generate Test'; submitBtn.disabled=false; }
+  });
+
+  // Start Test
+  document.getElementById('start-test').addEventListener('click',()=>{
+    document.getElementById('exam-instructions').style.display='none';
+    document.getElementById('quiz-container').style.display='block';
+    enableFullscreenLock();
+    enableAntiCheat();
+    renderQuestion();
+  });
+
+  function renderQuestion(){
+    const quizForm = document.getElementById('quiz-form');
+    const warningEl = document.getElementById('answer-warning');
+    quizForm.innerHTML='';
+    warningEl.textContent='';
+    if(currentQuestionIndex >= generatedQuizData.length){ finishTest(); return;}
+    const q = generatedQuizData[currentQuestionIndex];
+    const qBlock = document.createElement('div'); qBlock.className='quiz-block';
+    let optionsHTML='';
+    q.options.forEach(opt=>{
+      optionsHTML+=`<label><input type="radio" name="q${currentQuestionIndex}" value="${opt.charAt(0)}"><span>${opt}</span></label>`;
+    });
+    qBlock.innerHTML=`<p><strong>Q${currentQuestionIndex+1}:</strong> ${q.q}</p>${optionsHTML}`;
+    quizForm.appendChild(qBlock);
+  }
+
+  document.getElementById('submit-answer').addEventListener('click',()=>{
+    const selected = document.querySelector(`input[name="q${currentQuestionIndex}"]:checked`);
+    const warningEl = document.getElementById('answer-warning');
+    if(!selected){ warningEl.textContent = "⚠️ Please select an answer before continuing."; return; }
+    warningEl.textContent='';
+    if(selected.value === generatedQuizData[currentQuestionIndex].correct) score++;
+    currentQuestionIndex++;
+    renderQuestion();
+  });
+
+  function finishTest(){
+    document.getElementById('quiz-container').style.display='none';
+    const cert = document.getElementById('certificate-container');
+    const ccontent = document.getElementById('certificate-content');
+    const percent = ((score/generatedQuizData.length)*100).toFixed(2);
+    ccontent.innerHTML = `
+      <h3 style="text-align:center; color:#544dd1;">Learnixs Certificate of Completion</h3>
+      <p><strong>Student Name:</strong> ${localStorage.getItem("userName")}</p>
+      <p><strong>Class & Board:</strong> ${classInput.value} | ${boardInput.value}</p>
+      <p><strong>Subject:</strong> ${document.getElementById('subject').value}</p>
+      <p><strong>Chapter/Test:</strong> ${document.getElementById('chapter').value}</p>
+      <p><strong>Score:</strong> ${score} / ${generatedQuizData.length}</p>
+      <p><strong>Percentage:</strong> ${percent}%</p>
+      <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+      <p style="text-align:right; margin-top:40px;">Authorized Signatory</p>
+      <hr style="border:1px solid #544dd1; margin-top:-10px;">`;
+    cert.style.display='block';
+  }
+
+  // FULLSCREEN LOCK
+  function enableFullscreenLock(){
+    const lockFS = ()=>{
+      const el=document.documentElement;
+      if(el.requestFullscreen) el.requestFullscreen();
+      else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      else if(el.msRequestFullscreen) el.msRequestFullscreen();
+    };
+    lockFS();
+    setInterval(()=>{ if(!document.fullscreenElement) lockFS(); }, 1000);
+  }
+
+  // STRICT ANTI-CHEAT
+  function enableAntiCheat(){
+    document.addEventListener('keydown', e=>{
+      const blocked = ['F12','Escape','F5'];
+      const ctrlBlocked = ['w','r','u','s','p'];
+      const ctrlShiftBlocked = ['I','C','J'];
+      if(blocked.includes(e.key) ||
+         (e.ctrlKey && ctrlBlocked.includes(e.key.toLowerCase())) ||
+         (e.ctrlKey && e.shiftKey && ctrlShiftBlocked.includes(e.key.toUpperCase())) ||
+         (e.altKey && e.key==='F4')) {
+        e.preventDefault(); alert("⚠️ Action blocked during the test!");
+      }
+    });
+    ['contextmenu','copy','cut','paste','selectstart'].forEach(evt=>{
+      document.addEventListener(evt, e=>e.preventDefault());
+    });
+    document.addEventListener('visibilitychange', ()=>{ if(document.hidden) cancelTest(); });
+    window.addEventListener('blur', ()=>{ cancelTest(); });
+    window.addEventListener('beforeunload', e=>{ e.preventDefault(); e.returnValue=''; });
+
+    // Disable back button on mobile
+    window.history.pushState(null,"",window.location.href);
+    window.addEventListener('popstate', function(event) {
+      window.history.pushState(null,"",window.location.href);
+      alert("⚠️ You cannot go back during the exam.");
+    });
+  }
+
+  function cancelTest(){
+    alert("⚠️ Test cancelled for leaving the window or switching tabs.");
+    localStorage.setItem("testCancelled","true");
+    window.location.reload();
+  }
+
+})();
+</script>
+</body>
+</html>

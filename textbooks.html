@@ -1,0 +1,223 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnixs - Textbooks</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body { 
+    margin:0; 
+    font-family:"Poppins",sans-serif; 
+    background:linear-gradient(135deg,#f5f7fa 0%,#e4e8f0 100%); 
+    color:#2d3748; 
+}
+header { 
+    background:linear-gradient(135deg,#544dd1 0%,#7c3aed 100%); 
+    padding:16px 24px; 
+    display:flex; 
+    align-items:center; 
+    gap:18px; 
+    box-shadow:0 4px 20px rgba(0,0,0,0.15); 
+}
+.logo-circle { 
+    width:55px; 
+    height:55px; 
+    border-radius:50%; 
+    background:linear-gradient(135deg,#c3b8ff 0%,#4f46e5 100%); 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    font-size:1.4rem; 
+    font-weight:800; 
+    color:#000; 
+    box-shadow:0 4px 12px rgba(0,0,0,.3); 
+}
+header h1 {margin:0;color:#fff;font-size:1.5rem;font-weight:600;}
+main { 
+    max-width:950px; 
+    margin:40px auto; 
+    background:#fff; 
+    padding:50px 30px; 
+    border-radius:20px; 
+    box-shadow:0 8px 25px rgba(0,0,0,.1); 
+    text-align:center; 
+}
+h2 { 
+    margin:0 0 28px; 
+    font-size:1.4rem; 
+    font-weight:700; 
+    color:#000; 
+    background:#b48bff; 
+    padding:6px 20px; 
+    border-radius:8px; 
+    display:inline-block; 
+    box-shadow:0 2px 6px rgba(0,0,0,0.1); 
+}
+.class-row { 
+    display:flex; 
+    justify-content:center; 
+    flex-wrap:wrap; 
+    gap:22px; 
+    margin-bottom:28px; 
+}
+.btn-shared { 
+    width:200px; 
+    padding:15px 0; 
+    border:none; 
+    border-radius:50px; 
+    font-size:1.05rem; 
+    font-weight:600; 
+    color:#fff; 
+    background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%); 
+    box-shadow:0 6px 15px rgba(0,0,0,0.25); 
+    cursor:pointer; 
+    transition:all .3s; 
+}
+.btn-shared:hover { 
+    background:linear-gradient(135deg,#6b63ff 0%,#5b34e5 100%); 
+    transform:translateY(-4px); 
+    box-shadow:0 10px 25px rgba(0,0,0,.35); 
+}
+
+/* Back button styled same as .btn-shared */
+#backBtn { 
+    margin-top:25px; 
+    width:200px; 
+    padding:15px 0; 
+    font-size:1.05rem; 
+    font-weight:600; 
+    color:#fff; 
+    background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%); 
+    border:none; 
+    border-radius:50px; 
+    cursor:pointer; 
+    transition:all .3s; 
+}
+#backBtn:hover { 
+    background:linear-gradient(135deg,#6b63ff 0%,#5b34e5 100%); 
+    transform:translateY(-4px); 
+    box-shadow:0 10px 25px rgba(0,0,0,.35); 
+}
+/* Logo Adjustments */
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-circle {
+  width: 60px;            /* Increase size */
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;        /* Ensure image stays inside circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #c3b8ff 0%, #4f46e5 100%);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+
+.logo-circle:hover {
+  transform: scale(1.2);   /* Zoom effect on hover */
+}
+
+.logo-img {
+  width: 89px;   /* Was maybe 50px, increase as needed */
+  height: 89px;  /* Keep aspect ratio */
+  transition: transform 0.3s ease;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrapper">
+    <div class="logo-circle">
+      <img src="v.png" alt="Learnixs Logo" class="logo-img" />
+    </div>
+    <span class="logo-text">Learnixs</span>
+  </div>
+
+  <h1>Maharashtra Board Textbooks</h1>
+</header>
+
+<main>
+  <h2 id="sectionTitle">Select Class</h2>
+  <div id="levelContent"></div>
+  <button id="backBtn">← Back</button> 
+</main>
+
+<script>
+
+
+// ===== Full textbooks object =====
+const textbooks = { 
+  "Class 4": { "EVS Part1": "https://drive.google.com/file/d/1fjpxgbGWBhkpqla895brwLzbgO_RV0bw/view?usp=drive_link", "EVS Part2": "https://drive.google.com/file/d/13VvTewXS1P7xS-b3oHnceSKMY7EOyPzi/view?usp=drive_link", Marathi: "https://drive.google.com/file/d/1J1sHzlQ1lYHuVdq5qSfzPMiQoD8goSLW/view?usp=drive_link", English: "https://drive.google.com/file/d/1xYfHN-9mRzhgDXtv0k1iktBKTcBiz_tA/view?usp=drive_link", Mathematics: "https://drive.google.com/file/d/1fu8AuZJAvCuJofEDCndo4zKfBc8ZqZy_/view?usp=drive_link", Hindi: "https://drive.google.com/file/d/18XSQZkw4HwPwT84kNbIHpQmGhUbujujA/view?usp=drive_link" },
+  "Class 5": { Marathi: "https://drive.google.com/file/d/18kD50zv2lWAlSWQytkiaq5zZXJSSk5jO/view?usp=drive_link", English: "https://drive.google.com/file/d/1kaERRK9VWEO04YAMjNSV5s2lK5QMSBKx/view?usp=drive_link", Hindi: "https://drive.google.com/file/d/18gdBIk5XFtWgEBKslXVQHhd-tYlzTThg/view?usp=drive_link", Mathematics: "https://drive.google.com/file/d/1YEDE-z9567RxsBi0NU9F6EvJz9_BkdMF/view?usp=drive_link", "EVS Part1": "https://drive.google.com/file/d/1QDXFnqI_XZnE_J1nS17mG9fQxI3BOGsH/view?usp=drive_link", "EVS Part2": "https://drive.google.com/file/d/11emC2m-jKiVyRJh4vi8P2G-wrF_v2GL-/view?usp=drive_link" },
+  "Class 6": { Marathi: "https://drive.google.com/file/d/1CgPLdNJy_H7INuInUobz0YYbMIPuEGi2/view?usp=drive_link", Mathematics: "https://drive.google.com/file/d/1ytZMbjSP3sq-AALWqisPL8f4S0Ws2F8k/view?usp=drive_link", Hindi: "https://drive.google.com/file/d/1TJ3AyNPtGaFzAwaCv6V4Lf8NasFntEeo/view?usp=drive_link", English: "https://drive.google.com/file/d/1dr13fLX8nLmBK0Z73pRLU7QKNqWFZFNO/view?usp=drive_link", "General Science": "https://drive.google.com/file/d/1n_xSfb5JRelhHTQAhqNgk7rBijpUPBi_/view?usp=drive_link", "History and Civics": "https://drive.google.com/file/d/1GXp5bYcrdGB-vgcy8dGoTveD6g72OHkd/view?usp=drive_link", Geography: "https://drive.google.com/file/d/1glQLePIT7dDx2HZ84AzGq_4VNPNqy_tJ/view?usp=drive_link" },
+  "Class 7": { Marathi: "https://drive.google.com/file/d/1Jlb8okeE4IEQlvb51KprR2q8vPEIup2I/view?usp=drive_link", Mathematics: "https://drive.google.com/file/d/19AfLXFJvfSSXKQ-SPKjo5LuxTXK6Dl3Z/view?usp=drive_link", English: "https://drive.google.com/file/d/1RZeEV5mLnBtGu-w6bT3N1IdYx7E1_hEG/view?usp=drive_link", Hindi: "https://drive.google.com/file/d/1HgmBCxhvGZwRREWPCmoyOWKEi-j-WMgm/view?usp=drive_link", "General Science": "https://drive.google.com/file/d/1FF5dR2NyQBCsCRJDsqgwdPBxXOI8pPOh/view?usp=drive_link", "History and Civics": "https://drive.google.com/file/d/14NxF6JXHITx9P1Qr2rRNr0FPo8ahMc49/view?usp=drive_link", Geography: "https://drive.google.com/file/d/19a2YlWwiK8TmMK_EkdJusbIHbwSFN2Tn/view?usp=drive_link" },
+  "Class 8": { Marathi: "https://drive.google.com/file/d/1mnfIh_ZfsF5yLIDcbyTOmEZvqXeelrsk/view?usp=drive_link", Mathematics: "https://drive.google.com/file/d/1PZfk1IBU_3dqK1uk8KjhXnE2D1slHvV5/view?usp=drive_link", English: "https://drive.google.com/file/d/1VD3hvYjeaNo539-5frl3rsdX6tZ9dcWD/view?usp=drive_link", Hindi: "https://drive.google.com/file/d/1WppP5PurbJKunqruliedGPBgP0xxnNmf/view?usp=drive_link", "General Science": "https://drive.google.com/file/d/1llXtAN9w_7Z6bn22VGXYKWx-yfMffDfY/view?usp=drive_link", "History and Civics": "https://drive.google.com/file/d/1cgnGUr60e81bFnn_8rBdisU78jGNAECM/view?usp=drive_link", Geography: "https://drive.google.com/file/d/1WyOPkfR4aHBKqW6nOXcF-zRZMKbqdGWh/view?usp=drive_link" },
+  "Class 9": { Marathi: "https://drive.google.com/file/d/1LyvTfriD3GBSQY5i4waHh3ZYBQabwFNw/view?usp=drive_link", "Mathematics Part-1": "https://drive.google.com/file/d/1QB-l98ApbEk4EZjPcgOM1GWkNAD42ZDI/view?usp=drive_link", "Mathematics Part-2": "https://drive.google.com/file/d/1aOmuuLgWSCcHo4bQhjr2947EhVMrpLjf/view?usp=drive_link", English: "https://drive.google.com/file/d/1BoeZatqQu-cqITixexPtUDBzKrdhRTk5/view?usp=drive_link", Hindi: "https://drive.google.com/file/d/1uI5Afnk3dSCHBkGIhh9QRZCL6cOhKApL/view?usp=drive_link", "Science and Technology": "https://drive.google.com/file/d/1qCa19sV2-9o3--TkbcC23Th5pxB1LUK6/view?usp=drive_link", "History and Civics": "https://drive.google.com/file/d/15LpyhoKH-7acRLdTei8Fnh7Me3xyqIyL/view?usp=drive_link", Geography: "https://drive.google.com/file/d/1tgitNu3TpNx2AyVGHQketxefuU9cgeLw/view?usp=drive_link" },
+  "Class 10": { Marathi: "https://drive.google.com/file/d/1pOMl1sxm-1hGd7SVEPZ1wIEKmL64sJAw/view?usp=drive_link", "Mathematics Part-1": "https://drive.google.com/file/d/1hQvi7wdwlCKwqIcbvu3DIyblf-JhDDcs/view?usp=drive_link", "Mathematics Part-2": "https://drive.google.com/file/d/1E7MD3MO2KbStJykxzeRMLixbPy60kDEm/view?usp=drive_link", English: "https://drive.google.com/file/d/1-vSsCepvPsg1RDld0GW24mIANxTJffxC/view?usp=drive_link", Hindi: "https://drive.google.com/file/d/1mURZRJ9qz3BQsQnBqQDI2tBWkRyDgLQ2/view?usp=drive_link", "Science and Technology Part-1": "https://drive.google.com/file/d/1nICINY_Rh_mlVRUZ6QOQUTld1XID-GOD/view?usp=drive_link", "Science and Technology Part-2": "https://drive.google.com/file/d/12ABab_H5rS2wNV4L9DkSzZDlpN6H_QV7/view?usp=drive_link", "History and Civics": "https://drive.google.com/file/d/1xmMPvx9Onopz32jWlYjLXtu8VLTeihXt/view?usp=drive_link", Geography: "https://drive.google.com/file/d/1y50DTqSoBTvu7zkpFlTheF4jWXeNuhiD/view?usp=drive_link" }
+};
+document.addEventListener("DOMContentLoaded", () => {
+  const levelContent = document.getElementById("levelContent");
+  const backBtn = document.getElementById("backBtn");
+  const sectionTitle = document.getElementById("sectionTitle");
+
+  let currentPage = "home"; 
+
+  // ===== Show Classes =====
+  function showClasses() {
+    if (!sectionTitle || !levelContent || !backBtn) return;
+    sectionTitle.textContent = "Select Class";
+    levelContent.innerHTML = "";
+    currentPage = "home";
+    backBtn.disabled = false; 
+    backBtn.onclick = () => { window.location.href = 'index.html'; };
+    
+    const row = document.createElement("div");
+    row.className = "class-row";
+    Object.keys(textbooks).forEach(cls => {
+      const btn = document.createElement("button");
+      btn.textContent = cls;
+      btn.className = "btn-shared";
+      btn.onclick = () => showSubjects(cls);
+      row.appendChild(btn);
+    });
+    levelContent.appendChild(row);
+  }
+
+  // ===== Show Subjects =====
+  function showSubjects(cls) {
+    sectionTitle.textContent = cls + " - Subjects";
+    levelContent.innerHTML = "";
+    currentPage = "subjects";
+    backBtn.disabled = false;
+    backBtn.onclick = () => { showClasses(); };
+    
+    const row = document.createElement("div");
+    row.className = "class-row";
+    Object.keys(textbooks[cls]).forEach(sub => {
+      const btn = document.createElement("button");
+      btn.textContent = sub;
+      btn.className = "btn-shared";
+      btn.onclick = () => {
+        window.open(textbooks[cls][sub], "_blank"); // open PDF
+        if (typeof addXP === "function") addXP(5); // safe call
+      };
+      row.appendChild(btn);
+    });
+    levelContent.appendChild(row);
+  }
+
+  showClasses();
+});
+
+</script>
+
+</body>
+</html>

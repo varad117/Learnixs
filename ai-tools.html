@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnixs AI Assistant</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body { font-family: Poppins, sans-serif; background: #0e0e16; color: #fff; text-align: center; padding: 30px; }
+.container { max-width: 800px; margin: auto; background: #191929; padding: 30px; border-radius: 12px; }
+textarea, input[type='file'] { width: 100%; padding: 10px; margin-top: 10px; border-radius: 8px; border: none; }
+button { background: #c6b04e; color: #111; border: none; padding: 10px 20px; margin-top: 10px; border-radius: 6px; cursor: pointer; }
+button:hover { background: #f5814b; color: #fff; }
+img { max-width: 100%; border-radius: 10px; margin-top: 10px; }
+video { max-width: 100%; border-radius: 10px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎓 Learnixs AI Assistant</h1>
+  <p>Ask questions, generate images, upload photos/videos for analysis.</p>
+
+  <!-- Text Question -->
+  <textarea id="textQuery" rows="3" placeholder="Ask your academic question..."></textarea><br>
+  <button id="askText">Ask AI</button>
+
+  <!-- Image Generation -->
+  <textarea id="imgPrompt" rows="2" placeholder="Describe an image to generate..."></textarea><br>
+  <button id="generateImg">Generate Image</button>
+  <div id="imgResult"></div>
+
+  <!-- Video Idea -->
+  <textarea id="videoPrompt" rows="2" placeholder="Describe a video to generate or summarize..."></textarea><br>
+  <button id="generateVideo">Generate Video Idea</button>
+  <div id="videoResult"></div>
+
+  <!-- Image Upload -->
+  <input type="file" id="imgUpload" accept="image/*">
+  <button id="analyzeImg">Analyze Image</button>
+  <div id="imgAnalysis"></div>
+
+  <!-- Video Upload -->
+  <input type="file" id="videoUpload" accept="video/*">
+  <button id="analyzeVideo">Summarize Video</button>
+  <div id="videoAnalysis"></div>
+
+  <div id="textOutput"></div>
+</div>
+
+<script type="module">
+import OpenAI from "https://cdn.jsdelivr.net/npm/openai@4.58.0/+esm";
+
+const openai = new OpenAI({
+  apiKey: "YOUR_OPENAI_API_KEY_HERE", // ⚠️ Replace with your actual key
+  dangerouslyAllowBrowser: true
+});
+
+const textQuery = document.getElementById("textQuery");
+const askText = document.getElementById("askText");
+const textOutput = document.getElementById("textOutput");
+
+askText.onclick = async () => {
+  textOutput.textContent = "Thinking...";
+  const response = await openai.chat.completions.create({
+    model: "gpt-4o-mini",
+    messages: [{ role: "user", content: textQuery.value }]
+  });
+  textOutput.innerHTML = "<h3>Answer:</h3>" + response.choices[0].message.content;
+};
+
+document.getElementById("generateImg").onclick = async () => {
+  const prompt = document.getElementById("imgPrompt").value;
+  document.getElementById("imgResult").textContent = "Generating...";
+  const img = await openai.images.generate({
+    model: "gpt-image-1",
+    prompt,
+    size: "512x512"
+  });
+  document.getElementById("imgResult").innerHTML = `<img src="${img.data[0].url}" alt="Generated image">`;
+};
+
+document.getElementById("generateVideo").onclick = async () => {
+  const prompt = document.getElementById("videoPrompt").value;
+  document.getElementById("videoResult").textContent = "Generating script...";
+  const vid = await openai.chat.completions.create({
+    model: "gpt-4o-mini",
+    messages: [{ role: "user", content: `Generate a short educational video script for: ${prompt}` }]
+  });
+  document.getElementById("videoResult").innerHTML = `<p>${vid.choices[0].message.content}</p>`;
+};
+
+document.getElementById("analyzeImg").onclick = async () => {
+  const file = document.getElementById("imgUpload").files[0];
+  if (!file) return alert("Please select an image first.");
+  document.getElementById("imgAnalysis").textContent = "Analyzing...";
+  const base64 = await toBase64(file);
+  const res = await openai.chat.completions.create({
+    model: "gpt-4o-mini",
+    messages: [{
+      role: "user",
+      content: [
+        { type: "text", text: "Analyze this image and describe it for educational use." },
+        { type: "image_url", image_url: { url: base64 } }
+      ]
+    }]
+  });
+  document.getElementById("imgAnalysis").innerHTML = `<p>${res.choices[0].message.content}</p>`;
+};
+
+document.getElementById("analyzeVideo").onclick = async () => {
+  const file = document.getElementById("videoUpload").files[0];
+  if (!file) return alert("Please select a video first.");
+  document.getElementById("videoAnalysis").textContent = "Processing video...";
+  const base64 = await toBase64(file);
+  const res = await openai.chat.completions.create({
+    model: "gpt-4o-mini",
+    messages: [{
+      role: "user",
+      content: [
+        { type: "text", text: "Summarize the content of this video." },
+        { type: "input_video", video_url: base64 }
+      ]
+    }]
+  });
+  document.getElementById("videoAnalysis").innerHTML = `<p>${res.choices[0].message.content}</p>`;
+};
+
+function toBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = error => reject(error);
+  });
+}
+</script>
+</body>
+</html>

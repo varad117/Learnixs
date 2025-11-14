@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 AI Weekly Planner</title>
+<style>
+body {
+  font-family:"Poppins", sans-serif;
+  margin:0;
+  background: linear-gradient(135deg,#544dd1 0%,#7c3aed 100%);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:20px 10px;
+}
+h1 {
+  font-size:28px;
+  margin-bottom:15px;
+  text-align:center;
+  text-shadow:0 0 8px rgba(255,255,255,0.3);
+}
+.info-bar {
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:20px;
+}
+.info-box {
+  background: rgba(255,255,255,0.1);
+  padding:10px 15px;
+  border-radius:12px;
+  text-align:center;
+  font-weight:500;
+  font-size:14px;
+  word-wrap:break-word;
+}
+.daily-hours {
+  margin-bottom:15px;
+  text-align:center;
+}
+table {
+  border-collapse:collapse;
+  width:100%;
+  background:rgba(255,255,255,0.1);
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:15px;
+  font-size:14px;
+}
+table th, table td {
+  border:1px solid rgba(255,255,255,0.3);
+  padding:6px 8px;
+  text-align:center;
+  vertical-align:top;
+}
+table th { background:rgba(255,255,255,0.2); }
+input, select {
+  padding:5px 8px;
+  margin:2px 0;
+  border-radius:5px;
+  border:none;
+  outline:none;
+  width:100%;
+  font-size:14px;
+}
+button {
+  background:#ffde59;
+  border:none;
+  padding:8px 15px;
+  font-weight:bold;
+  color:#000;
+  border-radius:20px;
+  cursor:pointer;
+  margin-top:8px;
+  transition:.3s;
+  font-size:14px;
+}
+button:hover { background:#ffd233; }
+.response-box {
+  width:100%;
+  background: rgba(255,255,255,0.1);
+  border-radius:15px;
+  padding:15px;
+  line-height:1.5;
+  font-size:14px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 4px 20px rgba(0,0,0,0.3);
+  margin-top:15px;
+  overflow:auto;
+  word-wrap:break-word;
+}
+.loader { color:#ffde59; text-align:center; animation: blink 1s infinite; font-weight:bold;}
+@keyframes blink{50%{opacity:0.5}}
+.buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  margin-bottom:15px;
+}
+.buttons button { flex:1 1 45%; }
+@media(max-width:480px){
+  h1 { font-size:24px; }
+  table th, table td { padding:5px 6px; font-size:13px; }
+  input, select { font-size:13px; }
+  button { font-size:13px; padding:6px 12px; }
+}
+</style>
+</head>
+<body>
+
+<h1>🎓 AI Weekly Planner</h1>
+
+<div class="info-bar">
+  <div class="info-box" id="classBoard">Class: — | Board: —</div>
+  <div class="info-box" id="weekInfo">Plan for this week</div>
+</div>
+
+<!-- Daily Hours Input -->
+<div class="daily-hours">
+  <label>Daily Study Hours: </label>
+  <input type="number" id="dailyHoursInput" min="1" max="12" value="7" style="width:50px; text-align:center;">
+</div>
+
+<!-- Topics Table -->
+<table>
+<thead>
+<tr>
+<th>Subject/Topic</th>
+<th>Chapter/Unit</th>
+<th>Priority (1-5)</th>
+<th>Goal for this week</th>
+</tr>
+</thead>
+<tbody id="topicRows">
+<tr>
+<td><input type="text" placeholder="Math"/></td>
+<td><input type="text" placeholder="Linear Equations"/></td>
+<td>
+<select>
+<option value="5">5 - High</option>
+<option value="4">4</option>
+<option value="3">3</option>
+<option value="2">2</option>
+<option value="1">1 - Low</option>
+</select>
+</td>
+<td><input type="text" placeholder="Cover important points"/></td>
+</tr>
+</tbody>
+</table>
+
+<div class="buttons">
+  <button id="addRowBtn">➕ Add Topic</button>
+  <button id="generateTimetableBtn"> Generate Timetable</button>
+  <button id="generateStudySessionBtn" style="display:none;">📚 Generate Study Session</button>
+</div>
+
+<div id="responseBox" class="response-box"></div>
+
+
+<script>
+let userClass = "—";
+let userBoard = "—";
+let userEmail = "";
+let userId = null;
+
+// 🧠 Load class, board, email, and timetable
+async function loadUserProfile() {
+  const token = localStorage.getItem("token");
+  if (!token) return;
+
+  try {
+    const res = await fetch("https://api.learnixs.com/api/profile", {
+      headers: { "Authorization": `Bearer ${token}` }
+    });
+    if (!res.ok) throw new Error(`Profile API returned ${res.status}`);
+    const data = await res.json();
+
+    userClass = data.className || data.class || "—";
+    userBoard = data.board || "—";
+    userEmail = data.email || "";
+    userId = data.id || null;
+
+    document.getElementById("classBoard").textContent =
+      `Class: ${userClass} | Board: ${userBoard}`;
+
+    await loadTimetable();
+  } catch (err) {
+    console.error("Error loading user profile:", err);
+    document.getElementById("classBoard").textContent = `Class: — | Board: —`;
+  }
+}
+
+// 📂 Load timetable (priority: local → server)
+async function loadTimetable() {
+  const responseBox = document.getElementById("responseBox");
+
+  // 1️⃣ Try local cache first
+  const cached = localStorage.getItem("savedTimetableHtml");
+  if (cached) {
+    responseBox.innerHTML = cached;
+    console.log("✅ Loaded timetable from savedTimetableHtml");
+  }
+
+  // 2️⃣ Check new key used for study.html integration
+  const weeklyData = localStorage.getItem("weeklyTimetable");
+  if (weeklyData) {
+    try {
+      const parsed = JSON.parse(weeklyData);
+      if (parsed.timetable) {
+        responseBox.innerHTML = parsed.timetable;
+        console.log("✅ Loaded timetable from weeklyTimetable localStorage");
+        return;
+      }
+    } catch (e) {
+      console.warn("⚠️ Invalid weeklyTimetable data");
+    }
+  }
+
+  // 3️⃣ Finally, fetch latest from backend
+  const token = localStorage.getItem("token");
+  if (!token || !userEmail) {
+    console.warn("⚠️ No token or email found for fetching timetable");
+    return;
+  }
+
+  try {
+    const res = await fetch(
+      `https://api.learnixs.com/api/get-timetable?email=${encodeURIComponent(userEmail)}`,
+      { headers: { "Authorization": `Bearer ${token}` } }
+    );
+
+    if (!res.ok) return;
+    const data = await res.json();
+
+    if (data.success && data.data?.timetableHtml) {
+      responseBox.innerHTML = data.data.timetableHtml;
+      localStorage.setItem("savedTimetableHtml", data.data.timetableHtml);
+      localStorage.setItem("weeklyTimetable", JSON.stringify({
+        timetable: data.data.timetableHtml,
+        className: userClass,
+        board: userBoard
+      }));
+      console.log("✅ Synced timetable from backend for", userEmail);
+    } else {
+      responseBox.innerHTML = "<p style='text-align:center;'>⚠️ No timetable found for this account.</p>";
+    }
+  } catch (err) {
+    console.error("Error loading timetable:", err);
+    responseBox.innerHTML = "<p style='text-align:center;'>⚠️ Error fetching timetable.</p>";
+  }
+}
+
+// ➕ Add new topic row
+document.getElementById("addRowBtn").addEventListener("click", () => {
+  const row = document.createElement("tr");
+  row.innerHTML = `
+    <td><input type="text" placeholder="Subject"/></td>
+    <td><input type="text" placeholder="Chapter or Topic"/></td>
+    <td>
+      <select>
+        <option value="5">5 - High</option>
+        <option value="4">4</option>
+        <option value="3">3</option>
+        <option value="2">2</option>
+        <option value="1">1 - Low</option>
+      </select>
+    </td>
+    <td><input type="text" placeholder="Goal (e.g., Revise formulas)"/></td>`;
+  document.getElementById("topicRows").appendChild(row);
+});
+
+// Helper: extract topics from the topics table (topicRows)
+function collectTopicsFromTable() {
+  const rows = document.querySelectorAll("#topicRows tr");
+  const topics = [];
+  rows.forEach(row => {
+    const inputs = row.querySelectorAll("input");
+    if (inputs[0] && inputs[1] && inputs[0].value.trim() && inputs[1].value.trim()) {
+      topics.push({
+        subject: inputs[0].value.trim(),
+        chapter: inputs[1].value.trim(),
+        label: `${inputs[0].value.trim()} - ${inputs[1].value.trim()}`
+      });
+    }
+  });
+  return topics;
+}
+
+// Fallback: try to extract first topics from saved timetable HTML
+function extractTopicsFromTimetableHtml(html) {
+  try {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html;
+    const tds = tmp.querySelectorAll("td");
+    const out = [];
+    for (let i = 0; i < tds.length; i += 2) { // heuristic: subject in one td, chapter in next
+      const subj = (tds[i]?.textContent || "").trim();
+      const chap = (tds[i+1]?.textContent || "").trim();
+      if (subj) out.push({ subject: subj, chapter: chap || "", label: `${subj} ${chap ? '- ' + chap : ''}` });
+      if (out.length >= 6) break;
+    }
+    if (out.length === 0 && tmp.textContent.trim()) {
+      // fallback single chunk
+      out.push({ subject: tmp.textContent.trim().slice(0,60), chapter: "", label: tmp.textContent.trim().slice(0,60) });
+    }
+    return out;
+  } catch (e) {
+    return [];
+  }
+}
+
+// 🗓 Generate timetable (existing behavior)
+document.getElementById("generateTimetableBtn").addEventListener("click", async () => {
+  const rows = document.querySelectorAll("#topicRows tr");
+  if (rows.length === 0) return alert("Add at least one topic");
+
+  const dailyHours = parseInt(document.getElementById("dailyHoursInput").value) || 7;
+  const subjects = [];
+  const topics = [];
+
+  rows.forEach(row => {
+    const inputs = row.querySelectorAll("input");
+    if (inputs[0].value && inputs[1].value) {
+      subjects.push(inputs[0].value.trim());
+      topics.push(`${inputs[0].value.trim()} Chapter: ${inputs[1].value.trim()}`);
+    }
+  });
+
+  if (subjects.length === 0) return alert("Add at least one subject");
+
+  const payload = { className: userClass, board: userBoard, dailyHours, subjects, topics };
+  const responseBox = document.getElementById("responseBox");
+  responseBox.innerHTML = "<p class='loader'>🧠 Generating your perfect study plan...</p>";
+
+  const btn = document.getElementById("generateTimetableBtn");
+  btn.disabled = true;
+
+  try {
+    const token = localStorage.getItem("token");
+    if (!token) throw new Error("User not logged in");
+
+    const res = await fetch("https://api.learnixs.com/api/generate-timetable", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) throw new Error(`Server returned ${res.status}`);
+    const data = await res.json();
+
+    if (data.html) {
+      const motivation = `
+        <div class="motivation-box">
+          <h3>💪 Stay Consistent, Stay Curious!</h3>
+          <p>Every small step adds up to big success — keep following this plan and you'll master every topic!</p>
+          <p><strong>AI Advice:</strong> Stick to your daily hours strictly, revise at night for 10 min, and reward yourself after each session!</p>
+        </div>
+      `;
+
+      const finalHtml = motivation + data.html;
+      responseBox.innerHTML = finalHtml;
+      document.getElementById("generateStudySessionBtn").style.display = "inline-block";
+
+      // ✅ Save locally
+      localStorage.setItem("savedTimetableHtml", finalHtml);
+      localStorage.setItem("weeklyTimetable", JSON.stringify({
+        timetable: finalHtml,
+        className: userClass,
+        board: userBoard
+      }));
+
+      // 💾 Save remotely
+      const week = new Date().toISOString().split("T")[0];
+      const saveRes = await fetch("https://api.learnixs.com/api/save-timetable", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          week,
+          timetableHtml: finalHtml,
+          userId,
+          email: userEmail
+        })
+      });
+
+      const saveData = await saveRes.json();
+      if (saveData.success) {
+        console.log("✅ Timetable saved successfully for", userEmail);
+      } else {
+        console.warn("⚠️ Failed to save timetable:", saveData.message);
+      }
+    } else {
+      responseBox.innerHTML = "⚠️ Failed to generate timetable. Try again.";
+    }
+  } catch (err) {
+    console.error("Error generating timetable:", err);
+    responseBox.innerHTML = `⚠️ Error: ${err.message}`;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// =========================
+// 🧑‍🏫 Generate Study Session (NEW) - calls your server /api/study-session
+// =========================
+document.getElementById("generateStudySessionBtn").addEventListener("click", async () => {
+  const token = localStorage.getItem("token");
+  if (!token) return alert("⚠️ You must be logged in to generate study session.");
+
+  const responseBox = document.getElementById("responseBox");
+  responseBox.innerHTML = "<p class='loader'>🔎 Preparing study session from your timetable...</p>";
+
+  // Collect topics: prefer the table inputs, fallback to timetable HTML
+  let topicsRaw = collectTopicsFromTable();
+  if (topicsRaw.length === 0) {
+    const weekly = localStorage.getItem("weeklyTimetable") || localStorage.getItem("savedTimetableHtml");
+    if (weekly) {
+      // if weeklyTimetable is JSON, parse; else treat as HTML
+      try {
+        const parsed = JSON.parse(weekly);
+        topicsRaw = extractTopicsFromTimetableHtml(parsed.timetable || parsed || "");
+      } catch (e) {
+        topicsRaw = extractTopicsFromTimetableHtml(weekly);
+      }
+    }
+  }
+
+  if (!topicsRaw || topicsRaw.length === 0) {
+    responseBox.innerHTML = "<p style='text-align:center;'>⚠️ No topics available. Please add topics or generate timetable first.</p>";
+    return;
+  }
+
+  // Prepare simple topics array to send to backend (strings)
+  const topicsToSend = topicsRaw.slice(0, 12).map(t => (t.label || `${t.subject} ${t.chapter || ""}`).trim());
+
+  try {
+    const res = await fetch("/api/study-session", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        className: userClass,
+        board: userBoard,
+        topics: topicsToSend
+      })
+    });
+
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(txt || `Server returned ${res.status}`);
+    }
+
+    const data = await res.json();
+
+    // The server returns aiContent and questions
+    // aiContent might be a JSON string or a text blob — try to parse structured JSON
+    let aiContent = data.aiContent || data.ai_content || "";
+    let parsedAI = null;
+    try {
+      parsedAI = JSON.parse(aiContent);
+    } catch (e) {
+      // not JSON — keep raw
+    }
+
+    // Render
+    let html = `<h3 style="margin-top:0">📚 Generated Study Session</h3>`;
+
+    if (parsedAI) {
+      // If server returned structured content as JSON
+      if (parsedAI.topic) html += `<h4>Topic: ${escapeHtml(parsedAI.topic)}</h4>`;
+      if (parsedAI.explanation) html += `<div class="motivation-box" style="padding:12px;margin-bottom:12px">${parsedAI.explanation.replace(/\n/g,"<br>")}</div>`;
+      if (parsedAI.questions && Array.isArray(parsedAI.questions)) {
+        html += `<h4>Questions</h4>`;
+        parsedAI.questions.forEach((q, idx) => {
+          html += renderQuestionBlock(q, idx);
+        });
+      } else {
+        html += `<pre style="white-space:pre-wrap">${escapeHtml(aiContent)}</pre>`;
+      }
+    } else {
+      // No structured JSON — show raw aiContent plus any questions from server
+      if (aiContent) html += `<pre style="white-space:pre-wrap">${escapeHtml(aiContent)}</pre>`;
+      if (Array.isArray(data.questions) && data.questions.length) {
+        html += `<h4>Questions</h4>`;
+        data.questions.forEach((q, idx) => {
+          // q might be { question, answer } or { q, a }
+          const qText = q.question || q.q || q.text || JSON.stringify(q);
+          const qAns = q.answer || q.a || q.solution || "";
+          html += `
+            <div class="session-box">
+              <p><b>Q${idx+1}:</b> ${escapeHtml(qText)}</p>
+              <button onclick="toggleAnswerLocal(${idx})">Show Answer</button>
+              <div id="study-ans-${idx}" style="display:none;margin-top:5px;">
+                <p><b>Answer:</b> ${escapeHtml(qAns)}</p>
+                <div>
+                  <label>📷 Upload your answer:</label>
+                  <input type="file" accept="image/*" onchange="uploadAnswerForQuestion(event, ${idx}, '${escapeForAttr(qText)}')">
+                </div>
+                <div id="study-feedback-${idx}" style="margin-top:8px;color:#ffde59;"></div>
+              </div>
+            </div>
+          `;
+        });
+      }
+    }
+
+    responseBox.innerHTML = html;
+
+    // If server returned top-level questions array too, attach upload handlers already embedded above
+
+  } catch (err) {
+    console.error("Error generating study session:", err);
+    responseBox.innerHTML = `<p style='text-align:center;'>❌ Error: ${escapeHtml(err.message || String(err))}</p>`;
+  }
+});
+
+// Helper: render question block for structured JSON question
+function renderQuestionBlock(q, idx) {
+  const qText = escapeHtml(q.q || q.question || q.text || "");
+  const qAns = escapeHtml(q.a || q.answer || q.solution || "");
+  const importance = escapeHtml(q.importance || q.importanceText || "");
+  return `
+    <div class="session-box">
+      <p><b>Q${idx+1}:</b> ${qText}</p>
+      <button onclick="toggleAnswerLocal(${idx})">Show Answer</button>
+      <div id="study-ans-${idx}" style="display:none;margin-top:5px;">
+        <p><b>Answer:</b> ${qAns}</p>
+        ${importance ? `<p>🎯 <b>Importance:</b> ${importance}</p>` : ""}
+        <div>
+          <label>📷 Upload your answer:</label>
+          <input type="file" accept="image/*" onchange="uploadAnswerForQuestion(event, ${idx}, '${escapeForAttr(qText)}')">
+        </div>
+        <div id="study-feedback-${idx}" style="margin-top:8px;color:#ffde59;"></div>
+      </div>
+    </div>
+  `;
+}
+
+// Toggle answers (used by rendered blocks)
+function toggleAnswerLocal(i) {
+  const el = document.getElementById(`study-ans-${i}`);
+  if (!el) return;
+  el.style.display = el.style.display === "none" ? "block" : "none";
+}
+
+// Upload student image for a specific question and get AI feedback
+async function uploadAnswerForQuestion(event, index, questionTextEscaped) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const feedbackEl = document.getElementById(`study-feedback-${index}`);
+  if (!feedbackEl) return;
+  feedbackEl.innerHTML = "⏳ Checking your answer...";
+
+  const token = localStorage.getItem("token");
+  if (!token) {
+    feedbackEl.innerHTML = "⚠️ You must be logged in to check answers.";
+    return;
+  }
+
+  // send to backend /api/check-answer if available
+  try {
+    const form = new FormData();
+    form.append("image", file);
+    form.append("question", questionTextEscaped || "");
+    // include class and board for context
+    form.append("className", userClass);
+    form.append("board", userBoard);
+
+    const res = await fetch("/api/check-answer", {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${token}` },
+      body: form
+    });
+
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(txt || `Server returned ${res.status}`);
+    }
+
+    const data = await res.json();
+    // expected structure: { success: true, data: { mistakes, correctSolution, formulaTip, score } }
+    const d = data.data || data;
+    const mistakes = d.mistakes || d.errors || "No mistakes found.";
+    const correctSolution = d.correctSolution || d.solution || d.correct || "Solution not returned.";
+    const formulaTip = d.formulaTip || d.tips || d.formula || "";
+
+    feedbackEl.innerHTML = `
+      <div style="text-align:left;">
+        <p>🧾 <b>Mistakes / Feedback:</b><br>${escapeHtml(mistakes)}</p>
+        <p>✅ <b>Correct Solution:</b><br>${escapeHtml(correctSolution)}</p>
+        ${formulaTip ? `<p>🧮 <b>Formula / Tips:</b><br>${escapeHtml(formulaTip)}</p>` : ""}
+      </div>
+    `;
+  } catch (err) {
+    console.error("Error checking answer:", err);
+    feedbackEl.innerHTML = `❌ Error checking answer: ${escapeHtml(err.message || String(err))}`;
+  }
+}
+
+// Utility: escape HTML to avoid XSS when inserting raw text
+function escapeHtml(str) {
+  if (!str && str !== 0) return "";
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+// Utility: escape for single-quoted attribute
+function escapeForAttr(str) {
+  if (!str && str !== 0) return "";
+  return String(str).replaceAll("'", "\\'").replaceAll("\n"," ");
+}
+
+//
+// Initialize on load
+//
+loadUserProfile();
+</script>
+
+<style>
+  #responseBox {
+  background-color: #000;       /* Black background */
+  color: #fff;                  /* White text for contrast */
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 10px;
+  overflow-x: auto;
+  box-shadow: 0 0 10px rgba(255,255,255,0.1);
+}
+
+#responseBox table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #fff;
+}
+
+#responseBox th, #responseBox td {
+  border: 1px solid #444;
+  padding: 8px;
+}
+
+#responseBox th {
+  background: #222;
+  font-weight: bold;
+}
+
+#responseBox td {
+  background: #111;
+}
+
+#responseBox tr:hover td {
+  background: #1e1e1e;
+}
+
+.motivation-box {
+  background: linear-gradient(135deg, #8e2de2, #4a00e0);
+  color: white;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+.motivation-box h3 {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.loader {
+  text-align: center;
+  padding: 20px;
+  color: #6c63ff;
+}
+</style>
+
+
+</body>
+</html>

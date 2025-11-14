@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📘 AI Study Session</title>
+<style>
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg,#544dd1,#7c3aed);
+  color: #fff;
+  padding: 20px;
+}
+h1, h2, h3 { text-align:center; text-shadow:0 0 8px rgba(255,255,255,0.4); }
+.block {
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px 0;
+  box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+button {
+  background:#ffde59;
+  border:none;
+  color:#000;
+  font-weight:bold;
+  border-radius:20px;
+  padding:8px 15px;
+  cursor:pointer;
+  margin:5px 0;
+  transition:0.2s;
+}
+button:hover { background:#ffd233; }
+.loader { animation: blink 1s infinite; text-align:center; color:#ffde59; font-weight:bold; }
+@keyframes blink { 50% { opacity:0.5; } }
+hr { border:none; border-top:1px solid rgba(255,255,255,0.3); margin:10px 0; }
+.answer-box { background: rgba(0,0,0,0.3); padding:10px; border-radius:10px; margin-top:8px; display:none; }
+.show { display:block; }
+</style>
+</head>
+<body>
+
+<h1>📘 AI Study Session</h1>
+
+<div id="explanationBlock" class="block">
+  <h2>📖 Concept Explanation</h2>
+  <div id="explanationContent"><p class="loader">🧠 Generating AI explanation...</p></div>
+</div>
+
+<div id="normalQuestionsBlock" class="block">
+  <h2>✏️ Practice Questions</h2>
+  <div id="normalQuestionsContent"><p class="loader">Loading questions...</p></div>
+</div>
+
+<div id="referenceQuestionsBlock" class="block">
+  <h2>📚 Reference Answers</h2>
+  <div id="referenceQuestionsContent"><p class="loader">Loading reference answers...</p></div>
+</div>
+
+<input type="file" id="answerImage" accept="image/*" style="display:none;" />
+
+<script>
+const API_BASE = "https://api.learnixs.com";
+let currentQuestionId = null;
+
+// Escape HTML
+function escapeHtml(str) {
+  if (!str && str !== 0) return "";
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+// Extract <table> from timetable HTML
+function extractTableFromTimetable(html) {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html;
+  const table = tmp.querySelector("table");
+  return table ? table.outerHTML : null;
+}
+
+// Extract unique subjects/topics from timetable table
+function extractTopicsFromTable(tableHtml) {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = tableHtml;
+  const rows = tmp.querySelectorAll("table tr");
+  const topicsSet = new Set();
+
+  rows.forEach((tr, i) => {
+    if (i === 0) return; // skip header
+    tr.querySelectorAll("td").forEach((td, idx) => {
+      if (idx === 0) return; // skip Day column
+      const text = td.textContent.trim();
+      if (text) topicsSet.add(text);
+    });
+  });
+
+  return Array.from(topicsSet);
+}
+
+// Initialize study session
+async function initStudySession() {
+  try {
+    const local = localStorage.getItem("weeklyTimetable");
+    if (!local) return alert("⚠️ No timetable found. Please generate one first.");
+    const { timetable, className, board } = JSON.parse(local);
+
+    const tableHtml = extractTableFromTimetable(timetable);
+    if (!tableHtml) return alert("⚠️ No timetable table found. Please regenerate timetable.");
+
+    const token = localStorage.getItem("token");
+    if (!token) return alert("⚠️ You must be logged in.");
+
+    const topics = extractTopicsFromTable(tableHtml);
+    if (!topics.length) return alert("⚠️ No topics found in timetable.");
+
+    await generateAIContentForTopics(topics, className, board);
+  } catch (err) {
+    console.error(err);
+    document.getElementById("explanationContent").innerHTML = `<p>⚠️ Error: ${escapeHtml(err.message)}</p>`;
+  }
+}
+
+// Generate AI explanation & questions for topics
+async function generateAIContentForTopics(topics, className, board) {
+  const explanationContainer = document.getElementById("explanationContent");
+  const qBox = document.getElementById("normalQuestionsContent");
+  const refBox = document.getElementById("referenceQuestionsContent");
+  explanationContainer.innerHTML = "";
+  qBox.innerHTML = "";
+  refBox.innerHTML = "";
+  window.refAnswers = {};
+
+  for (const topic of topics) {
+    try {
+      const token = localStorage.getItem("token");
+      const res = await fetch(`${API_BASE}/api/generate`, {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}` 
+        },
+        body: JSON.stringify({ topic, className, board })
+      });
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (!data.success) continue;
+
+      // Explanation
+      const explainDiv = document.createElement("div");
+      explainDiv.innerHTML = `<h3>🧩 ${escapeHtml(topic)}</h3><p>${escapeHtml(data.explanation || '')}</p>`;
+      explanationContainer.appendChild(explainDiv);
+
+      // Questions & reference answers
+      renderQuestionsAndAnswers(topic, data.questions || [], data.answers || []);
+    } catch (err) {
+      console.error(err);
+    }
+  }
+}
+
+// Render questions and reference answers
+function renderQuestionsAndAnswers(topic, questions, answers) {
+  const qBox = document.getElementById("normalQuestionsContent");
+  const refBox = document.getElementById("referenceQuestionsContent");
+  window.refAnswers[topic] = answers;
+
+  questions.forEach((q, i) => {
+    // Practice questions
+    const qDiv = document.createElement("div");
+    qDiv.innerHTML = `<p><strong>${escapeHtml(topic)} — Q${i+1} (${escapeHtml(q.type || '')}):</strong> ${escapeHtml(q.question)}</p>
+      <button onclick="uploadAnswer('${escapeHtml(topic)}', ${i})">📷 Upload Answer</button>
+      <div id="feedback_${escapeHtml(topic)}_${i}" style="margin-top:6px;"></div>
+      <hr/>`;
+    qBox.appendChild(qDiv);
+
+    // Reference answers
+    const aDiv = document.createElement("div");
+    aDiv.innerHTML = `<p><strong>${escapeHtml(topic)} — Q${i+1}:</strong> ${escapeHtml(q.question)}</p>
+      <button onclick="toggleAnswer('${escapeHtml(topic)}', ${i})">📖 Show Answer</button>
+      <div id="ref_${escapeHtml(topic)}_${i}" class="answer-box">
+        <p><strong>Answer:</strong> ${escapeHtml(answers[i] || "No answer")}</p>
+      </div>
+      <hr/>`;
+    refBox.appendChild(aDiv);
+  });
+}
+
+// Upload handwritten answer
+function uploadAnswer(topic, qid) {
+  currentQuestionId = { topic, qid };
+  document.getElementById("answerImage").click();
+}
+
+document.getElementById("answerImage").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file || !currentQuestionId) return;
+  const { topic, qid } = currentQuestionId;
+  const feedbackDiv = document.getElementById(`feedback_${escapeHtml(topic)}_${qid}`);
+  feedbackDiv.innerHTML = `<p class='loader'>🔍 Analyzing your answer...</p>`;
+
+  const formData = new FormData();
+  formData.append("image", file);
+  formData.append("className", "10");
+  formData.append("board", "CBSE");
+  formData.append("topic", topic);
+
+  try {
+    const token = localStorage.getItem("token");
+    const res = await fetch(`${API_BASE}/api/check-answer`, {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${token}` },
+      body: formData
+    });
+    if (!res.ok) throw new Error(`Server returned ${res.status}`);
+    const data = await res.json();
+
+    feedbackDiv.innerHTML = `
+      <p><strong>✅ Feedback:</strong> ${escapeHtml(data.feedback || '')}</p>
+      <p><strong>Correct Solution:</strong> ${escapeHtml(data.correctSolution || '')}</p>
+      <p><strong>Formula:</strong> ${escapeHtml(data.formula || '')}</p>
+      <p><strong>Importance:</strong> ${escapeHtml(data.importance || '')}</p>
+    `;
+  } catch (err) {
+    feedbackDiv.innerHTML = `<p>⚠️ Error: ${escapeHtml(err.message)}</p>`;
+  }
+
+  currentQuestionId = null;
+  e.target.value = null;
+});
+
+// Toggle reference answer visibility
+function toggleAnswer(topic, qid) {
+  const div = document.getElementById(`ref_${escapeHtml(topic)}_${qid}`);
+  if (!div) return;
+  div.style.display = div.style.display === "none" ? "block" : "none";
+}
+
+// Start session
+initStudySession();
+</script>
+
+</body>
+</html>

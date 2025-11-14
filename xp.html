@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learnixs XP</title>
+  <link rel="stylesheet" href="xp.css" />
+</head>
+<body>
+  <!-- 🌌 Animated Background -->
+  <div class="stars"></div>
+  <div class="twinkling"></div>
+
+  <!-- 🔝 Top Bar -->
+  <div class="top-bar">
+    <button class="back-btn" onclick="window.location.href='index.html'">← Back</button>
+    <div class="rank-orb" id="rankDisplay">#--</div>
+  </div>
+
+  <!-- 💎 XP Card -->
+  <div class="xp-card">
+    <div class="circle-container">
+      <canvas id="xpCircle"></canvas>
+      <div class="xp-value">
+        <h2 id="xpValue">--</h2>
+        <span id="levelText">Level --</span>
+      </div>
+    </div>
+
+    <div class="class-board" id="classBoard">Loading class & board...</div>
+    <div class="timer" id="timer">Next update in: --</div>
+    <div class="locked" id="lockedMsg"></div>
+  </div>
+
+  <!-- 🏆 Rules Popup -->
+  <div class="overlay" id="rulesOverlay" style="display:none;">
+    <div class="popup">
+      <h2>🏆 Leaderboard Rules</h2>
+      <ul>
+        <li>Each class & board has its own leaderboard.</li>
+        <li>Top 15 students level up weekly.</li>
+        <li>Ranks 16–35 stay same level.</li>
+        <li>Ranks below 35 drop 1 level.</li>
+        <li>Updates every Monday 12AM.</li>
+      </ul>
+      <button id="okBtn">OK</button>
+    </div>
+  </div>
+
+  <script>
+    const apiBase = "https://api.learnixs.com/api";
+    const token = localStorage.getItem("token");
+
+    // 🎯 Draw XP Circle
+    function drawCircle(xpPercent = 0) {
+      const canvas = document.getElementById("xpCircle");
+      const ctx = canvas.getContext("2d");
+      const size = 260;
+      const radius = size / 2 - 12;
+      canvas.width = size;
+      canvas.height = size;
+
+      ctx.clearRect(0, 0, size, size);
+
+      // Background circle
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, radius, 0, 2 * Math.PI);
+      ctx.stroke();
+
+      // Neon gradient
+      const grad = ctx.createLinearGradient(0, 0, size, 0);
+      grad.addColorStop(0, "#7c3aed");
+      grad.addColorStop(1, "#c084fc");
+
+      // Progress circle
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = grad;
+      ctx.lineCap = "round";
+      ctx.shadowBlur = 20;
+      ctx.shadowColor = "#c084fc";
+      ctx.beginPath();
+      ctx.arc(
+        size / 2,
+        size / 2,
+        radius,
+        -Math.PI / 2,
+        -Math.PI / 2 + (xpPercent * 2 * Math.PI)
+      );
+      ctx.stroke();
+    }
+
+    // 🌀 Animate XP Fill
+    function animateXP(targetPercent) {
+      let progress = 0;
+      const step = 0.02;
+      const interval = setInterval(() => {
+        progress += step;
+        drawCircle(Math.min(progress, targetPercent));
+        if (progress >= targetPercent) clearInterval(interval);
+      }, 15);
+    }
+
+    // ⏳ Weekly Timer
+    function startWeeklyTimer() {
+      const timerEl = document.getElementById("timer");
+      function updateTimer() {
+        const now = new Date();
+        const nextMonday = new Date(now);
+        nextMonday.setDate(now.getDate() + ((1 + 7 - now.getDay()) % 7 || 7));
+        nextMonday.setHours(0, 0, 0, 0);
+
+        const diff = nextMonday - now;
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        timerEl.textContent = `Next update in: ${d}d ${h}h ${m}m ${s}s`;
+      }
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+
+    // 📦 Load Data
+    async function loadData() {
+      const rankEl = document.getElementById("rankDisplay");
+      const classBoardEl = document.getElementById("classBoard");
+      const lockedMsgEl = document.getElementById("lockedMsg");
+
+      try {
+        const [billingRes, xpRes, leaderboardRes] = await Promise.all([
+          fetch(`${apiBase}/billing/info`, { headers: { Authorization: `Bearer ${token}` } }),
+          fetch(`${apiBase}/xp`, { headers: { Authorization: `Bearer ${token}` } }),
+          fetch(`${apiBase}/xp/leaderboard`, { headers: { Authorization: `Bearer ${token}` } })
+        ]);
+
+        if (!billingRes.ok || !xpRes.ok || !leaderboardRes.ok) throw new Error("API error");
+
+        const billing = await billingRes.json();
+        const xpData = await xpRes.json();
+        const leaderboard = await leaderboardRes.json();
+
+        // 🏫 Auto detect & show class + board
+        const userClass = billing.class || "Unknown";
+        const userBoard = billing.board || "Unknown";
+        classBoardEl.textContent = `Class: ${userClass} | Board: ${userBoard}`;
+
+        // 💾 Save for index.html sync
+        localStorage.setItem("USER_CLASS", userClass);
+        localStorage.setItem("USER_BOARD", userBoard);
+
+        // 🎯 XP + Level
+        const xp = xpData.xp || 0;
+        const level = xpData.level || Math.floor(xp / 100) + 1;
+
+        // 💾 Sync XP globally
+        localStorage.setItem("USER_XP", xp);
+        localStorage.setItem("USER_LEVEL", level);
+
+        document.getElementById("xpValue").textContent = xp;
+        document.getElementById("levelText").textContent = `Level ${level}`;
+
+        // 🌀 Animate XP circle
+        const percent = Math.min(1, (xp % 100) / 100);
+        animateXP(percent);
+
+        // 🥇 Rank
+        if (Array.isArray(leaderboard.leaderboard)) {
+          const idx = leaderboard.leaderboard.findIndex(u => u.User?.email === billing.email);
+          rankEl.textContent = idx >= 0 ? "#" + (idx + 1) : "#--";
+        } else {
+          rankEl.textContent = "#--";
+        }
+
+        // 🔒 Locked message if XP < 50
+        lockedMsgEl.textContent = xp < 50 ? "🔒 Earn 50 XP to unlock your rank!" : "";
+
+      } catch (err) {
+        console.error("Error loading data:", err);
+        classBoardEl.textContent = "Failed to load data.";
+        rankEl.textContent = "#--";
+        lockedMsgEl.textContent = "Error fetching info.";
+      }
+    }
+
+    // 🏆 Rules Popup
+    document.getElementById("rankDisplay").addEventListener("click", () => {
+      if (!localStorage.getItem("rulesSeen")) {
+        document.getElementById("rulesOverlay").style.display = "flex";
+      } else {
+        window.location.href = "leaderboard.html";
+      }
+    });
+
+    document.getElementById("okBtn").addEventListener("click", () => {
+      localStorage.setItem("rulesSeen", "true");
+      document.getElementById("rulesOverlay").style.display = "none";
+      window.location.href = "leaderboard.html";
+    });
+
+    // 🚀 Init everything
+    drawCircle(0);
+    loadData();
+    startWeeklyTimer();
+  </script>
+</body>
+</html>

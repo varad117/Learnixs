@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Study Plan</title>
+<style>
+body { font-family: Poppins, sans-serif; background: #f4f4f4; margin: 0; padding: 20px; }
+h1, h2 { color: #4b0082; }
+.collapsible { background-color: #7c3aed; color: white; cursor: pointer; padding: 10px; width: 100%; border: none; text-align: left; outline: none; font-size: 16px; border-radius: 5px; margin-bottom: 5px;}
+.active, .collapsible:hover { background-color: #5a2db8; }
+.content { padding: 0 15px; display: none; overflow: hidden; background-color: #e7e0f7; margin-bottom: 10px; border-radius: 5px; }
+.block { margin: 5px 0; padding: 8px; border-left: 4px solid #7c3aed; background: #fff; cursor: pointer; }
+.block.solved { background: #c4f0c5; text-decoration: line-through; }
+.importance { color: #d63384; font-weight: bold; }
+.tooltip { position: relative; display: inline-block; cursor: help; }
+.tooltip .tooltiptext { visibility: hidden; width: 200px; background-color: #555; color: #fff; text-align: center; border-radius: 5px; padding: 5px; position: absolute; z-index: 1; bottom: 125%; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.3s; }
+.tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+#generateBtn { padding: 10px 20px; background: #7c3aed; color: white; border: none; cursor: pointer; font-size: 16px; border-radius: 5px; margin-bottom: 20px; }
+#sunday-test { margin-top: 20px; padding: 10px; border: 2px dashed #7c3aed; border-radius: 5px; background: #f0e7ff; }
+</style>
+</head>
+<body>
+
+<h1>Weekly Study Plan</h1>
+<div id="generate-container"></div>
+<div id="weekly-plan"></div>
+<div id="sunday-test"></div>
+
+<script>
+// --- Function to render weekly timetable ---
+function renderWeeklyTimetable(timetableHTML){
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = timetableHTML;
+
+    const rows = tempDiv.querySelectorAll("tbody tr");
+    const weeklySessions = {}; // {Day 1: [session1, session2], Day 2: [...], ...}
+
+    rows.forEach(row => {
+        const day = row.cells[0].innerText.trim();
+        if(!weeklySessions[day]) weeklySessions[day] = [];
+        weeklySessions[day].push({
+            session: row.cells[1].innerText.trim(),
+            subject: row.cells[2].innerText.trim(),
+            task: row.cells[3].innerText.trim(),
+            questions: row.cells[4].innerText.trim() === "-" ? 0 : parseInt(row.cells[4].innerText.trim()),
+            difficulty: row.cells[5].innerText.trim(),
+            type: row.cells[6].innerText.trim(),
+            importance: row.cells[7].innerText.trim()
+        });
+    });
+
+    const weeklyDiv = document.getElementById('weekly-plan');
+    weeklyDiv.innerHTML = "";
+
+    Object.keys(weeklySessions).forEach(day => {
+        const btn = document.createElement('button');
+        btn.classList.add('collapsible');
+        btn.innerText = day;
+        const contentDiv = document.createElement('div');
+        contentDiv.classList.add('content');
+
+        weeklySessions[day].forEach(session => {
+            const sessionDiv = document.createElement('div');
+            sessionDiv.innerHTML = `<h2>${session.subject} - ${session.session}</h2>`;
+            let totalQuestions = session.questions;
+            let remaining = totalQuestions;
+            let blockCount = totalQuestions > 0 ? Math.ceil(totalQuestions / 3) : 1;
+
+            for(let i=0;i<blockCount;i++){
+                const qCount = remaining > 3 ? 3 : remaining;
+                remaining -= qCount;
+                const blockDiv = document.createElement('div');
+                blockDiv.classList.add('block');
+                const blockID = `${day}-${session.subject}-${session.session}-${i}`;
+                if(localStorage.getItem(blockID) === "solved") blockDiv.classList.add('solved');
+
+                blockDiv.innerHTML = `<strong>Task:</strong> ${session.task} <br>
+                                      <strong>Questions:</strong> ${qCount} <br>
+                                      <strong>Difficulty:</strong> ${session.difficulty} <br>
+                                      <strong>Type:</strong> ${session.type} 
+                                      ${session.importance ? `<br><span class="importance tooltip">Importance <span class="tooltiptext">${session.importance}</span></span>` : ''}`;
+                blockDiv.addEventListener('click', ()=>{
+                    blockDiv.classList.toggle('solved');
+                    localStorage.setItem(blockID, blockDiv.classList.contains('solved') ? "solved" : ""); 
+                });
+                sessionDiv.appendChild(blockDiv);
+            }
+            contentDiv.appendChild(sessionDiv);
+        });
+
+        weeklyDiv.appendChild(btn);
+        weeklyDiv.appendChild(contentDiv);
+    });
+
+    // Collapsible functionality
+    const coll = document.getElementsByClassName("collapsible");
+    for (let i = 0; i < coll.length; i++) {
+        coll[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            const content = this.nextElementSibling;
+            if (content.style.display === "block") content.style.display = "none";
+            else content.style.display = "block";
+        });
+    }
+
+    // Generate Sunday Test
+    generateSundayTest(weeklySessions);
+}
+
+// --- Function to generate Sunday test ---
+function generateSundayTest(weeklySessions){
+    const testDiv = document.getElementById('sunday-test');
+    testDiv.innerHTML = "<h2>Sunday Cumulative Test</h2>";
+
+    const allBlocks = [];
+    Object.keys(weeklySessions).forEach(day=>{
+        weeklySessions[day].forEach(session=>{
+            for(let i=0;i<Math.ceil(session.questions/3);i++){
+                const blockID = `${day}-${session.subject}-${session.session}-${i}`;
+                if(localStorage.getItem(blockID) === "solved"){
+                    allBlocks.push({subject: session.subject, task: session.task, difficulty: session.difficulty, type: session.type, importance: session.importance});
+                }
+            }
+        });
+    });
+
+    if(allBlocks.length === 0){
+        testDiv.innerHTML += "<p>No completed tasks yet. Solve blocks during the week to generate test.</p>";
+        return;
+    }
+
+    allBlocks.forEach((b,i)=>{
+        const qDiv = document.createElement('div');
+        qDiv.classList.add('block');
+        qDiv.innerHTML = `<strong>Q${i+1}:</strong> ${b.task} <br>
+                          <strong>Subject:</strong> ${b.subject} <br>
+                          <strong>Difficulty:</strong> ${b.difficulty} 
+                          ${b.importance ? `<br><span class="importance tooltip">Importance <span class="tooltiptext">${b.importance}</span></span>` : ''}`;
+        testDiv.appendChild(qDiv);
+    });
+}
+
+// --- Generate timetable if not present ---
+function generateTimetable(){
+    const mockHTML = `<!-- Paste your weekly API HTML timetable here -->`;
+    localStorage.setItem('timetableHTML', mockHTML);
+    document.getElementById('generate-container').innerHTML = "";
+    renderWeeklyTimetable(mockHTML);
+}
+
+// --- On page load ---
+const savedTimetable = localStorage.getItem('timetableHTML');
+if(savedTimetable){
+    renderWeeklyTimetable(savedTimetable);
+} else {
+    document.getElementById('generate-container').innerHTML = `<button id="generateBtn">Generate Weekly Timetable</button>`;
+    document.getElementById('generateBtn').addEventListener('click', generateTimetable);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications | Learnixs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      margin-top: 40px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      color: #4f46e5;
+      text-align: center;
+    }
+    .notification {
+      background: #f9fafb;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border-left: 5px solid #4f46e5;
+      transition: transform 0.2s;
+    }
+    .notification:hover {
+      transform: scale(1.01);
+    }
+    .notification small {
+      display: block;
+      color: #6b7280;
+      margin-top: 5px;
+      font-size: 0.85rem;
+    }
+    .no-data {
+      text-align: center;
+      color: #6b7280;
+      font-style: italic;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔔 Notifications</h2>
+    <div id="notifications"></div>
+  </div>
+
+  <script>
+    const backendUrl = "https://learnixs.com/get_notifications.php";
+
+    async function loadNotifications() {
+      const className = localStorage.getItem("class") || "All";
+      const boardName = localStorage.getItem("board") || "All";
+      const list = document.getElementById("notifications");
+      list.innerHTML = "<p>Loading notifications...</p>";
+
+      try {
+        // ✅ Use correct query parameters matching your PHP
+        const response = await fetch(`${backendUrl}?className=${encodeURIComponent(className)}&boardName=${encodeURIComponent(boardName)}`);
+        if (!response.ok) throw new Error("Failed to fetch notifications");
+
+        // ✅ Parse response safely
+        const text = await response.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (err) {
+          console.error("Invalid JSON from server:", text);
+          throw new Error("Server returned invalid JSON (check PHP output)");
+        }
+
+        list.innerHTML = "";
+
+        // ✅ Support both formats: { notifications: [...] } or [ ... ]
+        const notifications = data.notifications || data;
+
+        if (!notifications || !notifications.length) {
+          list.innerHTML = "<p class='no-data'>No notifications found.</p>";
+          return;
+        }
+
+        // ✅ Display each notification
+        notifications.forEach(n => {
+          const msg = n.message || "(No message)";
+          const classLabel = n.class ? n.class.toUpperCase() : "ALL";
+          const boardLabel = n.board ? n.board.toUpperCase() : "ALL";
+          const time = n.created_at ? new Date(n.created_at).toLocaleString() : "Unknown time";
+
+          const div = document.createElement("div");
+          div.className = "notification";
+          div.innerHTML = `
+            <div>${msg}</div>
+            <small>📚 Class: ${classLabel} | 🏫 Board: ${boardLabel}<br>🕒 ${time}</small>
+          `;
+          list.appendChild(div);
+        });
+      } catch (error) {
+        console.error(error);
+        list.innerHTML = `<p class='no-data'>❌ Failed to load notifications.<br>${error.message}</p>`;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", loadNotifications);
+  </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Learnixs – Premium</title>
+
+<!-- Disable cache fully -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+
+<link rel="stylesheet" href="stylel.css?v=2" />  <!-- cache-buster -->
+<style>
+/* --- Top Info Bar --- */
+.top-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5f5f5;
+  color: #333;
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.left-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.right-info {
+  font-weight: bold;
+  color: #2a6df4;
+}
+.syllabus-btn {
+  background: #2a6df4;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+}
+.syllabus-btn:hover {
+  background: #1f53c5;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrapper">
+    <div class="logo-circle"><img src="./v.png" alt="Learnixs Logo" /></div>
+    <span class="logo-text">Learnixs</span>
+  </div>
+  <button class="sidebar-toggle-btn" aria-label="Toggle sidebar">&#9776;</button>
+</header>
+
+<!-- Top Info -->
+<div class="top-info">
+  <div class="left-info">
+    <span id="classBoard">Detecting Class & Board...</span>
+    <button class="syllabus-btn">📘 Syllabus</button>
+  </div>
+  <div class="right-info" id="timer">⏰ Loading...</div>
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar" role="navigation" aria-label="Main Sidebar">
+  <a href="#" onclick="loadPage('about.html', this)">ℹ️ About</a>
+  <a href="#" onclick="loadPage('home.html', this)" class="active-tab">🏠 Home</a>
+  <a href="#" onclick="loadPage('timetable.html', this)">📅 Timetable</a>
+  <a href="#" onclick="loadPage('study.html', this)">⏱️ Study Session</a>
+  <a href="#" onclick="loadPage('weekly.html', this)">🧪 Weekly Test</a>
+  <a href="#" onclick="loadPage('monthly-test.html', this)">📆 Monthly Test</a>
+  <a href="#" onclick="loadPage('custom.html', this)">📝 Custom Test</a>
+  <button class="customer-care-btn" onclick="toggleSupport()">📞 Customer Care</button>
+</div>
+
+<!-- Main Frame -->
+<iframe id="mainFrame" src="home.html?v=2" title="Main content" loading="lazy"></iframe>
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+<!-- Support Panel -->
+<div id="supportPanel" aria-live="polite" aria-hidden="true">
+  <h3>📞 Customer Care</h3>
+  <p><strong>Email:</strong> manwatkarvarad@gmail.com</p>
+  <p><strong>Phone:</strong> +91-92700-12127</p>
+  <p><strong>Privacy Policy:</strong> 
+    <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener noreferrer">View Policy</a>
+  </p>
+  <p><strong>How we can help:</strong><br>Timetable, Study planning, Test generation, Technical issues.</p>
+  <button onclick="toggleSupport()">Close</button>
+</div>
+
+<script>
+/* --- Force refresh version --- */
+if (!localStorage.getItem("cacheVersion") || localStorage.getItem("cacheVersion") !== "v2") {
+  localStorage.setItem("cacheVersion", "v2");
+  window.location.reload(true);
+}
+
+/* --- Sidebar and mobile handling --- */
+const toggleBtn = document.querySelector('.sidebar-toggle-btn');
+const sidebar = document.querySelector('.sidebar');
+
+toggleBtn.addEventListener('click', () => { sidebar.classList.toggle('show'); });
+document.addEventListener('click', (e) => {
+  if (window.innerWidth <= 768 && !sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+    sidebar.classList.remove('show');
+  }
+});
+
+/* --- Iframe page loader (no URL change) --- */
+function loadPage(page, el) {
+  event.preventDefault();
+  const frame = document.getElementById('mainFrame');
+  frame.src = page + "?v=" + new Date().getTime(); // add timestamp to force update
+  document.querySelectorAll('.sidebar a').forEach(link => link.classList.remove('active-tab'));
+  if (el) el.classList.add('active-tab');
+  if (window.innerWidth <= 768) sidebar.classList.remove('show');
+  return false;
+}
+
+/* --- Customer support --- */
+function toggleSupport() {
+  const panel = document.getElementById('supportPanel');
+  const isShown = panel.classList.toggle('show');
+  panel.setAttribute('aria-hidden', !isShown);
+}
+
+/* --- Back button --- */
+function goBack() { window.location.href = "../index.html"; }
+
+/* --- Auto detect Class and Board + Timer --- */
+window.addEventListener("DOMContentLoaded", () => {
+  const userClass = localStorage.getItem("userClass") || "Class 9";
+  const userBoard = localStorage.getItem("userBoard") || "CBSE";
+  document.getElementById("classBoard").textContent = `${userClass} • ${userBoard}`;
+
+  const timerElement = document.getElementById("timer");
+  const startDate = localStorage.getItem("premiumStart") || new Date().toISOString();
+  if (!localStorage.getItem("premiumStart")) {
+    localStorage.setItem("premiumStart", startDate);
+  }
+
+  const endDate = new Date(new Date(startDate).getTime() + 30 * 24 * 60 * 60 * 1000);
+
+  function updateTimer() {
+    const now = new Date();
+    const diff = endDate - now;
+    if (diff <= 0) {
+      timerElement.textContent = "⏰ Subscription Ended";
+      return;
+    }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    timerElement.textContent = `⏰ ${days}d ${hours}h Left`;
+  }
+
+  updateTimer();
+  setInterval(updateTimer, 3600000);
+});
+</script>
+
+</body>
+</html>
