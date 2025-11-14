@@ -1,0 +1,317 @@
+/**
+ * server.js
+ * Unified Node.js + MySQL authentication + OTP + XP + payment placeholder API
+ */
+
+import express from 'express';
+import dotenv from 'dotenv';
+import jwt from 'jsonwebtoken';
+import bcrypt from 'bcrypt';
+import mysql from 'mysql2/promise';
+import cors from 'cors';
+import nodemailer from 'nodemailer';
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const JWT_SECRET = process.env.JWT_SECRET || 'CHANGE_THIS_SECRET';
+
+// DB config from env
+const dbConfig = {
+  host: process.env.DB_HOST || 'localhost',
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  // optional: increase connectionLimit etc. If using createPool change accordingly.
+};
+
+let db; // mysql connection object
+
+// Nodemailer transport - Gmail example (use app password)
+const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS
+  }
+});
+
+// ---------- MIDDLEWARE ----------
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+
+// ---------- AUTH MIDDLEWARE ----------
+const verifyToken = (req, res, next) => {
+  const authHeader = req.headers.authorization || '';
+  if (!authHeader.startsWith('Bearer ')) {
+    return res.status(403).json({ success: false, message: 'Authorization required. Provide Bearer token.' });
+  }
+  const token = authHeader.split(' ')[1];
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+    req.userId = decoded.id;
+    req.userEmail = decoded.email;
+    next();
+  } catch (err) {
+    return res.status(403).json({ success: false, message: 'Invalid or expired token.' });
+  }
+};
+
+// ---------- HELPERS ----------
+async function saveOtp(email, otp) {
+  // Save OTP; create user row if not exists (useful for signup flows)
+  // Set expiry 5 minutes from NOW()
+  const querySelect = 'SELECT id FROM users WHERE email = ?';
+  const [rows] = await db.query(querySelect, [email]);
+  if (rows.length === 0) {
+    // create a minimal user row so we can store OTP
+    const q = 'INSERT INTO users (email, otp, otp_expiry) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 5 MINUTE))';
+    await db.query(q, [email, otp]);
+  } else {
+    const q = 'UPDATE users SET otp = ?, otp_expiry = DATE_ADD(NOW(), INTERVAL 5 MINUTE) WHERE email = ?';
+    await db.query(q, [otp, email]);
+  }
+}
+
+async function sendMail(to, subject, text) {
+  try {
+    await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      to,
+      subject,
+      text
+    });
+    return true;
+  } catch (error) {
+    console.error('Email sending failed:', error);
+    return false;
+  }
+}
+
+// Utility to generate simple random order id for placeholder
+function generateOrderId() {
+  return 'ORD_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+
+// ---------- ROUTES ----------
+
+// 1. LOGIN
+app.post('/login', async (req, res) => {
+  const { email, password } = req.body || {};
+  if (!email || !password) return res.status(400).json({ success: false, message: 'Email and password required.' });
+
+  try {
+    const [users] = await db.query('SELECT id, email, password_hash FROM users WHERE email = ?', [email]);
+    if (users.length === 0) return res.status(401).json({ success: false, message: 'Invalid email or password.' });
+
+    const user = users[0];
+    if (!user.password_hash) return res.status(401).json({ success: false, message: 'Invalid email or password.' });
+
+    const match = await bcrypt.compare(password, user.password_hash);
+    if (!match) return res.status(401).json({ success: false, message: 'Invalid email or password.' });
+
+    const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '1h' });
+    return res.json({ success: true, message: 'Login successful', token, userId: user.id });
+  } catch (err) {
+    console.error('Error in /login:', err);
+    return res.status(500).json({ success: false, message: 'Server error during login.' });
+  }
+});
+
+// 2. SEND OTP (for signup / forgot password flows)
+app.post('/send-otp', async (req, res) => {
+  const { email } = req.body || {};
+  if (!email) return res.status(400).json({ success: false, message: 'Email required.' });
+
+  try {
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    await saveOtp(email, otp);
+
+    const emailSent = await sendMail(
+      email,
+      'Your Learnixs Verification Code',
+      `Your verification code is: ${otp}. It expires in 5 minutes.`
+    );
+
+    if (!emailSent) {
+      return res.status(500).json({ success: false, message: 'Failed to send email. Check mail config.' });
+    }
+
+    return res.json({ success: true, message: 'OTP sent successfully. Check your email.' });
+  } catch (err) {
+    console.error('Error in /send-otp:', err);
+    return res.status(500).json({ success: false, message: 'Failed to send OTP.' });
+  }
+});
+
+// 3. VERIFY OTP
+app.post('/verify-otp', async (req, res) => {
+  const { email, code } = req.body || {};
+  if (!email || !code) return res.status(400).json({ success: false, message: 'Email and code required.' });
+
+  try {
+    const [rows] = await db.query('SELECT otp, otp_expiry FROM users WHERE email = ?', [email]);
+    if (rows.length === 0) return res.status(404).json({ success: false, message: 'User not found.' });
+
+    const { otp, otp_expiry } = rows[0];
+    if (!otp || otp !== code) return res.status(401).json({ success: false, message: 'Invalid OTP.' });
+
+    const expiry = new Date(otp_expiry);
+    if (new Date() > expiry) return res.status(401).json({ success: false, message: 'OTP expired.' });
+
+    // Clear OTP fields and return temporary token
+    await db.query('UPDATE users SET otp = NULL, otp_expiry = NULL WHERE email = ?', [email]);
+
+    const otpToken = jwt.sign({ email, verified: true }, JWT_SECRET, { expiresIn: '10m' });
+    return res.json({ success: true, message: 'OTP verified successfully!', otpToken });
+  } catch (err) {
+    console.error('Error in /verify-otp:', err);
+    return res.status(500).json({ success: false, message: 'OTP verification failed.' });
+  }
+});
+
+// 4. REGISTER
+app.post('/register', async (req, res) => {
+  const { name, email, password, otpToken } = req.body || {};
+  if (!name || !email || !password) return res.status(400).json({ success: false, message: 'Name, email, password required.' });
+
+  // verify otp token
+  try {
+    jwt.verify(otpToken, JWT_SECRET);
+  } catch (err) {
+    return res.status(403).json({ success: false, message: 'Invalid or expired OTP token.' });
+  }
+
+  try {
+    const hashed = await bcrypt.hash(password, 10);
+
+    // If user exists (created earlier by send-otp), update; otherwise insert new
+    const [existing] = await db.query('SELECT id FROM users WHERE email = ?', [email]);
+    if (existing.length > 0) {
+      // Update row
+      await db.query('UPDATE users SET name = ?, password_hash = ?, subscription_status = COALESCE(subscription_status, "free") WHERE email = ?', [name, hashed, email]);
+      const [rows] = await db.query('SELECT id FROM users WHERE email = ?', [email]);
+      const userId = rows[0].id;
+      const token = jwt.sign({ id: userId, email }, JWT_SECRET, { expiresIn: '1h' });
+      return res.status(200).json({ success: true, message: 'Registration successful (updated existing)', token, userId });
+    } else {
+      const [result] = await db.query('INSERT INTO users (name, email, password_hash, xp, subscription_status) VALUES (?, ?, ?, 0, "free")', [name, email, hashed]);
+      const userId = result.insertId;
+      const token = jwt.sign({ id: userId, email }, JWT_SECRET, { expiresIn: '1h' });
+      return res.status(201).json({ success: true, message: 'Registration successful', token, userId });
+    }
+  } catch (err) {
+    console.error('Error in /register:', err);
+    return res.status(500).json({ success: false, message: 'Registration failed.' });
+  }
+});
+
+// 5. RESET PASSWORD
+app.post('/reset-password', async (req, res) => {
+  const { email, password, otpToken } = req.body || {};
+  if (!email || !password) return res.status(400).json({ success: false, message: 'Email and new password required.' });
+
+  try {
+    jwt.verify(otpToken, JWT_SECRET);
+  } catch (err) {
+    return res.status(403).json({ success: false, message: 'Invalid or expired OTP token.' });
+  }
+
+  try {
+    const hashed = await bcrypt.hash(password, 10);
+    const [result] = await db.query('UPDATE users SET password_hash = ? WHERE email = ?', [hashed, email]);
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ success: false, message: 'User not found.' });
+    }
+    return res.json({ success: true, message: 'Password reset successful!' });
+  } catch (err) {
+    console.error('Error in /reset-password:', err);
+    return res.status(500).json({ success: false, message: 'Password reset failed.' });
+  }
+});
+
+// 6. PROFILE (protected)
+app.get('/profile', verifyToken, async (req, res) => {
+  try {
+    const [rows] = await db.query('SELECT xp, subscription_status, email, name FROM users WHERE id = ?', [req.userId]);
+    if (rows.length === 0) return res.status(404).json({ success: false, message: 'User not found.' });
+    const user = rows[0];
+    const level = Math.floor((user.xp || 0) / 100) + 1;
+    return res.json({ success: true, email: user.email, name: user.name, subscriptionStatus: user.subscription_status || 'free', xp: user.xp || 0, level });
+  } catch (err) {
+    console.error('Error in /profile:', err);
+    return res.status(500).json({ success: false, message: 'Failed to load profile.' });
+  }
+});
+
+// 7. BILLING HISTORY (protected)
+app.get('/billing-history', verifyToken, async (req, res) => {
+  try {
+    const [history] = await db.query('SELECT * FROM billing WHERE user_id = ? ORDER BY date DESC', [req.userId]);
+    return res.json({ success: true, history });
+  } catch (err) {
+    console.error('Error in /billing-history:', err);
+    return res.status(500).json({ success: false, message: 'Failed to load billing history.' });
+  }
+});
+
+// 8. CREATE ORDER (placeholder) - create order and return order id for client to handle with PG gateway
+app.post('/create-order', verifyToken, async (req, res) => {
+  const { amount, currency } = req.body || {};
+  if (!amount || !currency) return res.status(400).json({ success: false, message: 'Amount and currency required.' });
+
+  try {
+    // Integrate with Razorpay/Stripe here. For now we return a placeholder order.
+    const orderId = generateOrderId();
+    // Optionally, save an order record in DB (billing table) with status "pending"
+    await db.query('INSERT INTO billing (user_id, amount, currency, order_id, status, date) VALUES (?, ?, ?, ?, ?, NOW())', [req.userId, amount, currency, orderId, 'pending']);
+    return res.json({ success: true, message: 'Order created', orderId, amount, currency });
+  } catch (err) {
+    console.error('Error in /create-order:', err);
+    return res.status(500).json({ success: false, message: 'Order creation failed.' });
+  }
+});
+
+// 9. AWARD XP (protected)
+app.post('/award-xp', verifyToken, async (req, res) => {
+  const { amount, reason } = req.body || {};
+  if (typeof amount !== 'number' || amount <= 0) return res.status(400).json({ success: false, message: 'Invalid XP amount.' });
+
+  try {
+    await db.query('UPDATE users SET xp = COALESCE(xp,0) + ? WHERE id = ?', [amount, req.userId]);
+    const [rows] = await db.query('SELECT xp FROM users WHERE id = ?', [req.userId]);
+    const newXp = rows[0].xp || 0;
+    const newLevel = Math.floor(newXp / 100) + 1;
+
+    // Optionally record xp event in a log table
+    try {
+      await db.query('INSERT INTO xp_log (user_id, amount, reason, created_at) VALUES (?, ?, ?, NOW())', [req.userId, amount, reason || 'unknown']);
+    } catch (err) {
+      // ignore logging failures
+    }
+
+    return res.json({ success: true, message: `Awarded ${amount} XP.`, currentXp: newXp, currentLevel: newLevel });
+  } catch (err) {
+    console.error('Error in /award-xp:', err);
+    return res.status(500).json({ success: false, message: 'Failed to award XP.' });
+  }
+});
+
+// ---------- START SERVER ----------
+async function startServer() {
+  try {
+    db = await mysql.createConnection(dbConfig);
+    console.log('✅ Database connected successfully');
+
+    app.listen(PORT, () => {
+      console.log(`🚀 Server running on http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error('❌ FATAL ERROR: Database connection failed. Check credentials and status:', error.message || error);
+    process.exit(1);
+  }
+}
+
+startServer();
